@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Maximum width of a Binary Tree (LeetCode 662) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Maximum width of a Binary Tree, animated step by step with C++, Java and Python code. Return the maximum width across all levels, counting null gaps between…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximum-width-of-binary-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Maximum width of a Binary Tree (LeetCode 662) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Maximum width of a Binary Tree, animated step by step with C++, Java and Python code. Return the maximum width across all levels, counting null gaps between…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximum-width-of-binary-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum width of a Binary Tree (LeetCode 662)","description":"Maximum width of a Binary Tree, animated step by step with C++, Java and Python code. Return the maximum width across all levels, counting null gaps between…","url":"https://www.siddharthsaini.com/dsa-visual/p/maximum-width-of-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximum width of a Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/maximum-width-of-binary-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Maximum width of a Binary Tree</h1>
+<p>LeetCode 662 · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(width)</p>
+<p>Return the maximum width across all levels, counting null gaps between the leftmost and rightmost nodes.</p>
+<p>Example: <code>root = [1, 3, 2, 5, 3, null, 9]</code></p>
+<h2>The easy way</h2>
+<ol><li>Give the root position 0 in a queue.</li><li>On each level, width is (last position − first position + 1).</li><li>Shift indices down by base, then label children 2i and 2i + 1.</li></ol>
+<p><strong>Remember:</strong> Label each node with its heap index (2i, 2i+1). Subtract the first index of each level so numbers stay small, then width is last - first + 1.</p>
+<h2>C++ solution</h2>
+<pre><code>int widthOfBinaryTree(TreeNode* root) {
+    if (!root) return 0;
+    int best = 0;
+    queue&lt;pair&lt;TreeNode*, unsigned long long&gt;&gt; q;
+    q.push({root, 0});
+    while (!q.empty()) {
+        unsigned long long base = q.front().second, first = 0, last = 0;
+        int n = q.size();
+        for (int k = 0; k &lt; n; k++) {
+            auto [node, idx] = q.front();
+            q.pop();
+            unsigned long long i = idx - base;
+            if (k == 0) first = i;
+            if (k == n - 1) last = i;
+            if (node-&gt;left) q.push({node-&gt;left, 2 * i});
+            if (node-&gt;right) q.push({node-&gt;right, 2 * i + 1});
+        }
+        best = max(best, (int)(last - first + 1));
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int widthOfBinaryTree(TreeNode root) {
+    if (root == null) return 0;
+    int best = 0;
+    Queue&lt;Object[]&gt; q = new ArrayDeque&lt;&gt;(); q.add(new Object[]{root, 0});
+    while (!q.isEmpty()) {
+        int base = (int) q.peek()[1], first = 0, last = 0, n = q.size();
+        for (int k = 0; k &lt; n; k++) {
+            Object[] p = q.poll();
+            TreeNode node = (TreeNode) p[0];
+            int i = (int) p[1] - base;
+            if (k == 0) first = i;
+            if (k == n - 1) last = i;
+            if (node.left != null) q.add(new Object[]{node.left, 2 * i});
+            if (node.right != null) q.add(new Object[]{node.right, 2 * i + 1});
+        }
+        best = Math.max(best, last - first + 1);
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def widthOfBinaryTree(root):
+    if not root: return 0
+    best, q = 0, deque([(root, 0)])
+    while q:
+        base = q[0][1]
+        first = q[0][1] - base
+        last = q[-1][1] - base
+        best = max(best, last - first + 1)
+        for _ in range(len(q)):
+            node, idx = q.popleft()
+            i = idx - base
+            if node.left: q.append((node.left, 2 * i))
+            if node.right: q.append((node.right, 2 * i + 1))
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Level 0.</strong> Root starts at index 0. Width = 0 − 0 + 1 = 1.</li>
+<li><strong>Level 1.</strong> Children get 2i and 2i+1: 3 at 0, 2 at 1. Width = 2.</li>
+<li><strong>Level 2.</strong> 5 is at 0, 3 at 1, (null at 2), 9 at 3. Width = 3 − 0 + 1 = 4.</li>
+<li><strong>Maximum width.</strong> Widest level has span 4.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/symmetric-tree">Symmetric Binary Tree</a>. Next: <a href="/dsa-visual/p/all-nodes-distance-k-in-a-binary-tree">Print all the Nodes at a distance of K in a Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

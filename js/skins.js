@@ -7,16 +7,18 @@ const css = (c, m = 1, a = 1) => `rgba(${c.map((x) => Math.round(Math.min(255, x
 const INK = '#1d2233';
 
 // Space a skin needs above each block for what sits on top of it (number, flower, roof), and the block's height.
-export const HEAD = { water: 0.5, banana: 0.5, flower: 0.95, house: 0.5, rock: 0.55, candy: 0.5, thermo: 0.5, hill: 0.75 };
+export const HEAD = { water: 0.5, banana: 0.5, flower: 0.95, house: 0.5, rock: 0.55, candy: 0.5, thermo: 0.5, hill: 0.75, coin: 0.5, gas: 0.7 };
 export const SIGNED = new Set(['hill', 'thermo']); // drawn between the lowest and the highest value, which may be below zero
-const BANANA = 0.17, HOUR = 0.12, CANDY = 0.27; // one banana, the gap between two hours of eating, one candy
+const BANANA = 0.17, HOUR = 0.12, CANDY = 0.27, COIN = 0.14; // one banana, gap between hours, one candy, one coin
 export const skinHeight = (skin, x, { top: max, low }, { bite, extra = {} }, i) => ({
-  water: Math.max(0.12, (2 * x) / max),
+  water: Math.max(0.12, (2 * x) / (max || 1)),
   banana: x * BANANA + (bite ? (Math.ceil(x / bite) - 1) * HOUR : 0) + 0.06,
-  house: 0.8 + (0.7 * x) / max,
+  house: 0.8 + (0.7 * x) / (max || 1),
   flower: 0.42, rock: 0.42, thermo: 1.7,
   candy: (x + (extra[i] || 0)) * CANDY + 0.08,
   hill: 0.45 + (1.5 * (x - low)) / (max - low || 1),
+  coin: Math.max(0.18, Math.min(8, Math.max(0, x)) * COIN + 0.12),
+  gas: 0.35 + (0.85 * Math.max(0, x)) / (max || 1),
 }[skin]);
 
 function block(S, u, v, w, d, z, t, col, line) {
@@ -192,7 +194,52 @@ export function drawArrow(S, o) { // an arrow shot up the wall at x
   c.globalAlpha = 1;
 }
 
-const DRAW = { water: wall, flower, rock, orange, banana, house, candy, thermo, hill, hedge, room, balloon };
+function coin(S, o) { // stack of gold coins representing value
+  const c = S.ctx, R = S.S, val = +o.text || 0, n = Math.max(1, Math.min(8, Math.round(val / (val > 8 ? 5 : 1)) || 1));
+  const rx = R * 0.36, ry = rx * SP, edge = { on: S.C.on, ok: S.C.ok, bad: S.C.bad }[o.state];
+  block(S, o.u, o.v, o.w / 2, o.d / 2, o.z, o.z + 0.06, o.state ? o.col : S.C.dim, css(S.C.ink));
+  for (let j = 0; j < n; j++) {
+    const [x, y] = S.P(o.u, o.v, o.z + 0.12 + j * COIN), t = R * 0.1;
+    c.lineWidth = 1.4; c.strokeStyle = edge ? css(edge) : '#8c5f00';
+    c.beginPath(); c.ellipse(x, y + t, rx, ry, 0, 0, Math.PI); c.lineTo(x - rx, y); c.ellipse(x, y, rx, ry, 0, Math.PI, 0, true); c.closePath();
+    c.fillStyle = o.state === 'dim' ? '#9e9784' : '#c98e0b'; c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, 7);
+    c.fillStyle = o.state === 'dim' ? '#c2bba8' : j === n - 1 ? '#ffd84d' : '#f5be2e'; c.fill(); c.stroke();
+    if (j === n - 1) { c.strokeStyle = 'rgba(140,95,0,.45)'; c.lineWidth = 1.1; c.beginPath(); c.ellipse(x, y, rx * 0.72, ry * 0.72, 0, 0, 7); c.stroke(); }
+  }
+}
+
+function gas(S, o) { // road segment with a tiny red fuel pump on top
+  const c = S.ctx, R = S.S, t = o.z + o.h, line = css(S.C.ink);
+  block(S, o.u, o.v, o.w / 2, o.d / 2, o.z, t, o.state ? o.col : [224, 226, 232], line);
+  const [x, y] = S.P(o.u, o.v, t), pw = R * 0.28, ph = R * 0.36;
+  c.fillStyle = o.state === 'bad' ? css(S.C.bad) : '#e5484d'; c.strokeStyle = INK; c.lineWidth = 1.4;
+  c.beginPath(); c.roundRect(x - pw / 2, y - ph, pw, ph, R * 0.05); c.fill(); c.stroke();
+  c.fillStyle = '#fff5cc'; c.fillRect(x - pw * 0.32, y - ph * 0.82, pw * 0.64, ph * 0.3);
+  c.strokeStyle = INK; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x + pw / 2, y - ph * 0.65); c.quadraticCurveTo(x + pw * 0.95, y - ph * 0.4, x + pw * 0.65, y - ph * 0.1); c.stroke();
+  front(S, o.text, o.u, o.v + o.d / 2, o.z + o.h * 0.5, 0.34, o.state === 'ok' ? '#fff' : INK);
+}
+
+function queen(S, o) { // chessboard square with a golden queen crown when occupied
+  const c = S.ctx, R = S.S, t = o.z + o.h, dark = (o.chess || 0) % 2 === 1;
+  const base = o.state === 'ok' ? S.C.ok : o.state === 'bad' ? S.C.bad : o.state === 'on' ? S.C.on : dark ? [168, 134, 98] : [242, 228, 204];
+  block(S, o.u, o.v, o.w / 2, o.d / 2, o.z, t, base, css(S.C.ink));
+  if (o.text !== 'Q') { if (o.text && o.text !== '.') S.flat(o.text, o.u, o.v, t, 0.38, o.state === 'ok' ? '#fff' : INK); return; }
+  const [x, y] = S.P(o.u, o.v, t), s = R * 0.3;
+  c.fillStyle = '#ffd34d'; c.strokeStyle = INK; c.lineWidth = 1.6; c.lineJoin = 'round';
+  c.beginPath();
+  c.moveTo(x - s * 0.85, y - s * 0.05);
+  c.lineTo(x - s * 1.05, y - s * 1.15);
+  c.lineTo(x - s * 0.42, y - s * 0.55);
+  c.lineTo(x, y - s * 1.4);
+  c.lineTo(x + s * 0.42, y - s * 0.55);
+  c.lineTo(x + s * 1.05, y - s * 1.15);
+  c.lineTo(x + s * 0.85, y - s * 0.05);
+  c.closePath(); c.fill(); c.stroke();
+  for (const [dx, dy] of [[-1.05, -1.2], [0, -1.45], [1.05, -1.2]]) { c.beginPath(); c.arc(x + dx * s, y + dy * s, s * 0.14, 0, 7); c.fill(); c.stroke(); }
+}
+
+const DRAW = { water: wall, flower, rock, orange, banana, house, candy, thermo, hill, hedge, room, balloon, coin, gas, queen };
 export function drawSkin(S, o, now) { S.ctx.globalAlpha = o.a; DRAW[o.skin](S, o, now); S.ctx.globalAlpha = 1; }
 
 // Water between two walls: as high as the shorter one. Drawn over the walls, then whatever stands in front of it or
@@ -218,8 +265,21 @@ export function drawWater(S, o, now, bars) {
 }
 export const drawNumber = (S, o) => {
   if (o.skin === 'candy' && o.extra) num(S, { ...o, text: `${o.text}+${o.extra}` });
-  else if (['water', 'banana', 'candy', 'thermo'].includes(o.skin)) num(S, o);
+  else if (['water', 'banana', 'candy', 'thermo', 'coin'].includes(o.skin)) num(S, o);
 };
+
+// Trapped water column sitting directly on top of a single wall bar (for Trapping Rain Water).
+export function drawPool(S, o, now) {
+  if (o.ph <= 0.01) return;
+  const c = S.ctx, w = o.w / 2, d = o.d / 2, z0 = o.z + o.h, z1 = z0 + o.ph, slosh = S.still ? 0 : Math.sin(now / 360 + o.u * 1.4) * 0.025;
+  const P = (a, b, e) => S.P(o.u + a, o.v + b, e);
+  c.globalAlpha = o.a;
+  S.poly([P(-w, -d, z1 + slosh), P(w, -d, z1 - slosh), P(w, d, z1 - slosh), P(-w, d, z1 + slosh)], 'rgba(116,204,255,.78)', 'rgba(255,255,255,.7)', 1.2);
+  S.poly([P(-w, d, z1 + slosh), P(w, d, z1 - slosh), P(w, d, z0), P(-w, d, z0)], 'rgba(34,130,224,.72)');
+  const sd = S.st >= 0 ? w : -w;
+  S.poly([P(sd, -d, z1 + (sd > 0 ? -slosh : slosh)), P(sd, d, z1 + (sd > 0 ? -slosh : slosh)), P(sd, d, z0), P(sd, -d, z0)], 'rgba(20,96,192,.72)');
+  c.globalAlpha = 1;
+}
 
 export function drawTrend(S, o, bars) { // a price chart along the front edge of the bars
   if (bars.length < 2) return;

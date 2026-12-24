@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Partition Array for Maximum Sum (LeetCode 1043) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Partition Array for Maximum Sum, animated step by step with C++, Java and Python code. Split arr into contiguous chunks of length at most k, then replace…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/partition-array-for-maximum-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Partition Array for Maximum Sum (LeetCode 1043) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Partition Array for Maximum Sum, animated step by step with C++, Java and Python code. Split arr into contiguous chunks of length at most k, then replace…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/partition-array-for-maximum-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Partition Array for Maximum Sum (LeetCode 1043)","description":"Partition Array for Maximum Sum, animated step by step with C++, Java and Python code. Split arr into contiguous chunks of length at most k, then replace…","url":"https://www.siddharthsaini.com/dsa-visual/p/partition-array-for-maximum-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Partition Array for Maximum Sum","item":"https://www.siddharthsaini.com/dsa-visual/p/partition-array-for-maximum-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Partition Array for Maximum Sum</h1>
+<p>LeetCode 1043 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n · k) · Space O(n)</p>
+<p>Split arr into contiguous chunks of length at most k, then replace every value in each chunk with that chunk’s maximum. Return the largest possible sum.</p>
+<p>Example: <code>arr = [1, 15, 7, 9, 2], k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>dp[i] stores the best sum for the first i elements.</li><li>Walk backward up to k elements, updating the chunk’s maximum value.</li><li>Score that chunk as best * size and add it to dp[i − size].</li></ol>
+<p><strong>Remember:</strong> Let dp[i] be the best sum for the first i elements. Try every final chunk size 1..k ending at i, track its running maximum, and add best * size to dp[i − size].</p>
+<h2>C++ solution</h2>
+<pre><code>int maxSumAfterPartitioning(vector&lt;int&gt;&amp; arr, int k) {
+    int n = arr.size();
+    vector&lt;int&gt; dp(n + 1, 0);
+    for (int i = 1; i &lt;= n; i++) {
+        int best = 0;
+        for (int size = 1; size &lt;= min(k, i); size++) {
+            best = max(best, arr[i - size]);
+            dp[i] = max(dp[i], dp[i - size] + best * size);
+        }
+    }
+    return dp[n];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int maxSumAfterPartitioning(int[] arr, int k) {
+        int n = arr.length;
+        int[] dp = new int[n + 1];
+        for (int i = 1; i &lt;= n; i++) {
+            int best = 0;
+            for (int size = 1; size &lt;= Math.min(k, i); size++) {
+                best = Math.max(best, arr[i - size]);
+                dp[i] = Math.max(dp[i], dp[i - size] + best * size);
+            }
+        }
+        return dp[n];
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxSumAfterPartitioning(arr, k):
+    n = len(arr)
+    dp = [0] * (n + 1)
+    for i in range(1, n + 1):
+        best = 0
+        for size in range(1, min(k, i) + 1):
+            best = max(best, arr[i - size])
+            dp[i] = max(dp[i], dp[i - size] + best * size)
+    return dp[n]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Allow chunks of length up to k = 3. dp[0] = 0.</li>
+<li><strong>Prefix length 1.</strong> Best last chunk: size 1 (max 1) → dp[1] = 0 + 1×1 = 1.</li>
+<li><strong>Prefix length 2.</strong> Best last chunk: size 2 (max 15) → dp[2] = 0 + 15×2 = 30.</li>
+<li><strong>Prefix length 3.</strong> Best last chunk: size 3 (max 15) → dp[3] = 0 + 15×3 = 45.</li>
+<li><strong>Prefix length 4.</strong> Best last chunk: size 1 (max 9) → dp[4] = 45 + 9×1 = 54.</li>
+<li><strong>Prefix length 5.</strong> Best last chunk: size 2 (max 9) → dp[5] = 45 + 9×2 = 63.</li>
+<li><strong>Best total.</strong> dp[5] = 63 from [1, 15, 7] (45) + [9, 2] (18).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/palindrome-partitioning-ii">Palindrome Partitioning - II</a>. Next: <a href="/dsa-visual/p/count-square-submatrices-with-all-ones">Count Square Submatrices with All Ones</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

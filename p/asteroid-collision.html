@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Asteroid Collision (LeetCode 735) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Asteroid Collision, animated step by step with Java and Python code. Positive asteroids fly right, negative fly left, all at the same speed. When two meet…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/asteroid-collision">
+  <meta name="description" content="Asteroid Collision, animated step by step with C++, Java and Python code. Positive asteroids fly right, negative fly left, all at the same speed. When two…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/asteroid-collision">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Asteroid Collision (LeetCode 735) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Asteroid Collision, animated step by step with Java and Python code. Positive asteroids fly right, negative fly left, all at the same speed. When two meet…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/asteroid-collision">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Asteroid Collision, animated step by step with C++, Java and Python code. Positive asteroids fly right, negative fly left, all at the same speed. When two…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/asteroid-collision">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Asteroid Collision (LeetCode 735)","description":"Asteroid Collision, animated step by step with Java and Python code. Positive asteroids fly right, negative fly left, all at the same speed. When two meet…","url":"https://www.leet-visual.app/p/asteroid-collision","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Asteroid Collision","item":"https://www.leet-visual.app/p/asteroid-collision"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Asteroid Collision (LeetCode 735)","description":"Asteroid Collision, animated step by step with C++, Java and Python code. Positive asteroids fly right, negative fly left, all at the same speed. When two…","url":"https://www.siddharthsaini.com/dsa-visual/p/asteroid-collision","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Asteroid Collision","item":"https://www.siddharthsaini.com/dsa-visual/p/asteroid-collision"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Stack</p>
+<p><a href="/dsa-visual/">All problems</a> / Stack</p>
 <h1>Asteroid Collision</h1>
 <p>LeetCode 735 · Medium · Stack · Time O(n) · Space O(n)</p>
 <p>Positive asteroids fly right, negative fly left, all at the same speed. When two meet, the smaller one explodes (both, if equal). What remains?</p>
@@ -42,6 +42,20 @@
 <h2>The easy way</h2>
 <ol><li>Keep a pile of asteroids that are still alive.</li><li>A left-flyer meets the top of the pile. The smaller one explodes.</li><li>If it survives everything in its way, it joins the pile.</li></ol>
 <p><strong>Remember:</strong> Only a right-mover followed by a left-mover can collide. The stack keeps the survivors, and its top is always the next thing a left-mover will hit.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; asteroidCollision(vector&lt;int&gt;&amp; asteroids) {
+    vector&lt;int&gt; st;
+    for (int a : asteroids) {
+        bool alive = true;
+        while (alive &amp;&amp; a &lt; 0 &amp;&amp; !st.empty() &amp;&amp; st.back() &gt; 0) {
+            if (st.back() &lt; -a) st.pop_back();
+            else if (st.back() == -a) { st.pop_back(); alive = false; }
+            else alive = false;
+        }
+        if (alive) st.push_back(a);
+    }
+    return st;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int[] asteroidCollision(int[] asteroids) {
     Stack&lt;Integer&gt; st = new Stack&lt;&gt;();
@@ -80,12 +94,9 @@
 <li><strong>Push -12.</strong> Nothing moving right is in its way, so it survives.</li>
 <li><strong>Push 3.</strong> A right-mover cannot hit anything already on the stack.</li>
 <li><strong>Survivors.</strong> Whatever is left on the stack will never collide.</li></ol>
-<p>Previous: <a href="/p/removing-stars-from-a-string">Removing Stars From a String</a>. Next: <a href="/p/decode-string">Decode String</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/removing-stars-from-a-string">Removing Stars From a String</a>. Next: <a href="/dsa-visual/p/decode-string">Decode String</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

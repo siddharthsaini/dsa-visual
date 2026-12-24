@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Preorder Traversal of Binary Tree (LeetCode 144) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Preorder Traversal of Binary Tree, animated step by step with C++, Java and Python code. Visit every node in preorder: root first, then left subtree, then…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/binary-tree-preorder-traversal">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Preorder Traversal of Binary Tree (LeetCode 144) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Preorder Traversal of Binary Tree, animated step by step with C++, Java and Python code. Visit every node in preorder: root first, then left subtree, then…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/binary-tree-preorder-traversal">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Preorder Traversal of Binary Tree (LeetCode 144)","description":"Preorder Traversal of Binary Tree, animated step by step with C++, Java and Python code. Visit every node in preorder: root first, then left subtree, then…","url":"https://www.siddharthsaini.com/dsa-visual/p/binary-tree-preorder-traversal","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Preorder Traversal of Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/binary-tree-preorder-traversal"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Preorder Traversal of Binary Tree</h1>
+<p>LeetCode 144 · Easy · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(height)</p>
+<p>Visit every node in preorder: root first, then left subtree, then right subtree.</p>
+<p>Example: <code>root = [1, 2, 3, 4, 5, null, 6]</code></p>
+<h2>The easy way</h2>
+<ol><li>If there is no node here, just go back.</li><li>Write down this node first, before looking at its children.</li><li>Then visit the left side completely, followed by the right side.</li></ol>
+<p><strong>Remember:</strong> Record the current node before recursing into its left child and then its right child.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; preorderTraversal(TreeNode* root) {
+    vector&lt;int&gt; ans;
+    dfs(root, ans);
+    return ans;
+}
+void dfs(TreeNode* node, vector&lt;int&gt;&amp; ans) {
+    if (!node) return;
+    ans.push_back(node-&gt;val);
+    dfs(node-&gt;left, ans);
+    dfs(node-&gt;right, ans);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; preorderTraversal(TreeNode root) {
+    List&lt;Integer&gt; ans = new ArrayList&lt;&gt;();
+    dfs(root, ans);
+    return ans;
+}
+private void dfs(TreeNode node, List&lt;Integer&gt; ans) {
+    if (node == null) return;
+    ans.add(node.val);
+    dfs(node.left, ans);
+    dfs(node.right, ans);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def preorderTraversal(root):
+    ans = []
+    def dfs(node):
+        if not node: return
+        ans.append(node.val)
+        dfs(node.left)
+        dfs(node.right)
+    dfs(root)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Root, left, right.</strong> Record each node as soon as you arrive, then go left, then right.</li>
+<li><strong>Visit 1.</strong> Record 1 right away. Preorder now has [1].</li>
+<li><strong>Visit 2.</strong> Record 2 right away. Preorder now has [1, 2].</li>
+<li><strong>Visit 4.</strong> Record 4 right away. Preorder now has [1, 2, 4].</li>
+<li><strong>Visit 5.</strong> Record 5 right away. Preorder now has [1, 2, 4, 5].</li>
+<li><strong>Visit 3.</strong> Record 3 right away. Preorder now has [1, 2, 4, 5, 3].</li>
+<li><strong>Visit 6.</strong> Record 6 right away. Preorder now has [1, 2, 4, 5, 3, 6].</li>
+<li><strong>Preorder complete.</strong> Collected [1, 2, 4, 5, 3, 6].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/maximum-xor-with-an-element-from-array">Maximum XOR With an Element From Array</a>. Next: <a href="/dsa-visual/p/binary-tree-inorder-traversal">Inorder Traversal of Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

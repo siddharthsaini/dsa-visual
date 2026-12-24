@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Maximum XOR of two numbers in an array (LeetCode 421) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Maximum XOR of two numbers in an array, animated step by step with C++, Java and Python code. Given an integer array nums, return the maximum value of…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximum-xor-of-two-numbers-in-an-array">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Maximum XOR of two numbers in an array (LeetCode 421) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Maximum XOR of two numbers in an array, animated step by step with C++, Java and Python code. Given an integer array nums, return the maximum value of…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximum-xor-of-two-numbers-in-an-array">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum XOR of two numbers in an array (LeetCode 421)","description":"Maximum XOR of two numbers in an array, animated step by step with C++, Java and Python code. Given an integer array nums, return the maximum value of…","url":"https://www.siddharthsaini.com/dsa-visual/p/maximum-xor-of-two-numbers-in-an-array","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 17 : Tries","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximum XOR of two numbers in an array","item":"https://www.siddharthsaini.com/dsa-visual/p/maximum-xor-of-two-numbers-in-an-array"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 17 : Tries</p>
+<h1>Maximum XOR of two numbers in an array</h1>
+<p>LeetCode 421 · Medium · Step 17 : Tries · Time O(n × bits) · Space O(n × bits)</p>
+<p>Given an integer array nums, return the maximum value of nums[i] ^ nums[j] across all pairs.</p>
+<p>Example: <code>nums = [3, 10, 5, 25, 2, 8]</code></p>
+<h2>The easy way</h2>
+<ol><li>Write every number into a 0/1 bitwise trie from its most significant bit down to bit 0.</li><li>To maximize XOR for x, greedily take the opposite bit branch whenever it exists and turn on bit b in val.</li><li>Track the largest XOR found across all numbers in nums.</li></ol>
+<p><strong>Remember:</strong> Insert every number into a 0/1 bitwise trie from the highest bit down. For each number, greedily walk the opposite bit at every level to maximize the XOR.</p>
+<h2>C++ solution</h2>
+<pre><code>int findMaximumXOR(vector&lt;int&gt;&amp; nums) {
+    int mx = *max_element(nums.begin(), nums.end());
+    int top = 0; while ((mx &gt;&gt; top) &gt; 1) top++;
+    vector&lt;array&lt;int, 2&gt;&gt; trie = {{-1, -1}};
+    int best = 0;
+    for (int x : nums) {
+        int node = 0;
+        for (int b = top; b &gt;= 0; b--) {
+            int bit = (x &gt;&gt; b) &amp; 1;
+            if (trie[node][bit] == -1) {
+                trie[node][bit] = (int)trie.size();
+                trie.push_back({-1, -1});
+            }
+            node = trie[node][bit];
+        }
+    }
+    for (int x : nums) {
+        int node = 0;
+        int val = 0;
+        for (int b = top; b &gt;= 0; b--) {
+            int bit = (x &gt;&gt; b) &amp; 1;
+            int want = 1 - bit;
+            if (trie[node][want] != -1) {
+                val = val | (1 &lt;&lt; b);
+                node = trie[node][want];
+            } else {
+                node = trie[node][bit];
+            }
+        }
+        best = max(best, val);
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int findMaximumXOR(int[] nums) {
+    int mx = 0;
+    for (int x : nums) mx = Math.max(mx, x);
+    int top = 31 - Integer.numberOfLeadingZeros(Math.max(1, mx));
+    List&lt;int[]&gt; trie = new ArrayList&lt;&gt;();
+    trie.add(new int[]{-1, -1});
+    int best = 0;
+    for (int x : nums) {
+        int node = 0;
+        for (int b = top; b &gt;= 0; b--) {
+            int bit = (x &gt;&gt; b) &amp; 1;
+            if (trie.get(node)[bit] == -1) {
+                trie.get(node)[bit] = trie.size();
+                trie.add(new int[]{-1, -1});
+            }
+            node = trie.get(node)[bit];
+        }
+    }
+    for (int x : nums) {
+        int node = 0;
+        int val = 0;
+        for (int b = top; b &gt;= 0; b--) {
+            int bit = (x &gt;&gt; b) &amp; 1;
+            int want = 1 - bit;
+            if (trie.get(node)[want] != -1) {
+                val = val | (1 &lt;&lt; b);
+                node = trie.get(node)[want];
+            } else {
+                node = trie.get(node)[bit];
+            }
+        }
+        best = Math.max(best, val);
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findMaximumXOR(nums):
+    top = len(bin(max(nums))) - 3
+    trie = [[-1, -1]]
+    best = 0
+    for x in nums:
+        node = 0
+        for b in range(top, -1, -1):
+            bit = (x &gt;&gt; b) &amp; 1
+            if trie[node][bit] == -1:
+                trie[node][bit] = len(trie)
+                trie.append([-1, -1])
+            node = trie[node][bit]
+    for x in nums:
+        node = 0
+        val = 0
+        for b in range(top, -1, -1):
+            bit = (x &gt;&gt; b) &amp; 1
+            want = 1 - bit
+            if trie[node][want] != -1:
+                val = val | (1 &lt;&lt; b)
+                node = trie[node][want]
+            else:
+                node = trie[node][bit]
+        best = max(best, val)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty bit trie.</strong> All numbers fit in 5 bits (max = 25 = 11001). Start at an empty root.</li>
+<li><strong>Insert 3 (00011).</strong> Walk bits 4→0 of 3. Created 5 new branch nodes.</li>
+<li><strong>Insert 10 (01010).</strong> Walk bits 4→0 of 10. Created 4 new branch nodes.</li>
+<li><strong>Insert 5 (00101).</strong> Walk bits 4→0 of 5. Created 3 new branch nodes.</li>
+<li><strong>Insert 25 (11001).</strong> Walk bits 4→0 of 25. Created 5 new branch nodes.</li>
+<li><strong>Insert 2 (00010).</strong> Walk bits 4→0 of 2. Created 1 new branch node.</li>
+<li><strong>Insert 8 (01000).</strong> Walk bits 4→0 of 8. Created 2 new branch nodes.</li>
+<li><strong>Query 3 ^ 25 = 26.</strong> Starting at 3 (00011), greedily take opposite bits to reach 25 (11001).</li>
+<li><strong>Query 5 ^ 25 = 28.</strong> Starting at 5 (00101), greedily take opposite bits to reach 25 (11001).</li>
+<li><strong>Query 25 ^ 5 = 28.</strong> Starting at 25 (11001), greedily take opposite bits to reach 5 (00101).</li>
+<li><strong>Maximum XOR = 28.</strong> Best pair is 5 (00101) ^ 25 (11001) = 28 (11100).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/top-k-frequent-elements">K most frequent elements</a>. Next: <a href="/dsa-visual/p/maximum-xor-with-an-element-from-array">Maximum XOR With an Element From Array</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

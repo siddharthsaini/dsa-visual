@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Evaluate Boolean Expression to True (LeetCode 1106) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Evaluate Boolean Expression to True, animated step by step with C++, Java and Python code. Evaluate a nested boolean expression using &quot;t&quot;, &quot;f&quot;, &quot;!(expr)&quot;…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/parsing-a-boolean-expression">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Evaluate Boolean Expression to True (LeetCode 1106) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Evaluate Boolean Expression to True, animated step by step with C++, Java and Python code. Evaluate a nested boolean expression using &quot;t&quot;, &quot;f&quot;, &quot;!(expr)&quot;…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/parsing-a-boolean-expression">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Evaluate Boolean Expression to True (LeetCode 1106)","description":"Evaluate Boolean Expression to True, animated step by step with C++, Java and Python code. Evaluate a nested boolean expression using \"t\", \"f\", \"!(expr)\"…","url":"https://www.siddharthsaini.com/dsa-visual/p/parsing-a-boolean-expression","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Evaluate Boolean Expression to True","item":"https://www.siddharthsaini.com/dsa-visual/p/parsing-a-boolean-expression"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Evaluate Boolean Expression to True</h1>
+<p>LeetCode 1106 · Hard · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n) · Space O(n)</p>
+<p>Evaluate a nested boolean expression using &quot;t&quot;, &quot;f&quot;, &quot;!(expr)&quot;, &quot;&amp;(e1,e2,...)&quot;, and &quot;|(e1,e2,...)&quot; and return True or False.</p>
+<p>Example: <code>expression = &quot;&amp;(t,!(f))&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Push every character except commas and closing brackets onto the stack.</li><li>When &quot;)&quot; arrives, collect all values inside &quot;(...)&quot; and grab the operator before &quot;(&quot;.</li><li>Apply &quot;!&quot;, &quot;&amp;&quot;, or &quot;|&quot; and push &quot;t&quot; or &quot;f&quot; back onto the stack.</li></ol>
+<p><strong>Remember:</strong> Push operators, &quot;(&quot;, &quot;t&quot;, and &quot;f&quot; onto a stack, skipping commas. On every &quot;)&quot;, pop values back to &quot;(&quot;, pop the operator just before it, and push the evaluated result.</p>
+<h2>C++ solution</h2>
+<pre><code>bool parseBoolExpr(string expression) {
+    vector&lt;char&gt; st;
+    for (char ch : expression) {
+        if (ch == ',') {
+            continue;
+        }
+        if (ch != ')') {
+            st.push_back(ch);
+            continue;
+        }
+        vector&lt;char&gt; vals;
+        while (st.back() != '(') {
+            vals.push_back(st.back());
+            st.pop_back();
+        }
+        st.pop_back();
+        char op = st.back();
+        st.pop_back();
+        if (op == '!') {
+            st.push_back(vals[0] == 'f' ? 't' : 'f');
+        } else if (op == '&amp;') {
+            bool allT = all_of(vals.begin(), vals.end(), [](char v) { return v == 't'; });
+            st.push_back(allT ? 't' : 'f');
+        } else {
+            bool anyT = any_of(vals.begin(), vals.end(), [](char v) { return v == 't'; });
+            st.push_back(anyT ? 't' : 'f');
+        }
+    }
+    return st[0] == 't';
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>import java.util.*;
+class Solution {
+    public boolean parseBoolExpr(String expression) {
+        Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+        for (char ch : expression.toCharArray()) {
+            if (ch == ',') continue;
+            if (ch != ')') {
+                st.push(ch);
+                continue;
+            }
+            List&lt;Character&gt; vals = new ArrayList&lt;&gt;();
+            while (st.peek() != '(') {
+                vals.add(st.pop());
+            }
+            st.pop();
+            char op = st.pop();
+            if (op == '!') {
+                st.push(vals.get(0) == 'f' ? 't' : 'f');
+            } else if (op == '&amp;') {
+                st.push(vals.contains('f') ? 'f' : 't');
+            } else {
+                st.push(vals.contains('t') ? 't' : 'f');
+            }
+        }
+        return st.peek() == 't';
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def parseBoolExpr(expression):
+    st = []
+    for ch in expression:
+        if ch == &quot;,&quot;:
+            continue
+        if ch != &quot;)&quot;:
+            st.append(ch)
+            continue
+        vals = []
+        while st[-1] != &quot;(&quot;:
+            vals.append(st.pop())
+        st.pop()
+        op = st.pop()
+        if op == &quot;!&quot;:
+            st.append(&quot;t&quot; if vals[0] == &quot;f&quot; else &quot;f&quot;)
+        elif op == &quot;&amp;&quot;:
+            st.append(&quot;t&quot; if all(v == &quot;t&quot; for v in vals) else &quot;f&quot;)
+        else:
+            st.append(&quot;t&quot; if any(v == &quot;t&quot; for v in vals) else &quot;f&quot;)
+    return st[0] == &quot;t&quot;</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Scan left to right, pushing tokens until a closing &quot;)&quot;.</li>
+<li><strong>Push &quot;&amp;&quot;.</strong> Not &quot;)&quot;, so push &quot;&amp;&quot; onto the stack.</li>
+<li><strong>Push &quot;(&quot;.</strong> Not &quot;)&quot;, so push &quot;(&quot; onto the stack.</li>
+<li><strong>Push &quot;t&quot;.</strong> Not &quot;)&quot;, so push &quot;t&quot; onto the stack.</li>
+<li><strong>Push &quot;!&quot;.</strong> Not &quot;)&quot;, so push &quot;!&quot; onto the stack.</li>
+<li><strong>Push &quot;(&quot;.</strong> Not &quot;)&quot;, so push &quot;(&quot; onto the stack.</li>
+<li><strong>Push &quot;f&quot;.</strong> Not &quot;)&quot;, so push &quot;f&quot; onto the stack.</li>
+<li><strong>Evaluate !(f).</strong> Popped up to &quot;(&quot;, applied &quot;!&quot;, pushed &quot;t&quot;.</li>
+<li><strong>Evaluate &amp;(t,t).</strong> Popped up to &quot;(&quot;, applied &quot;&amp;&quot;, pushed &quot;t&quot;.</li>
+<li><strong>Final value.</strong> Single item on stack is &quot;t&quot; → return True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/burst-balloons">Burst Balloons</a>. Next: <a href="/dsa-visual/p/palindrome-partitioning-ii">Palindrome Partitioning - II</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

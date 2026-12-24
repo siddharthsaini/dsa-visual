@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Next Greater Element (LeetCode 496) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Next Greater Element, animated step by step with C++, Java and Python code. For each value in nums1 (a subset of nums2), find the first greater value to its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/next-greater-element-i">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Next Greater Element (LeetCode 496) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Next Greater Element, animated step by step with C++, Java and Python code. For each value in nums1 (a subset of nums2), find the first greater value to its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/next-greater-element-i">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Next Greater Element (LeetCode 496)","description":"Next Greater Element, animated step by step with C++, Java and Python code. For each value in nums1 (a subset of nums2), find the first greater value to its…","url":"https://www.siddharthsaini.com/dsa-visual/p/next-greater-element-i","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Next Greater Element","item":"https://www.siddharthsaini.com/dsa-visual/p/next-greater-element-i"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Next Greater Element</h1>
+<p>LeetCode 496 · Easy · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n + m) · Space O(n)</p>
+<p>For each value in nums1 (a subset of nums2), find the first greater value to its right in nums2, or -1 if none exists.</p>
+<p>Example: <code>nums1 = [4, 1, 2], nums2 = [1, 3, 4, 2]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a decreasing stack of nums2 values still waiting for a bigger neighbor.</li><li>When x beats the stack top, pop the top and record x as its answer. Then push x.</li><li>Look up each value of nums1 in the map, defaulting to -1 if it never got popped.</li></ol>
+<p><strong>Remember:</strong> Sweep nums2 with a monotonic decreasing stack. Whenever x is bigger than the stack top, x is the next greater element for that popped value.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; nextGreaterElement(vector&lt;int&gt;&amp; nums1, vector&lt;int&gt;&amp; nums2) {
+    unordered_map&lt;int, int&gt; nxt;
+    stack&lt;int&gt; st;
+    for (int x : nums2) {
+        while (!st.empty() &amp;&amp; st.top() &lt; x) {
+            nxt[st.top()] = x;
+            st.pop();
+        }
+        st.push(x);
+    }
+    vector&lt;int&gt; ans;
+    for (int x : nums1)
+        ans.push_back(nxt.count(x) ? nxt[x] : -1);
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] nextGreaterElement(int[] nums1, int[] nums2) {
+    Map&lt;Integer, Integer&gt; nxt = new HashMap&lt;&gt;();
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+    for (int x : nums2) {
+        while (!st.isEmpty() &amp;&amp; st.peek() &lt; x)
+            nxt.put(st.pop(), x);
+        st.push(x);
+    }
+    int[] ans = new int[nums1.length];
+    for (int i = 0; i &lt; nums1.length; i++)
+        ans[i] = nxt.getOrDefault(nums1[i], -1);
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def nextGreaterElement(nums1, nums2):
+    nxt = {}
+    st = []
+    for x in nums2:
+        while st and st[-1] &lt; x:
+            nxt[st.pop()] = x
+        st.append(x)
+    return [nxt.get(x, -1) for x in nums1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Build nxt over nums2 with a decreasing stack, then answer nums1.</li>
+<li><strong>Push 1.</strong> 1 waits on the stack for a larger number to its right.</li>
+<li><strong>3 beats 1.</strong> Pop 1 and record nxt[1] = 3.</li>
+<li><strong>Push 3.</strong> 3 waits on the stack for a larger number to its right.</li>
+<li><strong>4 beats 3.</strong> Pop 3 and record nxt[3] = 4.</li>
+<li><strong>Push 4.</strong> 4 waits on the stack for a larger number to its right.</li>
+<li><strong>Push 2.</strong> 2 waits on the stack for a larger number to its right.</li>
+<li><strong>Query nums1.</strong> Look up each item of nums1 in nxt (default -1). Result: [-1, 3, -1].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/min-stack">Implement Min Stack</a>. Next: <a href="/dsa-visual/p/next-greater-element-ii">Next Greater Element 2</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

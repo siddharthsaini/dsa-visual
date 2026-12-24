@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Nearest Exit from Entrance in Maze (LeetCode 1926) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Nearest Exit from Entrance in Maze, animated step by step with Java and Python code. From the entrance cell of a maze, find the fewest steps to any open…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/nearest-exit-from-entrance-in-maze">
+  <meta name="description" content="Nearest Exit from Entrance in Maze, animated step by step with C++, Java and Python code. From the entrance cell of a maze, find the fewest steps to any…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/nearest-exit-from-entrance-in-maze">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Nearest Exit from Entrance in Maze (LeetCode 1926) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Nearest Exit from Entrance in Maze, animated step by step with Java and Python code. From the entrance cell of a maze, find the fewest steps to any open…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/nearest-exit-from-entrance-in-maze">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Nearest Exit from Entrance in Maze, animated step by step with C++, Java and Python code. From the entrance cell of a maze, find the fewest steps to any…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/nearest-exit-from-entrance-in-maze">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Nearest Exit from Entrance in Maze (LeetCode 1926)","description":"Nearest Exit from Entrance in Maze, animated step by step with Java and Python code. From the entrance cell of a maze, find the fewest steps to any open…","url":"https://www.leet-visual.app/p/nearest-exit-from-entrance-in-maze","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · BFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Nearest Exit from Entrance in Maze","item":"https://www.leet-visual.app/p/nearest-exit-from-entrance-in-maze"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Nearest Exit from Entrance in Maze (LeetCode 1926)","description":"Nearest Exit from Entrance in Maze, animated step by step with C++, Java and Python code. From the entrance cell of a maze, find the fewest steps to any…","url":"https://www.siddharthsaini.com/dsa-visual/p/nearest-exit-from-entrance-in-maze","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · BFS","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Nearest Exit from Entrance in Maze","item":"https://www.siddharthsaini.com/dsa-visual/p/nearest-exit-from-entrance-in-maze"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Graphs · BFS</p>
+<p><a href="/dsa-visual/">All problems</a> / Graphs · BFS</p>
 <h1>Nearest Exit from Entrance in Maze</h1>
 <p>LeetCode 1926 · Medium · Graphs · BFS · Time O(rows × cols) · Space O(rows × cols)</p>
 <p>From the entrance cell of a maze, find the fewest steps to any open cell on the border (the entrance itself does not count).</p>
@@ -42,6 +42,28 @@
 <h2>The easy way</h2>
 <ol><li>Start at the entrance.</li><li>Spread out one step in every direction, like water.</li><li>The first time you touch the border, that is the shortest way out.</li></ol>
 <p><strong>Remember:</strong> Breadth-first search explores in rings: everything 1 step away, then 2, then 3. The first border cell it touches is the nearest.</p>
+<h2>C++ solution</h2>
+<pre><code>int nearestExit(vector&lt;vector&lt;char&gt;&gt;&amp; maze, vector&lt;int&gt;&amp; entrance) {
+    int R = maze.size(), C = maze[0].size();
+    queue&lt;array&lt;int, 3&gt;&gt; q;
+    q.push({entrance[0], entrance[1], 0});
+    maze[entrance[0]][entrance[1]] = '+';
+    int dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+    while (!q.empty()) {
+        auto [r, c, d] = q.front(); q.pop();
+        for (auto&amp; [dr, dc] : dirs) {
+            int nr = r + dr, nc = c + dc;
+            if (nr &gt;= 0 &amp;&amp; nr &lt; R &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; C &amp;&amp; maze[nr][nc] == '.') {
+                if (nr == 0 || nr == R - 1 || nc == 0 || nc == C - 1) {
+                    return d + 1;
+                }
+                maze[nr][nc] = '+';
+                q.push({nr, nc, d + 1});
+            }
+        }
+    }
+    return -1;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int nearestExit(char[][] maze, int[] entrance) {
     int R = maze.length, C = maze[0].length;
@@ -85,12 +107,9 @@
 <li><strong>2 steps away.</strong> Mark every open cell next to the previous ring. None is on the border yet.</li>
 <li><strong>3 steps away.</strong> Mark every open cell next to the previous ring. None is on the border yet.</li>
 <li><strong>4 steps away.</strong> One of the new cells is on the border. That is the nearest exit: 4 steps.</li></ol>
-<p>Previous: <a href="/p/evaluate-division">Evaluate Division</a>. Next: <a href="/p/rotting-oranges">Rotting Oranges</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/evaluate-division">Evaluate Division</a>. Next: <a href="/dsa-visual/p/rotting-oranges">Rotting Oranges</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

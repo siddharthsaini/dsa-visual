@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Insert a given Node in Binary Search Tree (LeetCode 701) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Insert a given Node in Binary Search Tree, animated step by step with C++, Java and Python code. Insert a new value into a binary search tree and return its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/insert-into-a-binary-search-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Insert a given Node in Binary Search Tree (LeetCode 701) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Insert a given Node in Binary Search Tree, animated step by step with C++, Java and Python code. Insert a new value into a binary search tree and return its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/insert-into-a-binary-search-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Insert a given Node in Binary Search Tree (LeetCode 701)","description":"Insert a given Node in Binary Search Tree, animated step by step with C++, Java and Python code. Insert a new value into a binary search tree and return its…","url":"https://www.siddharthsaini.com/dsa-visual/p/insert-into-a-binary-search-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Insert a given Node in Binary Search Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/insert-into-a-binary-search-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Insert a given Node in Binary Search Tree</h1>
+<p>LeetCode 701 · Medium · Step 14 : Binary Search Trees [Concept and Problems] · Time O(height) · Space O(height)</p>
+<p>Insert a new value into a binary search tree and return its root.</p>
+<p>Example: <code>root = [4, 2, 7, 1, 3], val = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Hit an empty spot? Create the new node right there and return it.</li><li>Value smaller than this node? Go left and reattach the updated left side.</li><li>Value larger? Go right and reattach the updated right side.</li><li>Return this node so every parent link above stays connected.</li></ol>
+<p><strong>Remember:</strong> Walk down the BST just like searching: go left for smaller values and right for larger ones. When you hit an empty child slot, place the new node there.</p>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* insertIntoBST(TreeNode* root, int val) {
+    if (!root) return new TreeNode(val);
+    if (val &lt; root-&gt;val) {
+        root-&gt;left = insertIntoBST(root-&gt;left, val);
+    } else {
+        root-&gt;right = insertIntoBST(root-&gt;right, val);
+    }
+    return root;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public TreeNode insertIntoBST(TreeNode root, int val) {
+    if (root == null) return new TreeNode(val);
+    if (val &lt; root.val) {
+        root.left = insertIntoBST(root.left, val);
+    } else {
+        root.right = insertIntoBST(root.right, val);
+    }
+    return root;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def insertIntoBST(root, val):
+    if not root: return TreeNode(val)
+    if val &lt; root.val:
+        root.left = insertIntoBST(root.left, val)
+    else:
+        root.right = insertIntoBST(root.right, val)
+    return root</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at root.</strong> Insert 5 into the BST. Begin at node 4.</li>
+<li><strong>At 4: go right.</strong> 5 &gt; 4, so move into the right subtree (node 7). The left subtree is untouched.</li>
+<li><strong>At 7: go left.</strong> 5 &lt; 7, so move to 7's left child. That spot is empty.</li>
+<li><strong>Create node 5.</strong> Empty spot reached! Return a new TreeNode(5) and attach it as 7.left.</li>
+<li><strong>Done.</strong> Unwind and return root 4. Every node still obeys the BST rule.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/flatten-binary-tree-to-linked-list">Flatten Binary Tree to LinkedList</a>. Next: <a href="/dsa-visual/p/kth-smallest-element-in-a-bst">Find K-th smallest/largest element in BST</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

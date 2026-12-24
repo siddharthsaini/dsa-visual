@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Boundary Traversal of Binary Tree (LeetCode 545) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Boundary Traversal of Binary Tree, animated step by step with C++, Java and Python code. Return the anti-clockwise boundary of the tree: root, left…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/boundary-of-binary-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Boundary Traversal of Binary Tree (LeetCode 545) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Boundary Traversal of Binary Tree, animated step by step with C++, Java and Python code. Return the anti-clockwise boundary of the tree: root, left…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/boundary-of-binary-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Boundary Traversal of Binary Tree (LeetCode 545)","description":"Boundary Traversal of Binary Tree, animated step by step with C++, Java and Python code. Return the anti-clockwise boundary of the tree: root, left…","url":"https://www.siddharthsaini.com/dsa-visual/p/boundary-of-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Boundary Traversal of Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/boundary-of-binary-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Boundary Traversal of Binary Tree</h1>
+<p>LeetCode 545 · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(height)</p>
+<p>Return the anti-clockwise boundary of the tree: root, left boundary, leaves (left to right), and right boundary (bottom to top).</p>
+<p>Example: <code>root = [1, 2, 3, 4, 5, 6, null, null, null, 7, 8, 9, 10]</code></p>
+<h2>The easy way</h2>
+<ol><li>Add the root first (unless it is the only node, since leaves come later).</li><li>Walk down the left edge, skipping leaves.</li><li>Collect every leaf from left to right.</li><li>Walk down the right edge skipping leaves, then reverse it and attach.</li></ol>
+<p><strong>Remember:</strong> Split into three non-overlapping parts after adding a non-leaf root: left edge down (no leaves), all leaves left-to-right, and right edge reversed (no leaves).</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; boundaryOfBinaryTree(TreeNode* root) {
+    vector&lt;int&gt; ans;
+    if (!root) return ans;
+    if (!isLeaf(root)) ans.push_back(root-&gt;val);
+    TreeNode* cur = root-&gt;left;
+    while (cur) {
+        if (!isLeaf(cur)) ans.push_back(cur-&gt;val);
+        cur = cur-&gt;left ? cur-&gt;left : cur-&gt;right;
+    }
+    leaves(root, ans);
+    vector&lt;int&gt; right;
+    cur = root-&gt;right;
+    while (cur) {
+        if (!isLeaf(cur)) right.push_back(cur-&gt;val);
+        cur = cur-&gt;right ? cur-&gt;right : cur-&gt;left;
+    }
+    reverse(right.begin(), right.end());
+    ans.insert(ans.end(), right.begin(), right.end());
+    return ans;
+}
+bool isLeaf(TreeNode* n) { return !n-&gt;left &amp;&amp; !n-&gt;right; }
+void leaves(TreeNode* n, vector&lt;int&gt;&amp; ans) {
+    if (!n) return;
+    if (isLeaf(n)) { ans.push_back(n-&gt;val); return; }
+    leaves(n-&gt;left, ans);
+    leaves(n-&gt;right, ans);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; boundaryOfBinaryTree(TreeNode root) {
+    List&lt;Integer&gt; ans = new ArrayList&lt;&gt;();
+    if (root == null) return ans;
+    if (!isLeaf(root)) ans.add(root.val);
+    TreeNode cur = root.left;
+    while (cur != null) {
+        if (!isLeaf(cur)) ans.add(cur.val);
+        cur = cur.left != null ? cur.left : cur.right;
+    }
+    leaves(root, ans);
+    List&lt;Integer&gt; right = new ArrayList&lt;&gt;();
+    cur = root.right;
+    while (cur != null) {
+        if (!isLeaf(cur)) right.add(cur.val);
+        cur = cur.right != null ? cur.right : cur.left;
+    }
+    Collections.reverse(right);
+    ans.addAll(right);
+    return ans;
+}
+private boolean isLeaf(TreeNode n) { return n.left == null &amp;&amp; n.right == null; }
+private void leaves(TreeNode n, List&lt;Integer&gt; ans) {
+    if (n == null) return;
+    if (isLeaf(n)) { ans.add(n.val); return; }
+    leaves(n.left, ans);
+    leaves(n.right, ans);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def boundaryOfBinaryTree(root):
+    if not root: return []
+    def isLeaf(n): return not n.left and not n.right
+    ans = [] if isLeaf(root) else [root.val]
+    cur = root.left
+    while cur:
+        if not isLeaf(cur): ans.append(cur.val)
+        cur = cur.left if cur.left else cur.right
+    def leaves(n):
+        if not n: return
+        if isLeaf(n): ans.append(n.val); return
+        leaves(n.left)
+        leaves(n.right)
+    leaves(root)
+    right, cur = [], root.right
+    while cur:
+        if not isLeaf(cur): right.append(cur.val)
+        cur = cur.right if cur.right else cur.left
+    ans.extend(right[::-1])
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Root first.</strong> Add root 1 (not a leaf). Then walk left edge, leaves, and reversed right edge.</li>
+<li><strong>Left boundary.</strong> Walk root.left skipping leaves: add 2, stop before leaf 4.</li>
+<li><strong>All leaves.</strong> Collect leaves left-to-right: 4, 7, 8, 9, 10.</li>
+<li><strong>Right boundary (reversed).</strong> Walk root.right skipping leaves (gives [3, 6]), reverse to [6, 3] and append.</li>
+<li><strong>Boundary complete.</strong> Anti-clockwise boundary: [1, 2, 4, 7, 8, 9, 10, 6, 3].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/binary-tree-zigzag-level-order-traversal">Zig Zag Traversal of Binary Tree</a>. Next: <a href="/dsa-visual/p/vertical-order-traversal-of-a-binary-tree">Vertical Order Traversal of Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

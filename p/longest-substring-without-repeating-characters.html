@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Longest Substring Without Repeating Characters (LeetCode 3) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Longest Substring Without Repeating Characters, animated step by step with C++, Java and Python code. Given a string s, find the length of the longest…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/longest-substring-without-repeating-characters">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Longest Substring Without Repeating Characters (LeetCode 3) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Longest Substring Without Repeating Characters, animated step by step with C++, Java and Python code. Given a string s, find the length of the longest…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/longest-substring-without-repeating-characters">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest Substring Without Repeating Characters (LeetCode 3)","description":"Longest Substring Without Repeating Characters, animated step by step with C++, Java and Python code. Given a string s, find the length of the longest…","url":"https://www.siddharthsaini.com/dsa-visual/p/longest-substring-without-repeating-characters","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 10 : Sliding Window & Two Pointer Combined Problems","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Longest Substring Without Repeating Characters","item":"https://www.siddharthsaini.com/dsa-visual/p/longest-substring-without-repeating-characters"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 10 : Sliding Window &amp; Two Pointer Combined Problems</p>
+<h1>Longest Substring Without Repeating Characters</h1>
+<p>LeetCode 3 · Medium · Step 10 : Sliding Window &amp; Two Pointer Combined Problems · Time O(n) · Space O(min(n, charset))</p>
+<p>Given a string s, find the length of the longest substring without repeating characters.</p>
+<p>Example: <code>s = &quot;abcabcbb&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a window [l..r] and remember where each letter was last seen.</li><li>If the new letter is already inside our window, jump l past its old spot.</li><li>Update the letter’s latest index and record the widest window seen.</li></ol>
+<p><strong>Remember:</strong> Slide a window [l..r] and remember each letter’s last index. When s[r] repeats inside the current window, jump l just past the previous copy.</p>
+<h2>C++ solution</h2>
+<pre><code>int lengthOfLongestSubstring(string s) {
+    unordered_map&lt;char, int&gt; seen;
+    int l = 0;
+    int best = 0;
+    for (int r = 0; r &lt; (int)s.size(); r++) {
+        char c = s[r];
+        if (seen.count(c) &amp;&amp; seen[c] &gt;= l) {
+            l = seen[c] + 1;
+        }
+        seen[c] = r;
+        best = max(best, r - l + 1);
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int lengthOfLongestSubstring(String s) {
+    Map&lt;Character, Integer&gt; seen = new HashMap&lt;&gt;();
+    int l = 0, best = 0;
+    for (int r = 0; r &lt; s.length(); r++) {
+        char c = s.charAt(r);
+        if (seen.containsKey(c) &amp;&amp; seen.get(c) &gt;= l) {
+            l = seen.get(c) + 1;
+        }
+        seen.put(c, r);
+        best = Math.max(best, r - l + 1);
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def lengthOfLongestSubstring(s):
+    seen = {}
+    l = 0
+    best = 0
+    for r in range(len(s)):
+        c = s[r]
+        if c in seen and seen[c] &gt;= l:
+            l = seen[c] + 1
+        seen[c] = r
+        best = max(best, r - l + 1)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start empty.</strong> Track the last seen index of each letter in a map.</li>
+<li><strong>Grow window.</strong> &quot;a&quot; is unique in [0..0]. Length is 1, best = 1.</li>
+<li><strong>Grow window.</strong> &quot;b&quot; is unique in [0..1]. Length is 2, best = 2.</li>
+<li><strong>Grow window.</strong> &quot;c&quot; is unique in [0..2]. Length is 3, best = 3.</li>
+<li><strong>Jump past duplicate.</strong> &quot;a&quot; was already at 0 inside the window. Jump <code>l</code> to 1.</li>
+<li><strong>Jump past duplicate.</strong> &quot;b&quot; was already at 1 inside the window. Jump <code>l</code> to 2.</li>
+<li><strong>Jump past duplicate.</strong> &quot;c&quot; was already at 2 inside the window. Jump <code>l</code> to 3.</li>
+<li><strong>Jump past duplicate.</strong> &quot;b&quot; was already at 4 inside the window. Jump <code>l</code> to 5.</li>
+<li><strong>Jump past duplicate.</strong> &quot;b&quot; was already at 6 inside the window. Jump <code>l</code> to 7.</li>
+<li><strong>Done.</strong> The longest repeat-free substring has length 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/lfu-cache">LFU cache</a>. Next: <a href="/dsa-visual/p/longest-repeating-character-replacement">longest repeating character replacement</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

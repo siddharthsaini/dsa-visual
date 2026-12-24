@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Pow(x, n) (LeetCode 50) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Pow(x, n), animated step by step with C++, Java and Python code. Compute x raised to the power n (both positive, zero, and negative exponents) without…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/powx-n">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Pow(x, n) (LeetCode 50) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Pow(x, n), animated step by step with C++, Java and Python code. Compute x raised to the power n (both positive, zero, and negative exponents) without…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/powx-n">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Pow(x, n) (LeetCode 50)","description":"Pow(x, n), animated step by step with C++, Java and Python code. Compute x raised to the power n (both positive, zero, and negative exponents) without…","url":"https://www.siddharthsaini.com/dsa-visual/p/powx-n","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Pow(x, n)","item":"https://www.siddharthsaini.com/dsa-visual/p/powx-n"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Pow(x, n)</h1>
+<p>LeetCode 50 · Medium · Step 7 : Recursion [PatternWise] · Time O(log n) · Space O(log n)</p>
+<p>Compute x raised to the power n (both positive, zero, and negative exponents) without calling a built-in power function.</p>
+<p>Example: <code>x = 2, n = 10</code></p>
+<h2>The easy way</h2>
+<ol><li>If the exponent is negative, flip the base to 1/x and make the exponent positive.</li><li>Base case: any number to the power 0 is 1.</li><li>Solve half the exponent once, square it, and multiply by one extra a when k is odd.</li></ol>
+<p><strong>Remember:</strong> Repeatedly squaring cuts the exponent in half each step. Compute half = x^(n//2); if n is even return half × half, otherwise multiply by one extra x. Negative n simply flips x to 1/x and negates n.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    double myPow(double x, int n) {
+        long long k = n;
+        if (k &lt; 0) {
+            x = 1.0 / x;
+            k = -k;
+        }
+        return power(x, k);
+    }
+private:
+    double power(double a, long long k) {
+        if (k == 0)
+            return 1.0;
+        double half = power(a, k / 2);
+        if (k % 2 == 0)
+            return half * half;
+        return half * half * a;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public double myPow(double x, int n) {
+        long k = n;
+        if (k &lt; 0) {
+            x = 1.0 / x;
+            k = -k;
+        }
+        return power(x, k);
+    }
+    double power(double a, long k) {
+        if (k == 0)
+            return 1.0;
+        double half = power(a, k / 2);
+        if (k % 2 == 0)
+            return half * half;
+        return half * half * a;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def myPow(x, n):
+    if n &lt; 0:
+        x = 1 / x
+        n = -n
+    def power(a, k):
+        if k == 0:
+            return 1
+        half = power(a, k // 2)
+        if k % 2 == 0:
+            return half * half
+        return half * half * a
+    return power(x, n)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start myPow(2, 10).</strong> n = 10 is positive, so we go straight to power(2, 10).</li>
+<li><strong>Halve k = 10 → 5.</strong> Save half = power(2, 5) before multiplying.</li>
+<li><strong>Halve k = 5 → 2.</strong> Save half = power(2, 2) before multiplying.</li>
+<li><strong>Halve k = 2 → 1.</strong> Save half = power(2, 1) before multiplying.</li>
+<li><strong>Halve k = 1 → 0.</strong> Save half = power(2, 0) before multiplying.</li>
+<li><strong>Base case: k = 0.</strong> power(2, 0) returns 1. Now we unwind the stack, squaring at each frame.</li>
+<li><strong>Unwind k = 1: 2.</strong> k = 1 is odd: 1 × 1 × 2 = 2.</li>
+<li><strong>Unwind k = 2: 4.</strong> k = 2 is even: 2 × 2 = 4.</li>
+<li><strong>Unwind k = 5: 32.</strong> k = 5 is odd: 4 × 4 × 2 = 32.</li>
+<li><strong>Unwind k = 10: 1024.</strong> k = 10 is even: 32 × 32 = 1024.</li>
+<li><strong>Finished.</strong> 2^10 = 1024 computed in just 4 multiplications.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/copy-list-with-random-pointer">Clone a Linked List with random and next pointer</a>. Next: <a href="/dsa-visual/p/count-good-numbers">Count Good numbers</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

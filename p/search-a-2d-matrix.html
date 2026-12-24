@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Search in a 2 D matrix (LeetCode 74) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Search in a 2 D matrix, animated step by step with C++, Java and Python code. Each row is sorted, and the first integer of each row is greater than the last…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Search in a 2 D matrix (LeetCode 74) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Search in a 2 D matrix, animated step by step with C++, Java and Python code. Each row is sorted, and the first integer of each row is greater than the last…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Search in a 2 D matrix (LeetCode 74)","description":"Search in a 2 D matrix, animated step by step with C++, Java and Python code. Each row is sorted, and the first integer of each row is greater than the last…","url":"https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Search in a 2 D matrix","item":"https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Search in a 2 D matrix</h1>
+<p>LeetCode 74 · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log(mn)) · Space O(1)</p>
+<p>Each row is sorted, and the first integer of each row is greater than the last of the previous row. Return True if target is in the matrix.</p>
+<p>Example: <code>mat = [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], target = 16</code></p>
+<h2>The easy way</h2>
+<ol><li>Imagine all rows laid end-to-end as one sorted list from <code>0</code> to <code>rows * cols - 1</code>.</li><li>Turn flat index <code>mid</code> into <code>(row, col)</code> using integer division and remainder by <code>cols</code>.</li><li>Compare <code>val</code> to <code>target</code> and discard half the matrix just like ordinary binary search.</li></ol>
+<p><strong>Remember:</strong> Treat the m × n matrix as one flattened sorted array of length m·n. Index <code>mid</code> maps back to row <code>mid // cols</code> and column <code>mid % cols</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>bool searchMatrix(const vector&lt;vector&lt;int&gt;&gt;&amp; mat, int target) {
+    int rows = mat.size(), cols = mat[0].size();
+    int lo = 0, hi = rows * cols - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int val = mat[mid / cols][mid % cols];
+        if (val == target)
+            return true;
+        else if (val &lt; target)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return false;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean searchMatrix(int[][] mat, int target) {
+    int rows = mat.length, cols = mat[0].length;
+    int lo = 0, hi = rows * cols - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int val = mat[mid / cols][mid % cols];
+        if (val == target)
+            return true;
+        else if (val &lt; target)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return false;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def searchMatrix(mat, target):
+    rows, cols = len(mat), len(mat[0])
+    lo, hi = 0, rows * cols - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        val = mat[mid // cols][mid % cols]
+        if val == target:
+            return True
+        elif val &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return False</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Flattened 0..11.</strong> Read the 3×4 matrix as one sorted array of 12 cells. Searching for 16.</li>
+<li><strong>mid = 5 → (1, 1) = 11.</strong> 11 &lt; 16: drop indices &lt;= 5, set lo = 6.</li>
+<li><strong>mid = 8 → (2, 0) = 23.</strong> 23 &gt; 16: drop indices &gt;= 8, set hi = 7.</li>
+<li><strong>Found at (1, 2).</strong> mid = 6 → (1, 2) holds 16 == 16. Return True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/median-of-two-sorted-arrays">Median of 2 sorted arrays</a>. Next: <a href="/dsa-visual/p/search-a-2d-matrix-ii">Search in a row and column wise sorted matrix</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

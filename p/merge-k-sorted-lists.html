@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Sort K sorted array (LeetCode 23) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Sort K sorted array, animated step by step with C++, Java and Python code. Merge k sorted linked lists into one sorted linked list and return its head.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/merge-k-sorted-lists">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Sort K sorted array (LeetCode 23) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Sort K sorted array, animated step by step with C++, Java and Python code. Merge k sorted linked lists into one sorted linked list and return its head.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/merge-k-sorted-lists">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sort K sorted array (LeetCode 23)","description":"Sort K sorted array, animated step by step with C++, Java and Python code. Merge k sorted linked lists into one sorted linked list and return its head.","url":"https://www.siddharthsaini.com/dsa-visual/p/merge-k-sorted-lists","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Sort K sorted array","item":"https://www.siddharthsaini.com/dsa-visual/p/merge-k-sorted-lists"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Sort K sorted array</h1>
+<p>LeetCode 23 · Hard · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(N log k) · Space O(k)</p>
+<p>Merge k sorted linked lists into one sorted linked list and return its head.</p>
+<p>Example: <code>lists = [[1, 4, 5], [1, 3, 4], [2, 6]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Put each non-empty list head (its value and list index) into a min-heap so the smallest head is always on top.</li><li>Each time we pop the smallest head, advance that list pointer and push its new head if one exists.</li><li>Link the popped node onto the growing output list until the heap is empty.</li></ol>
+<p><strong>Remember:</strong> At any moment the next smallest value must be one of the current list heads. Keep those heads in a min-heap, pop the smallest, and push its next node.</p>
+<h2>C++ solution</h2>
+<pre><code>ListNode* mergeKLists(vector&lt;ListNode*&gt;&amp; lists) {
+    vector&lt;ListNode*&gt; cur = lists;
+    priority_queue&lt;pair&lt;int, int&gt;, vector&lt;pair&lt;int, int&gt;&gt;, greater&lt;&gt;&gt; heap;
+    for (int i = 0; i &lt; (int)cur.size(); i++) {
+        ListNode* node = cur[i];
+        if (node != nullptr) {
+            heap.push({node-&gt;val, i});
+        }
+    }
+    ListNode* head = nullptr;
+    ListNode* tail = nullptr;
+    while (!heap.empty()) {
+        auto [val, i] = heap.top(); heap.pop();
+        ListNode* node = cur[i];
+        cur[i] = node-&gt;next;
+        if (cur[i] != nullptr) {
+            heap.push({cur[i]-&gt;val, i});
+        }
+        if (head == nullptr) {
+            head = node;
+            tail = node;
+        } else {
+            tail-&gt;next = node;
+            tail = node;
+        }
+    }
+    return head;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>ListNode mergeKLists(ListNode[] lists) {
+    ListNode[] cur = lists.clone();
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; a[0] - b[0]);
+    for (int i = 0; i &lt; cur.length; i++) {
+        ListNode node = cur[i];
+        if (node != null) {
+            heap.add(new int[]{node.val, i});
+        }
+    }
+    ListNode head = null;
+    ListNode tail = null;
+    while (!heap.isEmpty()) {
+        int[] top = heap.poll();
+        int i = top[1];
+        ListNode node = cur[i];
+        cur[i] = node.next;
+        if (cur[i] != null) {
+            heap.add(new int[]{cur[i].val, i});
+        }
+        if (head == null) {
+            head = node;
+            tail = node;
+        } else {
+            tail.next = node;
+            tail = node;
+        }
+    }
+    return head;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def mergeKLists(lists):
+    cur = list(lists)
+    heap = []
+    for i, node in enumerate(cur):
+        if node:
+            heappush(heap, (node.val, i))
+    head = None
+    tail = None
+    while heap:
+        val, i = heappop(heap)
+        node = cur[i]
+        cur[i] = node.next
+        if cur[i]:
+            heappush(heap, (cur[i].val, i))
+        if head is None:
+            head = node
+            tail = node
+        else:
+            tail.next = node
+            tail = node
+    return head</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed the heap.</strong> Push the head of every non-empty list into the min-heap: 1 (L1), 1 (L2), 2 (L3).</li>
+<li><strong>Pop 1 (L1).</strong> Pop smallest head 1 from list 1 and append it to merged. Push its next node 4.</li>
+<li><strong>Pop 1 (L2).</strong> Pop smallest head 1 from list 2 and append it to merged. Push its next node 3.</li>
+<li><strong>Pop 2 (L3).</strong> Pop smallest head 2 from list 3 and append it to merged. Push its next node 6.</li>
+<li><strong>Pop 3 (L2).</strong> Pop smallest head 3 from list 2 and append it to merged. Push its next node 4.</li>
+<li><strong>Pop 4 (L1).</strong> Pop smallest head 4 from list 1 and append it to merged. Push its next node 5.</li>
+<li><strong>Pop 4 (L2).</strong> Pop smallest head 4 from list 2 and append it to merged. List 2 is now exhausted.</li>
+<li><strong>Pop 5 (L1).</strong> Pop smallest head 5 from list 1 and append it to merged. List 1 is now exhausted.</li>
+<li><strong>Pop 6 (L3).</strong> Pop smallest head 6 from list 3 and append it to merged. List 3 is now exhausted.</li>
+<li><strong>Done.</strong> Heap is empty and all 8 nodes are linked in sorted order.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/insert-interval">Insert Interval</a>. Next: <a href="/dsa-visual/p/task-scheduler">Task Scheduler</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

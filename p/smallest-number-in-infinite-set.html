@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Smallest Number in Infinite Set (LeetCode 2336) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/smallest-number-in-infinite-set">
+  <meta name="description" content="Smallest Number in Infinite Set, animated step by step with C++, Java and Python code. A set starts with every positive integer. Support two operations…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/smallest-number-in-infinite-set">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Smallest Number in Infinite Set (LeetCode 2336) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/smallest-number-in-infinite-set">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Smallest Number in Infinite Set, animated step by step with C++, Java and Python code. A set starts with every positive integer. Support two operations…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/smallest-number-in-infinite-set">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Smallest Number in Infinite Set (LeetCode 2336)","description":"Smallest Number in Infinite Set, animated step by step with Java and Python code. A set starts with every positive integer. Support two operations: remove…","url":"https://www.leet-visual.app/p/smallest-number-in-infinite-set","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Smallest Number in Infinite Set","item":"https://www.leet-visual.app/p/smallest-number-in-infinite-set"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Smallest Number in Infinite Set (LeetCode 2336)","description":"Smallest Number in Infinite Set, animated step by step with C++, Java and Python code. A set starts with every positive integer. Support two operations…","url":"https://www.siddharthsaini.com/dsa-visual/p/smallest-number-in-infinite-set","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Heap / Priority Queue","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Smallest Number in Infinite Set","item":"https://www.siddharthsaini.com/dsa-visual/p/smallest-number-in-infinite-set"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Heap / Priority Queue</p>
+<p><a href="/dsa-visual/">All problems</a> / Heap / Priority Queue</p>
 <h1>Smallest Number in Infinite Set</h1>
 <p>LeetCode 2336 · Medium · Heap / Priority Queue · Time O(log n) per call · Space O(numbers added back)</p>
 <p>A set starts with every positive integer. Support two operations: remove and return the smallest, and put a number back.</p>
@@ -42,6 +42,27 @@
 <h2>The easy way</h2>
 <ol><li>Keep a counter for the next unused number.</li><li>Someone gave a number back? Hand that out first. Otherwise use the counter.</li><li>Numbers given back go into a small heap.</li></ol>
 <p><strong>Remember:</strong> The untouched numbers are always &quot;everything from <code>next</code> upward&quot;, so a counter covers them. Only numbers that were put back need a heap.</p>
+<h2>C++ solution</h2>
+<pre><code>class SmallestInfiniteSet {
+    int next = 1;
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; heap;
+    unordered_set&lt;int&gt; added;
+public:
+    int popSmallest() {
+        if (!heap.empty()) {
+            int x = heap.top(); heap.pop(); added.erase(x);
+            return x;
+        }
+        next++;
+        return next - 1;
+    }
+
+    void addBack(int num) {
+        if (num &lt; next &amp;&amp; !added.count(num)) {
+            heap.push(num); added.insert(num);
+        }
+    }
+};</code></pre>
 <h2>Java solution</h2>
 <pre><code>class SmallestInfiniteSet {
     private int next = 1;
@@ -84,12 +105,9 @@
 <li><strong>addBack(1).</strong> 1 is below <code>next</code>, so it is currently missing. Put it in the heap.</li>
 <li><strong>popSmallest().</strong> The heap is not empty, and anything in it is smaller than <code>next</code>. Return 1.</li>
 <li><strong>popSmallest().</strong> The heap is empty. Return 3 and advance the counter.</li></ol>
-<p>Previous: <a href="/p/kth-largest-element-in-an-array">Kth Largest Element in an Array</a>. Next: <a href="/p/maximum-subsequence-score">Maximum Subsequence Score</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/kth-largest-element-in-an-array">Kth Largest Element in an Array</a>. Next: <a href="/dsa-visual/p/maximum-subsequence-score">Maximum Subsequence Score</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

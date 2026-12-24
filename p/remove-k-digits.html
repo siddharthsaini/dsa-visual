@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Remove k Digits (LeetCode 402) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Remove k Digits, animated step by step with C++, Java and Python code. Remove k digits from the number string num so the remaining digits form the smallest…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/remove-k-digits">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Remove k Digits (LeetCode 402) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Remove k Digits, animated step by step with C++, Java and Python code. Remove k digits from the number string num so the remaining digits form the smallest…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/remove-k-digits">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Remove k Digits (LeetCode 402)","description":"Remove k Digits, animated step by step with C++, Java and Python code. Remove k digits from the number string num so the remaining digits form the smallest…","url":"https://www.siddharthsaini.com/dsa-visual/p/remove-k-digits","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Remove k Digits","item":"https://www.siddharthsaini.com/dsa-visual/p/remove-k-digits"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Remove k Digits</h1>
+<p>LeetCode 402 · Medium · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(n)</p>
+<p>Remove k digits from the number string num so the remaining digits form the smallest possible integer.</p>
+<p>Example: <code>num = &quot;1432219&quot;, k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Build the answer left to right on a stack, preferring smaller digits early.</li><li>If a new digit is smaller than the top and k &gt; 0, pop the bigger top digit and spend 1 removal.</li><li>If removals remain after scanning (digits were already rising), trim them from the right end.</li><li>Skip any leading zeros, and return &quot;0&quot; if nothing is left.</li></ol>
+<p><strong>Remember:</strong> Keep a monotonic increasing stack of digits. Whenever a smaller digit arrives and we still have removals left, drop the larger digit on top.</p>
+<h2>C++ solution</h2>
+<pre><code>string removeKdigits(string num, int k) {
+    string st;
+    for (char d : num) {
+        while (k &gt; 0 &amp;&amp; !st.empty() &amp;&amp; st.back() &gt; d) {
+            st.pop_back();
+            k--;
+        }
+        st.push_back(d);
+    }
+    while (k &gt; 0) {
+        st.pop_back();
+        k--;
+    }
+    size_t i = 0;
+    while (i &lt; st.size() &amp;&amp; st[i] == '0')
+        i++;
+    string res = st.substr(i);
+    return res.empty() ? &quot;0&quot; : res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>String removeKdigits(String num, int k) {
+    Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+    for (char d : num.toCharArray()) {
+        while (k &gt; 0 &amp;&amp; !st.isEmpty() &amp;&amp; st.peek() &gt; d) {
+            st.pop();
+            k--;
+        }
+        st.push(d);
+    }
+    while (k &gt; 0) {
+        st.pop();
+        k--;
+    }
+    int i = 0;
+    while (i &lt; list.size() &amp;&amp; list.get(i) == '0') i++;
+    String res = String.join(&quot;&quot;, list.subList(i, list.size()));
+    return res.isEmpty() ? &quot;0&quot; : res;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def removeKdigits(num, k):
+    st = []
+    for d in num:
+        while k &gt; 0 and st and st[-1] &gt; d:
+            st.pop()
+            k -= 1
+        st.append(d)
+    while k &gt; 0:
+        st.pop()
+        k -= 1
+    i = 0
+    while i &lt; len(st) and st[i] == &quot;0&quot;:
+        i += 1
+    res = &quot;&quot;.join(st[i:])
+    return res if res else &quot;0&quot;</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Keep earlier digits as small as possible. Budget k = 3 removals.</li>
+<li><strong>Keep &quot;1&quot;.</strong> Push &quot;1&quot;. Stack stays non-decreasing while k &gt; 0.</li>
+<li><strong>Keep &quot;4&quot;.</strong> Push &quot;4&quot;. Stack stays non-decreasing while k &gt; 0.</li>
+<li><strong>Drop &quot;4&quot; before &quot;3&quot;.</strong> &quot;4&quot; &gt; &quot;3&quot;, so removing &quot;4&quot; lowers the number. k = 2.</li>
+<li><strong>Keep &quot;3&quot;.</strong> Push &quot;3&quot;. Stack stays non-decreasing while k &gt; 0.</li>
+<li><strong>Drop &quot;3&quot; before &quot;2&quot;.</strong> &quot;3&quot; &gt; &quot;2&quot;, so removing &quot;3&quot; lowers the number. k = 1.</li>
+<li><strong>Keep &quot;2&quot;.</strong> Push &quot;2&quot;. Stack stays non-decreasing while k &gt; 0.</li>
+<li><strong>Keep &quot;2&quot;.</strong> Push &quot;2&quot;. Stack stays non-decreasing while k &gt; 0.</li>
+<li><strong>Drop &quot;2&quot; before &quot;1&quot;.</strong> &quot;2&quot; &gt; &quot;1&quot;, so removing &quot;2&quot; lowers the number. k = 0.</li>
+<li><strong>Keep &quot;1&quot;.</strong> Push &quot;1&quot;. Stack stays non-decreasing while k &gt; 0.</li>
+<li><strong>Keep &quot;9&quot;.</strong> Push &quot;9&quot;. Stack stays non-decreasing while k &gt; 0.</li>
+<li><strong>Done -&gt; &quot;1219&quot;.</strong> k is 0 and there are no leading zeros. Smallest possible number is &quot;1219&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/sum-of-subarray-ranges">Sum of subarray ranges</a>. Next: <a href="/dsa-visual/p/largest-rectangle-in-histogram">Largest rectangle in a histogram</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

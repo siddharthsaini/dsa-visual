@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Longest happy prefix (LeetCode 1392) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Longest happy prefix, animated step by step with C++, Java and Python code. A **happy prefix** of s is a non-empty string that is both a proper prefix and a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/longest-happy-prefix">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Longest happy prefix (LeetCode 1392) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Longest happy prefix, animated step by step with C++, Java and Python code. A **happy prefix** of s is a non-empty string that is both a proper prefix and a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/longest-happy-prefix">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest happy prefix (LeetCode 1392)","description":"Longest happy prefix, animated step by step with C++, Java and Python code. A **happy prefix** of s is a non-empty string that is both a proper prefix and a…","url":"https://www.siddharthsaini.com/dsa-visual/p/longest-happy-prefix","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 18 : Strings","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Longest happy prefix","item":"https://www.siddharthsaini.com/dsa-visual/p/longest-happy-prefix"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 18 : Strings</p>
+<h1>Longest happy prefix</h1>
+<p>LeetCode 1392 · Hard · Step 18 : Strings · Time O(n) · Space O(n)</p>
+<p>A **happy prefix** of <code>s</code> is a non-empty string that is both a proper prefix and a proper suffix of <code>s</code>. Return the longest one, or <code>&quot;&quot;</code> if none exists.</p>
+<p>Example: <code>s = &quot;ababab&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Track j, the length of the best prefix-suffix match ending at the previous index.</li><li>On mismatch, fall back to lps[j − 1] until chars match or j hits 0. On match, extend j and save lps[i].</li><li>lps[-1] is the answer length. Return the first lps[-1] characters of s.</li></ol>
+<p><strong>Remember:</strong> This is literally the last entry of KMP's LPS (Longest Proper Prefix-Suffix) array! Build <code>lps</code> in O(n) and slice <code>s[:lps[-1]]</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>string longestPrefix(string s) {
+    int n = (int)s.size();
+    vector&lt;int&gt; lps(n, 0);
+    int j = 0;
+    for (int i = 1; i &lt; n; i++) {
+        while (j &gt; 0 &amp;&amp; s[i] != s[j]) {
+            j = lps[j - 1];
+        }
+        if (s[i] == s[j]) {
+            j++;
+        }
+        lps[i] = j;
+    }
+    return s.substr(0, lps.back());
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public String longestPrefix(String s) {
+    int n = s.length();
+    int[] lps = new int[n];
+    int j = 0;
+    for (int i = 1; i &lt; n; i++) {
+        while (j &gt; 0 &amp;&amp; s.charAt(i) != s.charAt(j)) {
+            j = lps[j - 1];
+        }
+        if (s.charAt(i) == s.charAt(j)) {
+            j++;
+        }
+        lps[i] = j;
+    }
+    return s.substring(0, lps[n - 1]);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def longestPrefix(s):
+    n = len(s)
+    lps = [0] * n
+    j = 0
+    for i in range(1, n):
+        while j &gt; 0 and s[i] != s[j]:
+            j = lps[j - 1]
+        if s[i] == s[j]:
+            j += 1
+        lps[i] = j
+    return s[:lps[-1]]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>KMP LPS table.</strong> <code>lps[i]</code> = length of the longest proper prefix of <code>s[0..i]</code> that is also a suffix of <code>s[0..i]</code>.</li>
+<li><strong>No border at i=1.</strong> No non-empty proper prefix ends at 1.</li>
+<li><strong>Match at i=2 → lps[2]=1.</strong> Prefix &quot;a&quot; matches suffix ending at 2.</li>
+<li><strong>Match at i=3 → lps[3]=2.</strong> Prefix &quot;ab&quot; matches suffix ending at 3.</li>
+<li><strong>Match at i=4 → lps[4]=3.</strong> Prefix &quot;aba&quot; matches suffix ending at 4.</li>
+<li><strong>Match at i=5 → lps[5]=4.</strong> Prefix &quot;abab&quot; matches suffix ending at 5.</li>
+<li><strong>Happy prefix found!.</strong> <code>lps[-1] = 4</code>, so the longest happy prefix is **&quot;abab&quot;**.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/shortest-palindrome">Shortest Palindrome</a>. Next: <a href="/dsa-visual/p/delete-node-in-a-linked-list">Deleting a node in LinkedList</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

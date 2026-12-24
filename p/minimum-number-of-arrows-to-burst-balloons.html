@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Minimum Number of Arrows to Burst Balloons (LeetCode 452) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Minimum Number of Arrows to Burst Balloons, animated step by step with Java and Python code. Balloons are spans along a wall. An arrow shot straight up at x…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons">
+  <meta name="description" content="Minimum Number of Arrows to Burst Balloons, animated step by step with C++, Java and Python code. Balloons are spans along a wall. An arrow shot straight up…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-arrows-to-burst-balloons">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Minimum Number of Arrows to Burst Balloons (LeetCode 452) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Minimum Number of Arrows to Burst Balloons, animated step by step with Java and Python code. Balloons are spans along a wall. An arrow shot straight up at x…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Minimum Number of Arrows to Burst Balloons, animated step by step with C++, Java and Python code. Balloons are spans along a wall. An arrow shot straight up…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-arrows-to-burst-balloons">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Number of Arrows to Burst Balloons (LeetCode 452)","description":"Minimum Number of Arrows to Burst Balloons, animated step by step with Java and Python code. Balloons are spans along a wall. An arrow shot straight up at x…","url":"https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Intervals","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Minimum Number of Arrows to Burst Balloons","item":"https://www.leet-visual.app/p/minimum-number-of-arrows-to-burst-balloons"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Number of Arrows to Burst Balloons (LeetCode 452)","description":"Minimum Number of Arrows to Burst Balloons, animated step by step with C++, Java and Python code. Balloons are spans along a wall. An arrow shot straight up…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-arrows-to-burst-balloons","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Intervals","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum Number of Arrows to Burst Balloons","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-arrows-to-burst-balloons"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Intervals</p>
+<p><a href="/dsa-visual/">All problems</a> / Intervals</p>
 <h1>Minimum Number of Arrows to Burst Balloons</h1>
 <p>LeetCode 452 · Medium · Intervals · Time O(n log n) · Space O(1)</p>
 <p>Balloons are spans along a wall. An arrow shot straight up at x pops every balloon covering x. What is the fewest arrows needed?</p>
@@ -42,6 +42,18 @@
 <h2>The easy way</h2>
 <ol><li>Sort balloons by their right edge.</li><li>First unpopped balloon: shoot at its right edge.</li><li>That arrow also pops every balloon it touches. Skip those.</li></ol>
 <p><strong>Remember:</strong> Sort by right edge and shoot at the right edge of the first unpopped balloon. That is the last possible spot for it, so it catches as many later balloons as it can.</p>
+<h2>C++ solution</h2>
+<pre><code>int findMinArrowShots(vector&lt;vector&lt;int&gt;&gt;&amp; points) {
+    sort(points.begin(), points.end(), [](const auto&amp; p, const auto&amp; q) { return p[1] &lt; q[1]; });
+    int arrows = 0; long long x = LLONG_MIN;
+    for (const auto&amp; p : points) {
+        if (p[0] &gt; x) {
+            arrows++;
+            x = p[1];
+        }
+    }
+    return arrows;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int findMinArrowShots(int[][] points) {
     Arrays.sort(points, (p, q) -&gt; Integer.compare(p[1], q[1]));
@@ -71,12 +83,9 @@
 <li><strong>New arrow.</strong> This balloon starts after the last arrow. Shoot a new one at its right edge, x = 12.</li>
 <li><strong>Already popped.</strong> The arrow at x = 12 passes through this balloon too.</li>
 <li><strong>All popped.</strong> 2 arrows are enough.</li></ol>
-<p>Previous: <a href="/p/non-overlapping-intervals">Non-overlapping Intervals</a>. Next: <a href="/p/daily-temperatures">Daily Temperatures</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/non-overlapping-intervals">Non-overlapping Intervals</a>. Next: <a href="/dsa-visual/p/daily-temperatures">Daily Temperatures</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

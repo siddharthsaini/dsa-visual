@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Number of Distinct Islands [dfs multisource] (LeetCode 711) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Number of Distinct Islands [dfs multisource], animated step by step with C++, Java and Python code. Count how many distinct island shapes exist if two…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-islands-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Number of Distinct Islands [dfs multisource] (LeetCode 711) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Number of Distinct Islands [dfs multisource], animated step by step with C++, Java and Python code. Count how many distinct island shapes exist if two…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-islands-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of Distinct Islands [dfs multisource] (LeetCode 711)","description":"Number of Distinct Islands [dfs multisource], animated step by step with C++, Java and Python code. Count how many distinct island shapes exist if two…","url":"https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-islands-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Number of Distinct Islands [dfs multisource]","item":"https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-islands-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Number of Distinct Islands [dfs multisource]</h1>
+<p>LeetCode 711 · Hard · Step 15 : Graphs [Concepts &amp; Problems] · Time O(R × C log(R × C)) · Space O(R × C)</p>
+<p>Count how many distinct island shapes exist if two islands are considered the same after any rotation or reflection.</p>
+<p>Example: <code>grid = 4×5 grid with 2 rotated L-shapes and 1 single cell</code></p>
+<h2>The easy way</h2>
+<ol><li>dfs collects all (r, c) coordinates of one island and sinks them to 0 so it is not counted twice.</li><li>Generate all 8 symmetries by combining sign flips (±1, ±1) with optionally swapping r and c.</li><li>Shift each transformed shape so its smallest cell sits at (0, 0), then pick the minimum tuple as its canonical signature.</li><li>Insert each canonical signature into a set and return its size.</li></ol>
+<p><strong>Remember:</strong> Collect each island’s cells via DFS. Normalize by generating all 8 reflections/rotations, sorting each, shifting its first cell to (0, 0), and keeping the lexicographically smallest tuple.</p>
+<h2>C++ solution</h2>
+<pre><code>int numDistinctIslands2(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+    int R = grid.size(), C = grid[0].size();
+    set&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; shapes;
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (grid[r][c] == 1) {
+                vector&lt;pair&lt;int, int&gt;&gt; pts;
+                dfs(grid, r, c, pts, R, C);
+                shapes.insert(norm(pts));
+            }
+        }
+    }
+    return shapes.size();
+}
+void dfs(vector&lt;vector&lt;int&gt;&gt;&amp; grid, int r, int c, vector&lt;pair&lt;int, int&gt;&gt;&amp; pts, int R, int C) {
+    if (r &lt; 0 || r &gt;= R || c &lt; 0 || c &gt;= C || grid[r][c] == 0) return;
+    grid[r][c] = 0;
+    pts.push_back({r, c});
+    dfs(grid, r + 1, c, pts, R, C); dfs(grid, r - 1, c, pts, R, C);
+    dfs(grid, r, c + 1, pts, R, C); dfs(grid, r, c - 1, pts, R, C);
+}
+vector&lt;pair&lt;int, int&gt;&gt; norm(const vector&lt;pair&lt;int, int&gt;&gt;&amp; pts) {
+    vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; forms;
+    int signs[4][2] = {{1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+    for (auto&amp; sg : signs) {
+        vector&lt;pair&lt;int, int&gt;&gt; a, b;
+        for (auto [r, c] : pts) {
+            a.push_back({sg[0] * r, sg[1] * c});
+            b.push_back({sg[0] * c, sg[1] * r});
+        }
+        sort(a.begin(), a.end());
+        sort(b.begin(), b.end());
+        for (auto&amp; s : {a, b}) {
+            auto [r0, c0] = s[0];
+            vector&lt;pair&lt;int, int&gt;&gt; shifted;
+            for (auto [r, c] : s) shifted.push_back({r - r0, c - c0});
+            forms.push_back(move(shifted));
+        }
+    }
+    return *min_element(forms.begin(), forms.end());
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int numDistinctIslands2(int[][] grid) {
+    int R = grid.length, C = grid[0].length;
+    Set&lt;String&gt; shapes = new HashSet&lt;&gt;();
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (grid[r][c] == 1) {
+                List&lt;int[]&gt; pts = new ArrayList&lt;&gt;();
+                dfs(grid, r, c, pts, R, C);
+                shapes.add(norm(pts));
+            }
+        }
+    }
+    return shapes.size();
+}
+void dfs(int[][] grid, int r, int c, List&lt;int[]&gt; pts, int R, int C) {
+    if (r &lt; 0 || r &gt;= R || c &lt; 0 || c &gt;= C || grid[r][c] == 0) return;
+    grid[r][c] = 0;
+    pts.add(new int[]{r, c});
+    dfs(grid, r + 1, c, pts, R, C); dfs(grid, r - 1, c, pts, R, C);
+    dfs(grid, r, c + 1, pts, R, C); dfs(grid, r, c - 1, pts, R, C);
+}
+String norm(List&lt;int[]&gt; pts) {
+    List&lt;String&gt; forms = new ArrayList&lt;&gt;();
+    int[][] signs = {{1,1},{1,-1},{-1,1},{-1,-1}};
+    for (int[] sg : signs) {
+        for (int swap = 0; swap &lt; 2; swap++) {
+            List&lt;int[]&gt; s = new ArrayList&lt;&gt;();
+            for (int[] p : pts) s.add(swap == 0 ? new int[]{sg[0]*p[0], sg[1]*p[1]} : new int[]{sg[0]*p[1], sg[1]*p[0]});
+            s.sort((x, y) -&gt; x[0] != y[0] ? x[0] - y[0] : x[1] - y[1]);
+            int r0 = s.get(0)[0], c0 = s.get(0)[1];
+            StringBuilder sb = new StringBuilder();
+            for (int[] p : s) sb.append(p[0]-r0).append(',').append(p[1]-c0).append(';');
+            forms.add(sb.toString());
+        }
+    }
+    Collections.sort(forms); return forms.get(0);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def numDistinctIslands2(grid):
+    R, C = len(grid), len(grid[0])
+    def dfs(r, c, pts):
+        if r &lt; 0 or r &gt;= R or c &lt; 0 or c &gt;= C or grid[r][c] == 0:
+            return
+        grid[r][c] = 0
+        pts.append((r, c))
+        dfs(r + 1, c, pts); dfs(r - 1, c, pts)
+        dfs(r, c + 1, pts); dfs(r, c - 1, pts)
+    def norm(pts):
+        forms = []
+        for sx, sy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            a = sorted([(sx * r, sy * c) for r, c in pts])
+            b = sorted([(sx * c, sy * r) for r, c in pts])
+            for s in (a, b):
+                r0, c0 = s[0]
+                forms.append(tuple([(r - r0, c - c0) for r, c in s]))
+        return min(forms)
+    shapes = set()
+    for r in range(R):
+        for c in range(C):
+            if grid[r][c] == 1:
+                pts = []
+                dfs(r, c, pts)
+                shapes.add(norm(pts))
+    return len(shapes)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Three islands on the grid.</strong> Top-left L, single cell in the middle, and bottom-right rotated L.</li>
+<li><strong>Island #1: L-shape.</strong> Canonical shape after 8 symmetries + origin shift: (0,0)(0,1)(1,0).</li>
+<li><strong>Island #2: single cell.</strong> Canonical shape: (0,0). Different from L, so set size is 2.</li>
+<li><strong>Island #3: rotated L.</strong> Its 180° rotation matches (0,0)(0,1)(1,0)! Already in shapes.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/word-ladder-ii">Word ladder - 2</a>. Next: <a href="/dsa-visual/p/is-graph-bipartite">Bipartite Graph (DFS)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

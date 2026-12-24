@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>String Compression (LeetCode 443) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="String Compression, animated step by step with Java and Python code. Compress runs of repeated characters in place: write the character, then the run length…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/string-compression">
+  <meta name="description" content="String Compression, animated step by step with C++, Java and Python code. Compress runs of repeated characters in place: write the character, then the run…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/string-compression">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="String Compression (LeetCode 443) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="String Compression, animated step by step with Java and Python code. Compress runs of repeated characters in place: write the character, then the run length…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/string-compression">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="String Compression, animated step by step with C++, Java and Python code. Compress runs of repeated characters in place: write the character, then the run…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/string-compression">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"String Compression (LeetCode 443)","description":"String Compression, animated step by step with Java and Python code. Compress runs of repeated characters in place: write the character, then the run length…","url":"https://www.leet-visual.app/p/string-compression","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"String Compression","item":"https://www.leet-visual.app/p/string-compression"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"String Compression (LeetCode 443)","description":"String Compression, animated step by step with C++, Java and Python code. Compress runs of repeated characters in place: write the character, then the run…","url":"https://www.siddharthsaini.com/dsa-visual/p/string-compression","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"String Compression","item":"https://www.siddharthsaini.com/dsa-visual/p/string-compression"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Array / String</p>
+<p><a href="/dsa-visual/">All problems</a> / Array / String</p>
 <h1>String Compression</h1>
 <p>LeetCode 443 · Medium · Array / String · Time O(n) · Space O(1)</p>
 <p>Compress runs of repeated characters in place: write the character, then the run length if it is more than 1. Return the new length.</p>
@@ -42,6 +42,24 @@
 <h2>The easy way</h2>
 <ol><li>Count how many times the same letter repeats in a row.</li><li>Write the letter, then the count if it is more than 1.</li><li>Jump to the next letter. The write position is the new length.</li></ol>
 <p><strong>Remember:</strong> A read pointer measures each run; a write pointer lays down the compressed form behind it. The writer can never overtake the reader.</p>
+<h2>C++ solution</h2>
+<pre><code>int compress(vector&lt;char&gt;&amp; chars) {
+    int w = 0, i = 0, n = chars.size();
+    while (i &lt; n) {
+        int j = i;
+        while (j &lt; n &amp;&amp; chars[j] == chars[i]) {
+            j++;
+        }
+        chars[w++] = chars[i];
+        if (j - i &gt; 1) {
+            for (char d : to_string(j - i)) {
+                chars[w++] = d;
+            }
+        }
+        i = j;
+    }
+    return w;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int compress(char[] chars) {
     int w = 0, i = 0;
@@ -82,12 +100,9 @@
 <li><strong>Measure the run.</strong> From index 4, &quot;c&quot; repeats 3 times.</li>
 <li><strong>Write it down.</strong> Write &quot;c&quot; and the count 3 at the write pointer.</li>
 <li><strong>New length.</strong> The first 6 cells hold the compressed text. Return 6.</li></ol>
-<p>Previous: <a href="/p/increasing-triplet-subsequence">Increasing Triplet Subsequence</a>. Next: <a href="/p/move-zeroes">Move Zeroes</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/increasing-triplet-subsequence">Increasing Triplet Subsequence</a>. Next: <a href="/dsa-visual/p/move-zeroes">Move Zeroes</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

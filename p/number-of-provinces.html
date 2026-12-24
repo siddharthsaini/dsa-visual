@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Number of Provinces (LeetCode 547) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Number of Provinces, animated step by step with Java and Python code. Cities are joined by roads. A province is a group of cities connected to each other…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/number-of-provinces">
+  <meta name="description" content="Number of Provinces, animated step by step with C++, Java and Python code. Cities are joined by roads. A province is a group of cities connected to each…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/number-of-provinces">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Number of Provinces (LeetCode 547) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Number of Provinces, animated step by step with Java and Python code. Cities are joined by roads. A province is a group of cities connected to each other…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/number-of-provinces">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Number of Provinces, animated step by step with C++, Java and Python code. Cities are joined by roads. A province is a group of cities connected to each…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/number-of-provinces">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of Provinces (LeetCode 547)","description":"Number of Provinces, animated step by step with Java and Python code. Cities are joined by roads. A province is a group of cities connected to each other…","url":"https://www.leet-visual.app/p/number-of-provinces","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Number of Provinces","item":"https://www.leet-visual.app/p/number-of-provinces"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of Provinces (LeetCode 547)","description":"Number of Provinces, animated step by step with C++, Java and Python code. Cities are joined by roads. A province is a group of cities connected to each…","url":"https://www.siddharthsaini.com/dsa-visual/p/number-of-provinces","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Number of Provinces","item":"https://www.siddharthsaini.com/dsa-visual/p/number-of-provinces"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Graphs · DFS</p>
+<p><a href="/dsa-visual/">All problems</a> / Graphs · DFS</p>
 <h1>Number of Provinces</h1>
 <p>LeetCode 547 · Medium · Graphs · DFS · Time O(n²) · Space O(n)</p>
 <p>Cities are joined by roads. A province is a group of cities connected to each other directly or through other cities. How many provinces are there?</p>
@@ -42,6 +42,26 @@
 <h2>The easy way</h2>
 <ol><li>From one city, visit everyone you can reach. That is one province.</li><li>Find a city nobody has reached yet? That is a new province.</li><li>Count how many times you had to start.</li></ol>
 <p><strong>Remember:</strong> Start a search from any unvisited city and it will flood exactly one province. The number of searches you had to start is the answer.</p>
+<h2>C++ solution</h2>
+<pre><code>int findCircleNum(vector&lt;vector&lt;int&gt;&gt;&amp; M) {
+    int n = M.size(), count = 0; vector&lt;bool&gt; seen(n, false);
+    for (int i = 0; i &lt; n; i++) {
+        if (!seen[i]) {
+            count++;
+            dfs(M, seen, i);
+        }
+    }
+    return count;
+}
+
+void dfs(vector&lt;vector&lt;int&gt;&gt;&amp; M, vector&lt;bool&gt;&amp; seen, int i) {
+    seen[i] = true;
+    for (int j = 0; j &lt; M.size(); j++) {
+        if (M[i][j] == 1 &amp;&amp; !seen[j]) {
+            dfs(M, seen, j);
+        }
+    }
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int findCircleNum(int[][] M) {
     int n = M.length, count = 0; boolean[] seen = new boolean[n];
@@ -83,12 +103,9 @@ private void dfs(int[][] M, boolean[] seen, int i) {
 <li><strong>New province at 3.</strong> City 3 has not been reached by any earlier search. It starts province 2.</li>
 <li><strong>Spread to 4.</strong> City 4 is joined to 3, so it belongs to the same province.</li>
 <li><strong>Count the searches.</strong> 2 searches were started, so there are 2 provinces.</li></ol>
-<p>Previous: <a href="/p/keys-and-rooms">Keys and Rooms</a>. Next: <a href="/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero">Reorder Routes to Make All Paths Lead to the City Zero</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/keys-and-rooms">Keys and Rooms</a>. Next: <a href="/dsa-visual/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero">Reorder Routes to Make All Paths Lead to the City Zero</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

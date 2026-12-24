@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement Min Stack (LeetCode 155) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Implement Min Stack, animated step by step with C++, Java and Python code. Design a stack that supports push, pop, top, and retrieving the minimum element…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/min-stack">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Implement Min Stack (LeetCode 155) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Implement Min Stack, animated step by step with C++, Java and Python code. Design a stack that supports push, pop, top, and retrieving the minimum element…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/min-stack">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Min Stack (LeetCode 155)","description":"Implement Min Stack, animated step by step with C++, Java and Python code. Design a stack that supports push, pop, top, and retrieving the minimum element…","url":"https://www.siddharthsaini.com/dsa-visual/p/min-stack","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Implement Min Stack","item":"https://www.siddharthsaini.com/dsa-visual/p/min-stack"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Implement Min Stack</h1>
+<p>LeetCode 155 · Medium · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(1) per operation · Space O(n)</p>
+<p>Design a stack that supports push, pop, top, and retrieving the minimum element in O(1) time.</p>
+<p>Example: <code>push(-2), push(0), push(-3), getMin(), pop(), top(), getMin()</code></p>
+<h2>The easy way</h2>
+<ol><li>Pair the value stack st with a second stack mn of the same height.</li><li>On push, record the running minimum so far on top of mn.</li><li>On pop, pop both stacks together so getMin() is always mn[-1] in O(1).</li></ol>
+<p><strong>Remember:</strong> Keep a twin stack mn where mn[i] stores the minimum value seen from the bottom up to index i. Both stacks grow and shrink together.</p>
+<h2>C++ solution</h2>
+<pre><code>class MinStack {
+    stack&lt;int&gt; st;
+    stack&lt;int&gt; mn;
+public:
+    void push(int val) {
+        st.push(val);
+        int cur = mn.empty() ? val : min(val, mn.top());
+        mn.push(cur);
+    }
+    void pop() {
+        st.pop();
+        mn.pop();
+    }
+    int top() { return st.top(); }
+    int getMin() { return mn.top(); }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class MinStack {
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+    Deque&lt;Integer&gt; mn = new ArrayDeque&lt;&gt;();
+    void push(int val) {
+        st.push(val);
+        int cur = mn.isEmpty() ? val : Math.min(val, mn.peek());
+        mn.push(cur);
+    }
+    void pop() {
+        st.pop();
+        mn.pop();
+    }
+    int top() { return st.peek(); }
+    int getMin() { return mn.peek(); }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class MinStack:
+    def __init__(self):
+        self.st = []
+        self.mn = []
+    def push(self, val):
+        self.st.append(val)
+        cur = min(val, self.mn[-1]) if self.mn else val
+        self.mn.append(cur)
+    def pop(self):
+        self.st.pop()
+        self.mn.pop()
+    def top(self):
+        return self.st[-1]
+    def getMin(self):
+        return self.mn[-1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty MinStack.</strong> st stores values; mn stores the minimum up to each height.</li>
+<li><strong>push(-2).</strong> Push -2 to st. min(-2, prev) = -2 goes on top of mn.</li>
+<li><strong>push(0).</strong> Push 0 to st. min(0, prev) = -2 goes on top of mn.</li>
+<li><strong>push(-3).</strong> Push -3 to st. min(-3, prev) = -3 goes on top of mn.</li>
+<li><strong>getMin() -&gt; -3.</strong> Top of mn gives -3 immediately without scanning st.</li>
+<li><strong>pop().</strong> Pop both st and mn. -3 is gone, and mn[-1] is automatically back to -2.</li>
+<li><strong>top() -&gt; 0, getMin() -&gt; -2.</strong> st[-1] is 0 and mn[-1] is -2, both in O(1) time.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/valid-parentheses">Check for balanced paranthesis</a>. Next: <a href="/dsa-visual/p/next-greater-element-i">Next Greater Element</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

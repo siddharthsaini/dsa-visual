@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Successful Pairs of Spells and Potions (LeetCode 2300) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Successful Pairs of Spells and Potions, animated step by step with Java and Python code. A spell and a potion succeed together if their product reaches a…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/successful-pairs-of-spells-and-potions">
+  <meta name="description" content="Successful Pairs of Spells and Potions, animated step by step with C++, Java and Python code. A spell and a potion succeed together if their product reaches…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/successful-pairs-of-spells-and-potions">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Successful Pairs of Spells and Potions (LeetCode 2300) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Successful Pairs of Spells and Potions, animated step by step with Java and Python code. A spell and a potion succeed together if their product reaches a…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/successful-pairs-of-spells-and-potions">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Successful Pairs of Spells and Potions, animated step by step with C++, Java and Python code. A spell and a potion succeed together if their product reaches…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/successful-pairs-of-spells-and-potions">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Successful Pairs of Spells and Potions (LeetCode 2300)","description":"Successful Pairs of Spells and Potions, animated step by step with Java and Python code. A spell and a potion succeed together if their product reaches a…","url":"https://www.leet-visual.app/p/successful-pairs-of-spells-and-potions","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Successful Pairs of Spells and Potions","item":"https://www.leet-visual.app/p/successful-pairs-of-spells-and-potions"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Successful Pairs of Spells and Potions (LeetCode 2300)","description":"Successful Pairs of Spells and Potions, animated step by step with C++, Java and Python code. A spell and a potion succeed together if their product reaches…","url":"https://www.siddharthsaini.com/dsa-visual/p/successful-pairs-of-spells-and-potions","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Successful Pairs of Spells and Potions","item":"https://www.siddharthsaini.com/dsa-visual/p/successful-pairs-of-spells-and-potions"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Binary Search</p>
+<p><a href="/dsa-visual/">All problems</a> / Binary Search</p>
 <h1>Successful Pairs of Spells and Potions</h1>
 <p>LeetCode 2300 · Medium · Binary Search · Time O((n + m) log m) · Space O(1)</p>
 <p>A spell and a potion succeed together if their product reaches a threshold. For each spell, count the potions that work with it.</p>
@@ -42,6 +42,17 @@
 <h2>The easy way</h2>
 <ol><li>Sort the potions from weak to strong.</li><li>For a spell, work out the weakest potion that is enough.</li><li>Find the first potion that strong by halving the list.</li><li>That potion and all after it work. Count them.</li></ol>
 <p><strong>Remember:</strong> Sort the potions. For one spell, every potion past a certain strength works, so binary search for the first one that does.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; successfulPairs(vector&lt;int&gt;&amp; spells, vector&lt;int&gt;&amp; potions, long long success) {
+    sort(potions.begin(), potions.end());
+    vector&lt;int&gt; ans;
+    for (int s : spells) {
+        long long need = (success + s - 1) / s;
+        int i = lower_bound(potions.begin(), potions.end(), need) - potions.begin();
+        ans.push_back((int)potions.size() - i);
+    }
+    return ans;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int[] successfulPairs(int[] spells, int[] potions, long success) {
     Arrays.sort(potions);
@@ -82,12 +93,9 @@
 <li><strong>Check the middle.</strong> Potion 3 is strong enough, so the boundary is here or to the left.</li>
 <li><strong>Check the middle.</strong> Potion 2 is too weak, so the boundary is to the right.</li>
 <li><strong>Count the block.</strong> The first working potion is at index 2. That leaves 5 − 2 = 3.</li></ol>
-<p>Previous: <a href="/p/guess-number-higher-or-lower">Guess Number Higher or Lower</a>. Next: <a href="/p/find-peak-element">Find Peak Element</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/guess-number-higher-or-lower">Guess Number Higher or Lower</a>. Next: <a href="/dsa-visual/p/find-peak-element">Find Peak Element</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

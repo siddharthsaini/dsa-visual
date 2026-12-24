@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Hands of Straights (LeetCode 846) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Hands of Straights, animated step by step with C++, Java and Python code. Decide if cards can be rearranged into groups of groupSize consecutive cards.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/hand-of-straights">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Hands of Straights (LeetCode 846) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Hands of Straights, animated step by step with C++, Java and Python code. Decide if cards can be rearranged into groups of groupSize consecutive cards.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/hand-of-straights">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hands of Straights (LeetCode 846)","description":"Hands of Straights, animated step by step with C++, Java and Python code. Decide if cards can be rearranged into groups of groupSize consecutive cards.","url":"https://www.siddharthsaini.com/dsa-visual/p/hand-of-straights","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Hands of Straights","item":"https://www.siddharthsaini.com/dsa-visual/p/hand-of-straights"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Hands of Straights</h1>
+<p>LeetCode 846 · Medium · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(n log n) · Space O(n)</p>
+<p>Decide if cards can be rearranged into groups of groupSize consecutive cards.</p>
+<p>Example: <code>hand = [1, 2, 3, 6, 2, 3, 4, 7, 8], groupSize = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>If the total card count is not divisible by groupSize, we can return False right away.</li><li>Always start a new straight from the smallest card still available on top of the min-heap.</li><li>If a card needed for the run is missing or runs out before a smaller card does, no valid grouping exists.</li></ol>
+<p><strong>Remember:</strong> Count card frequencies and keep unique values in a min-heap. The smallest remaining card must start a consecutive run of length groupSize; if any card hits 0 out of order, it is impossible.</p>
+<h2>C++ solution</h2>
+<pre><code>bool isNStraightHand(vector&lt;int&gt;&amp; hand, int groupSize) {
+    if (hand.size() % groupSize != 0) {
+        return false;
+    }
+    unordered_map&lt;int, int&gt; count;
+    for (int c : hand) count[c]++;
+    set&lt;int&gt; heap;
+    for (auto&amp; [k, _] : count) heap.insert(k);
+    while (!heap.empty()) {
+        int first = *heap.begin();
+        for (int x = first; x &lt; first + groupSize; x++) {
+            if (count[x] == 0) {
+                return false;
+            }
+            count[x]--;
+            if (count[x] == 0) {
+                if (x != *heap.begin()) {
+                    return false;
+                }
+                heap.erase(heap.begin());
+            }
+        }
+    }
+    return true;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean isNStraightHand(int[] hand, int groupSize) {
+    if (hand.length % groupSize != 0) {
+        return false;
+    }
+    Map&lt;Integer, Integer&gt; count = new HashMap&lt;&gt;();
+    for (int c : hand) count.put(c, count.getOrDefault(c, 0) + 1);
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(count.keySet());
+    while (!heap.isEmpty()) {
+        int first = heap.peek();
+        for (int x = first; x &lt; first + groupSize; x++) {
+            if (count.getOrDefault(x, 0) == 0) {
+                return false;
+            }
+            count.put(x, count.get(x) - 1);
+            if (count.get(x) == 0) {
+                if (x != heap.peek()) {
+                    return false;
+                }
+                heap.poll();
+            }
+        }
+    }
+    return true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isNStraightHand(hand, groupSize):
+    if len(hand) % groupSize != 0:
+        return False
+    count = Counter(hand)
+    heap = list(count.keys())
+    heap.sort()
+    while heap:
+        first = heap[0]
+        for x in range(first, first + groupSize):
+            if count[x] == 0:
+                return False
+            count[x] -= 1
+            if count[x] == 0:
+                if x != heap[0]:
+                    return False
+                heappop(heap)
+    return True</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Count &amp; heapify.</strong> 9 cards divisible by 3. Put the 7 unique values in a min-heap.</li>
+<li><strong>Build [1, 2, 3].</strong> Start at heap[0] = 1, decrement counts for 1, 2, 3, and pop any exhausted front card.</li>
+<li><strong>Build [2, 3, 4].</strong> Start at heap[0] = 2, decrement counts for 2, 3, 4, and pop any exhausted front card.</li>
+<li><strong>Build [6, 7, 8].</strong> Start at heap[0] = 6, decrement counts for 6, 7, 8, and pop any exhausted front card.</li>
+<li><strong>All cards grouped.</strong> Heap is empty! Every card belongs to a straight of 3: [1,2,3], [2,3,4], [6,7,8].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/task-scheduler">Task Scheduler</a>. Next: <a href="/dsa-visual/p/design-twitter">Design twitter</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

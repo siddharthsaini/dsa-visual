@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum number of bracket reversals needed to make an expression balanced (LeetCode 921) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Minimum number of bracket reversals needed to make an expression balanced, animated step by step with C++, Java and Python code. Return the minimum number…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-add-to-make-parentheses-valid">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Minimum number of bracket reversals needed to make an expression balanced (LeetCode 921) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Minimum number of bracket reversals needed to make an expression balanced, animated step by step with C++, Java and Python code. Return the minimum number…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-add-to-make-parentheses-valid">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum number of bracket reversals needed to make an expression balanced (LeetCode 921)","description":"Minimum number of bracket reversals needed to make an expression balanced, animated step by step with C++, Java and Python code. Return the minimum number…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-add-to-make-parentheses-valid","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 18 : Strings","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum number of bracket reversals needed to make an expression balanced","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-add-to-make-parentheses-valid"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 18 : Strings</p>
+<h1>Minimum number of bracket reversals needed to make an expression balanced</h1>
+<p>LeetCode 921 · Medium · Step 18 : Strings · Time O(n) · Space O(1)</p>
+<p>Return the minimum number of <code>(</code> or <code>)</code> insertions needed to make a parentheses string valid.</p>
+<p>Example: <code>s = &quot;()))((&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Track two counts: unmatched &quot;(&quot; waiting for a partner, and missing &quot;(&quot; we must add.</li><li>Each &quot;(&quot; joins the waiting pool. Each &quot;)&quot; cancels one waiting &quot;(&quot; if any exist.</li><li>A &quot;)&quot; with nobody waiting needs a fresh &quot;(&quot; inserted earlier.</li><li>Total insertions = leftover &quot;(&quot; + missing &quot;(&quot;.</li></ol>
+<p><strong>Remember:</strong> Match <code>)</code> against any waiting <code>(</code> as you scan. Any unmatched <code>)</code> needs an opening bracket before it, and any leftover <code>(</code> needs a closing bracket after it.</p>
+<h2>C++ solution</h2>
+<pre><code>int minAddToMakeValid(string s) {
+    int needOpen = 0, openCnt = 0;
+    for (char c : s) {
+        if (c == '(') {
+            openCnt++;
+        } else if (openCnt &gt; 0) {
+            openCnt--;
+        } else {
+            needOpen++;
+        }
+    }
+    return openCnt + needOpen;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int minAddToMakeValid(String s) {
+    int needOpen = 0, openCnt = 0;
+    for (char c : s.toCharArray()) {
+        if (c == '(') {
+            openCnt++;
+        } else if (openCnt &gt; 0) {
+            openCnt--;
+        } else {
+            needOpen++;
+        }
+    }
+    return openCnt + needOpen;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minAddToMakeValid(s):
+    need_open = 0
+    open_cnt = 0
+    for c in s:
+        if c == &quot;(&quot;:
+            open_cnt += 1
+        elif open_cnt &gt; 0:
+            open_cnt -= 1
+        else:
+            need_open += 1
+    return open_cnt + need_open</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Unbalanced string.</strong> Match <code>)</code> with any waiting <code>(</code> on its left. Count leftovers of both kinds.</li>
+<li><strong>&quot;(&quot; at 0.</strong> Push onto waiting count: <code>open_cnt = 1</code>.</li>
+<li><strong>&quot;)&quot; at 1 matches.</strong> Cancels one waiting &quot;(&quot;. <code>open_cnt</code> drops to 0.</li>
+<li><strong>Stray &quot;)&quot; at 2.</strong> No waiting &quot;(&quot; left! Insert one before it: <code>need_open = 1</code>.</li>
+<li><strong>Stray &quot;)&quot; at 3.</strong> No waiting &quot;(&quot; left! Insert one before it: <code>need_open = 2</code>.</li>
+<li><strong>&quot;(&quot; at 4.</strong> Push onto waiting count: <code>open_cnt = 1</code>.</li>
+<li><strong>&quot;(&quot; at 5.</strong> Push onto waiting count: <code>open_cnt = 2</code>.</li>
+<li><strong>Minimum additions.</strong> 2 leftover &quot;(&quot; + 2 missing &quot;(&quot; = **4** insertions.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/sum-of-beauty-of-all-substrings">Sum of Beauty of all substring</a>. Next: <a href="/dsa-visual/p/count-and-say">Count and say</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

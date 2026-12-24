@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Binary subarray with sum (LeetCode 930) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Binary subarray with sum, animated step by step with C++, Java and Python code. Given a binary array nums and an integer goal, count how many non-empty…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/binary-subarrays-with-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Binary subarray with sum (LeetCode 930) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Binary subarray with sum, animated step by step with C++, Java and Python code. Given a binary array nums and an integer goal, count how many non-empty…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/binary-subarrays-with-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Binary subarray with sum (LeetCode 930)","description":"Binary subarray with sum, animated step by step with C++, Java and Python code. Given a binary array nums and an integer goal, count how many non-empty…","url":"https://www.siddharthsaini.com/dsa-visual/p/binary-subarrays-with-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 10 : Sliding Window & Two Pointer Combined Problems","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Binary subarray with sum","item":"https://www.siddharthsaini.com/dsa-visual/p/binary-subarrays-with-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 10 : Sliding Window &amp; Two Pointer Combined Problems</p>
+<h1>Binary subarray with sum</h1>
+<p>LeetCode 930 · Medium · Step 10 : Sliding Window &amp; Two Pointer Combined Problems · Time O(n) · Space O(1)</p>
+<p>Given a binary array nums and an integer goal, count how many non-empty subarrays have sum equal to goal.</p>
+<p>Example: <code>nums = [1, 0, 1, 0, 1], goal = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Helper atMost(g) counts subarrays whose sum is at most g (0 if g &lt; 0).</li><li>Slide [l..r]: while sum exceeds g, shrink l; add r − l + 1 valid endings.</li><li>Subtract atMost(goal − 1) from atMost(goal) to get exactly goal.</li></ol>
+<p><strong>Remember:</strong> Because values are non-negative, counting subarrays with sum ≤ g is a simple sliding window. Exactly goal equals atMost(goal) − atMost(goal − 1).</p>
+<h2>C++ solution</h2>
+<pre><code>int atMost(const vector&lt;int&gt;&amp; nums, int g) {
+    if (g &lt; 0)
+        return 0;
+    int l = 0, s = 0, ans = 0;
+    for (int r = 0; r &lt; (int)nums.size(); r++) {
+        s += nums[r];
+        while (s &gt; g) {
+            s -= nums[l++];
+        }
+        ans += r - l + 1;
+    }
+    return ans;
+}
+int numSubarraysWithSum(vector&lt;int&gt;&amp; nums, int goal) {
+    return atMost(nums, goal) - atMost(nums, goal - 1);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int numSubarraysWithSum(int[] nums, int goal) {
+    return atMost(nums, goal) - atMost(nums, goal - 1);
+}
+private int atMost(int[] nums, int g) {
+    if (g &lt; 0) return 0;
+    int l = 0, s = 0, ans = 0;
+    for (int r = 0; r &lt; nums.length; r++) {
+        s += nums[r];
+        while (s &gt; g) {
+            s -= nums[l++];
+        }
+        ans += r - l + 1;
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def numSubarraysWithSum(nums, goal):
+    def atMost(g):
+        if g &lt; 0:
+            return 0
+        l = 0
+        s = 0
+        ans = 0
+        for r in range(len(nums)):
+            s += nums[r]
+            while s &gt; g:
+                s -= nums[l]
+                l += 1
+            ans += r - l + 1
+        return ans
+    return atMost(goal) - atMost(goal - 1)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Exact via difference.</strong> Compute atMost(2) − atMost(1).</li>
+<li><strong>atMost(2): r = 0.</strong> Window [0..0] has sum 1 ≤ 2. Add 1 → ans = 1.</li>
+<li><strong>atMost(2): r = 1.</strong> Window [0..1] has sum 1 ≤ 2. Add 2 → ans = 3.</li>
+<li><strong>atMost(2): r = 2.</strong> Window [0..2] has sum 2 ≤ 2. Add 3 → ans = 6.</li>
+<li><strong>atMost(2): r = 3.</strong> Window [0..3] has sum 2 ≤ 2. Add 4 → ans = 10.</li>
+<li><strong>atMost(2): r = 4.</strong> Window [1..4] has sum 2 ≤ 2. Add 4 → ans = 14.</li>
+<li><strong>atMost(1): r = 0.</strong> Window [0..0] has sum 1 ≤ 1. Add 1 → ans = 1.</li>
+<li><strong>atMost(1): r = 1.</strong> Window [0..1] has sum 1 ≤ 1. Add 2 → ans = 3.</li>
+<li><strong>atMost(1): r = 2.</strong> Window [1..2] has sum 1 ≤ 1. Add 2 → ans = 5.</li>
+<li><strong>atMost(1): r = 3.</strong> Window [1..3] has sum 1 ≤ 1. Add 3 → ans = 8.</li>
+<li><strong>atMost(1): r = 4.</strong> Window [3..4] has sum 1 ≤ 1. Add 2 → ans = 10.</li>
+<li><strong>Subtract.</strong> atMost(2) − atMost(1) = 14 − 10 = 4.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/longest-repeating-character-replacement">longest repeating character replacement</a>. Next: <a href="/dsa-visual/p/count-number-of-nice-subarrays">Count number of nice subarrays</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

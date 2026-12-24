@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Binary Search to find X in sorted array (LeetCode 704) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Binary Search to find X in sorted array, animated step by step with C++, Java and Python code. Given a sorted array of distinct integers and a target…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/binary-search">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Binary Search to find X in sorted array (LeetCode 704) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Binary Search to find X in sorted array, animated step by step with C++, Java and Python code. Given a sorted array of distinct integers and a target…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/binary-search">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Binary Search to find X in sorted array (LeetCode 704)","description":"Binary Search to find X in sorted array, animated step by step with C++, Java and Python code. Given a sorted array of distinct integers and a target…","url":"https://www.siddharthsaini.com/dsa-visual/p/binary-search","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Binary Search to find X in sorted array","item":"https://www.siddharthsaini.com/dsa-visual/p/binary-search"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Binary Search to find X in sorted array</h1>
+<p>LeetCode 704 · Easy · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log n) · Space O(1)</p>
+<p>Given a sorted array of distinct integers and a target, return the index of target, or -1 if it is not present.</p>
+<p>Example: <code>nums = [-1, 0, 3, 5, 9, 12], target = 9</code></p>
+<h2>The easy way</h2>
+<ol><li>Mark the full sorted array with <code>lo</code> at the start and <code>hi</code> at the end.</li><li>Check the middle item <code>mid</code>. If it matches <code>target</code>, return <code>mid</code> right away.</li><li>Otherwise discard the half that cannot hold <code>target</code>: move <code>lo</code> right when too small, or <code>hi</code> left when too large.</li><li>If the window empties (<code>lo &gt; hi</code>), <code>target</code> is absent, so return -1.</li></ol>
+<p><strong>Remember:</strong> Because the array is sorted, checking the middle value eliminates half of the remaining range on every step.</p>
+<h2>C++ solution</h2>
+<pre><code>int search(const vector&lt;int&gt;&amp; nums, int target) {
+    int lo = 0, hi = (int)nums.size() - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] == target)
+            return mid;
+        else if (nums[mid] &lt; target)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int search(int[] nums, int target) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] == target)
+            return mid;
+        else if (nums[mid] &lt; target)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def search(nums, target):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if nums[mid] == target:
+            return mid
+        elif nums[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Full sorted range.</strong> Search for 9 between index 0 and 5.</li>
+<li><strong>Too small at 2.</strong> nums[2] = 3 &lt; 9. Drop indices 0..2 and set lo = 3.</li>
+<li><strong>Found at index 4.</strong> nums[4] = 9 equals 9. Return 4.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/maximum-product-subarray">Maximum Product Subarray</a>. Next: <a href="/dsa-visual/p/search-insert-position">Search Insert Position</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

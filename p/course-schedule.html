@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Course Schedule - I (LeetCode 207) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Course Schedule - I, animated step by step with C++, Java and Python code. Given numCourses and prerequisites [a, b] (take b before a), return True if you…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/course-schedule">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Course Schedule - I (LeetCode 207) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Course Schedule - I, animated step by step with C++, Java and Python code. Given numCourses and prerequisites [a, b] (take b before a), return True if you…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/course-schedule">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Course Schedule - I (LeetCode 207)","description":"Course Schedule - I, animated step by step with C++, Java and Python code. Given numCourses and prerequisites [a, b] (take b before a), return True if you…","url":"https://www.siddharthsaini.com/dsa-visual/p/course-schedule","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Course Schedule - I","item":"https://www.siddharthsaini.com/dsa-visual/p/course-schedule"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Course Schedule - I</h1>
+<p>LeetCode 207 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V + E)</p>
+<p>Given numCourses and prerequisites [a, b] (take b before a), return True if you can finish all courses.</p>
+<p>Example: <code>n = 4, prerequisites = [[1,0],[2,1],[3,2],[1,3]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Count how many prerequisites (indegree) each course is waiting on.</li><li>Put every course with indegree 0 into the queue — you can take those right away.</li><li>Take course u, count it as done, and unlock any dependent whose indegree drops to 0.</li><li>If all courses were taken (no cycle blocked them), return True.</li></ol>
+<p><strong>Remember:</strong> Kahn’s BFS topological sort: track each course’s indegree (prerequisites left). Repeatedly take courses with indegree 0 and lower their dependents’ indegree. You finish all courses iff every course gets taken.</p>
+<h2>C++ solution</h2>
+<pre><code>bool canFinish(int numCourses, vector&lt;vector&lt;int&gt;&gt;&amp; prerequisites) {
+    vector&lt;vector&lt;int&gt;&gt; g(numCourses);
+    vector&lt;int&gt; indeg(numCourses, 0);
+    for (auto&amp; p : prerequisites) {
+        g[p[1]].push_back(p[0]);
+        indeg[p[0]]++;
+    }
+    queue&lt;int&gt; q;
+    for (int i = 0; i &lt; numCourses; i++)
+        if (indeg[i] == 0) q.push(i);
+    int done = 0;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        done++;
+        for (int v : g[u]) {
+            indeg[v]--;
+            if (indeg[v] == 0) q.push(v);
+        }
+    }
+    return done == numCourses;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean canFinish(int numCourses, int[][] prerequisites) {
+    List&lt;List&lt;Integer&gt;&gt; g = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++) g.add(new ArrayList&lt;&gt;());
+    int[] indeg = new int[numCourses];
+    for (int[] p : prerequisites) {
+        g.get(p[1]).add(p[0]);
+        indeg[p[0]]++;
+    }
+    Queue&lt;Integer&gt; q = new LinkedList&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++)
+        if (indeg[i] == 0) q.add(i);
+    int done = 0;
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        done++;
+        for (int v : g.get(u)) {
+            if (--indeg[v] == 0) q.add(v);
+        }
+    }
+    return done == numCourses;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def canFinish(numCourses, prerequisites):
+    g = [[] for _ in range(numCourses)]
+    indeg = [0] * numCourses
+    for a, b in prerequisites:
+        g[b].append(a)
+        indeg[a] += 1
+    q = deque([i for i in range(numCourses) if indeg[i] == 0])
+    done = 0
+    while q:
+        u = q.popleft()
+        done += 1
+        for v in g[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    return done == numCourses</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initial indegrees.</strong> Course 0 has 0 prerequisites. Courses 1, 2, 3 form a cycle 1→2→3→1.</li>
+<li><strong>Take course 0.</strong> Decrement indeg[1] from 2 to 1. Still blocked by course 3!</li>
+<li><strong>Queue empty — cycle!.</strong> done = 1, but numCourses = 4. Courses 1, 2, 3 are deadlocked, so return False.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/course-schedule-ii">Cycle Detection in Directed Graph (DFS)</a>. Next: <a href="/dsa-visual/p/find-eventual-safe-states">Find eventual safe states</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

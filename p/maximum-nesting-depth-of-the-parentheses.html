@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Maximum Nesting Depth of Paranthesis (LeetCode 1614) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Maximum Nesting Depth of Paranthesis, animated step by step with C++, Java and Python code. Given a valid parentheses string (possibly containing digits and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximum-nesting-depth-of-the-parentheses">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Maximum Nesting Depth of Paranthesis (LeetCode 1614) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Maximum Nesting Depth of Paranthesis, animated step by step with C++, Java and Python code. Given a valid parentheses string (possibly containing digits and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximum-nesting-depth-of-the-parentheses">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Nesting Depth of Paranthesis (LeetCode 1614)","description":"Maximum Nesting Depth of Paranthesis, animated step by step with C++, Java and Python code. Given a valid parentheses string (possibly containing digits and…","url":"https://www.siddharthsaini.com/dsa-visual/p/maximum-nesting-depth-of-the-parentheses","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 5 : Strings [Basic and Medium]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximum Nesting Depth of Paranthesis","item":"https://www.siddharthsaini.com/dsa-visual/p/maximum-nesting-depth-of-the-parentheses"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 5 : Strings [Basic and Medium]</p>
+<h1>Maximum Nesting Depth of Paranthesis</h1>
+<p>LeetCode 1614 · Easy · Step 5 : Strings [Basic and Medium] · Time O(n) · Space O(1)</p>
+<p>Given a valid parentheses string (possibly containing digits and operators), return the deepest level of nested parentheses.</p>
+<p>Example: <code>s = &quot;(1+(2*3)+((8)/4))+1&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Start with current depth 0 and best depth 0.</li><li>Each &quot;(&quot; opens a deeper layer: add 1 and update the maximum.</li><li>Each &quot;)&quot; closes a layer: subtract 1. Ignore digits and symbols.</li><li>Return the highest depth ever seen.</li></ol>
+<p><strong>Remember:</strong> Only <code>(</code> and <code>)</code> change nesting depth. Increment on <code>(</code>, record the running max, and decrement on <code>)</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxDepth(string s) {
+    int depth = 0, best = 0;
+    for (char c : s) {
+        if (c == '(') {
+            depth++;
+            best = max(best, depth);
+        } else if (c == ')') {
+            depth--;
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int maxDepth(String s) {
+    int depth = 0, best = 0;
+    for (char c : s.toCharArray()) {
+        if (c == '(') {
+            depth++;
+            best = Math.max(best, depth);
+        } else if (c == ')') {
+            depth--;
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxDepth(s):
+    depth = 0
+    best = 0
+    for c in s:
+        if c == &quot;(&quot;:
+            depth += 1
+            best = max(best, depth)
+        elif c == &quot;)&quot;:
+            depth -= 1
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Expression to scan.</strong> Ignore digits and operators; watch only <code>(</code> and <code>)</code>.</li>
+<li><strong>&quot;(&quot; at 0 → depth 1.</strong> New peak! <code>best</code> updates to 1.</li>
+<li><strong>&quot;(&quot; at 3 → depth 2.</strong> New peak! <code>best</code> updates to 2.</li>
+<li><strong>&quot;)&quot; at 7 → depth 1.</strong> Closing a pair drops depth back to 1.</li>
+<li><strong>&quot;(&quot; at 9 → depth 2.</strong> Depth rises to 2, still ≤ best (2).</li>
+<li><strong>&quot;(&quot; at 10 → depth 3.</strong> New peak! <code>best</code> updates to 3.</li>
+<li><strong>&quot;)&quot; at 12 → depth 2.</strong> Closing a pair drops depth back to 2.</li>
+<li><strong>&quot;)&quot; at 15 → depth 1.</strong> Closing a pair drops depth back to 1.</li>
+<li><strong>&quot;)&quot; at 16 → depth 0.</strong> Closing a pair drops depth back to 0.</li>
+<li><strong>Maximum depth found.</strong> Deepest nesting reached was 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/sort-characters-by-frequency">Sort Characters by frequency</a>. Next: <a href="/dsa-visual/p/roman-to-integer">Roman Number to Integer and vice versa</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

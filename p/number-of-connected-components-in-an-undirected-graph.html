@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Connected Components / Logic Explanation (LeetCode 323) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Connected Components / Logic Explanation, animated step by step with C++, Java and Python code. You have n nodes labeled 0 to n − 1 and a list of undirected…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/number-of-connected-components-in-an-undirected-graph">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Connected Components / Logic Explanation (LeetCode 323) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Connected Components / Logic Explanation, animated step by step with C++, Java and Python code. You have n nodes labeled 0 to n − 1 and a list of undirected…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/number-of-connected-components-in-an-undirected-graph">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Connected Components / Logic Explanation (LeetCode 323)","description":"Connected Components / Logic Explanation, animated step by step with C++, Java and Python code. You have n nodes labeled 0 to n − 1 and a list of undirected…","url":"https://www.siddharthsaini.com/dsa-visual/p/number-of-connected-components-in-an-undirected-graph","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Connected Components / Logic Explanation","item":"https://www.siddharthsaini.com/dsa-visual/p/number-of-connected-components-in-an-undirected-graph"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Connected Components / Logic Explanation</h1>
+<p>LeetCode 323 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V + E)</p>
+<p>You have n nodes labeled 0 to n − 1 and a list of undirected edges. How many separate connected components are there?</p>
+<p>Example: <code>n = 5, edges = [[0,1],[1,2],[3,4]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Build an undirected adjacency list so each node knows its neighbors.</li><li>dfs(u) marks u visited and keeps walking to every unvisited neighbor.</li><li>Loop through all nodes. Each unvisited node starts a brand-new component, so increment count and flood it.</li><li>Return how many separate searches we started.</li></ol>
+<p><strong>Remember:</strong> Start a DFS from each unvisited node. One DFS explores an entire component, so the number of times you start a new DFS is the component count.</p>
+<h2>C++ solution</h2>
+<pre><code>int countComponents(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;int&gt;&gt; g(n);
+    for (auto&amp; e : edges) {
+        g[e[0]].push_back(e[1]); g[e[1]].push_back(e[0]);
+    }
+    unordered_set&lt;int&gt; seen;
+    int count = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (!seen.count(i)) {
+            count++;
+            dfs(i, g, seen);
+        }
+    }
+    return count;
+}
+void dfs(int u, const vector&lt;vector&lt;int&gt;&gt;&amp; g, unordered_set&lt;int&gt;&amp; seen) {
+    seen.insert(u);
+    for (int v : g[u]) {
+        if (!seen.count(v)) dfs(v, g, seen);
+    }
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int countComponents(int n, int[][] edges) {
+    List&lt;List&lt;Integer&gt;&gt; g = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) g.add(new ArrayList&lt;&gt;());
+    for (int[] e : edges) {
+        g.get(e[0]).add(e[1]); g.get(e[1]).add(e[0]);
+    }
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+    int count = 0;
+    for (int i = 0; i &lt; n; i++) {
+        if (!seen.contains(i)) {
+            count++;
+            dfs(i, g, seen);
+        }
+    }
+    return count;
+}
+void dfs(int u, List&lt;List&lt;Integer&gt;&gt; g, Set&lt;Integer&gt; seen) {
+    seen.add(u);
+    for (int v : g.get(u)) {
+        if (!seen.contains(v)) dfs(v, g, seen);
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countComponents(n, edges):
+    g = [[] for _ in range(n)]
+    for u, v in edges:
+        g[u].append(v); g[v].append(u)
+    seen = set()
+    def dfs(u):
+        seen.add(u)
+        for v in g[u]:
+            if v not in seen:
+                dfs(v)
+    count = 0
+    for i in range(n):
+        if i not in seen:
+            count += 1
+            dfs(i)
+    return count</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Undirected graph.</strong> Five nodes, three edges. Visually there are two islands.</li>
+<li><strong>New component #1.</strong> Node 0 is unseen, so start DFS #1 from here.</li>
+<li><strong>Visit 0.</strong> Mark node 0 as seen and inspect its neighbors.</li>
+<li><strong>Visit 1.</strong> Mark node 1 as seen and inspect its neighbors.</li>
+<li><strong>Visit 2.</strong> Mark node 2 as seen and inspect its neighbors.</li>
+<li><strong>Skip node 1.</strong> Node 1 was already reached by an earlier component.</li>
+<li><strong>Skip node 2.</strong> Node 2 was already reached by an earlier component.</li>
+<li><strong>New component #2.</strong> Node 3 is unseen, so start DFS #2 from here.</li>
+<li><strong>Visit 3.</strong> Mark node 3 as seen and inspect its neighbors.</li>
+<li><strong>Visit 4.</strong> Mark node 4 as seen and inspect its neighbors.</li>
+<li><strong>Skip node 4.</strong> Node 4 was already reached by an earlier component.</li>
+<li><strong>Done.</strong> Started 2 DFS calls, so there are 2 connected components.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/recover-binary-search-tree">Recover BST / Correct BST with two nodes swapped</a>. Next: <a href="/dsa-visual/p/flood-fill">Flood fill</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

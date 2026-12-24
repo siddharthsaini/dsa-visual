@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Shortest path in a binary maze (LeetCode 1091) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Shortest path in a binary maze, animated step by step with C++, Java and Python code. Given an n × n grid where 0 is open and 1 is blocked, find the length…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/shortest-path-in-binary-matrix">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Shortest path in a binary maze (LeetCode 1091) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Shortest path in a binary maze, animated step by step with C++, Java and Python code. Given an n × n grid where 0 is open and 1 is blocked, find the length…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/shortest-path-in-binary-matrix">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Shortest path in a binary maze (LeetCode 1091)","description":"Shortest path in a binary maze, animated step by step with C++, Java and Python code. Given an n × n grid where 0 is open and 1 is blocked, find the length…","url":"https://www.siddharthsaini.com/dsa-visual/p/shortest-path-in-binary-matrix","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Shortest path in a binary maze","item":"https://www.siddharthsaini.com/dsa-visual/p/shortest-path-in-binary-matrix"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Shortest path in a binary maze</h1>
+<p>LeetCode 1091 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(n²) · Space O(n²)</p>
+<p>Given an n × n grid where 0 is open and 1 is blocked, find the length of the shortest 8-directional path from top-left to bottom-right, or −1 if none exists.</p>
+<p>Example: <code>grid = [[0,1,0,0],[0,0,1,0],[1,0,0,1],[1,1,0,0]]</code></p>
+<h2>The easy way</h2>
+<ol><li>If either the start or the destination is blocked, no path can exist, so return −1.</li><li>Put the start cell in a queue with distance 1 and mark it visited right away.</li><li>Pop the front cell. Because BFS grows wave by wave, the first time we hit the corner is the shortest path.</li><li>Check all 8 neighbors. Every open, unvisited neighbor gets marked and pushed with distance + 1.</li></ol>
+<p><strong>Remember:</strong> All moves cost 1, so BFS explores cells in order of distance. Mark each open cell as visited the moment you enqueue it so no cell is processed twice.</p>
+<h2>C++ solution</h2>
+<pre><code>int shortestPathBinaryMatrix(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+    int n = grid.size();
+    if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1)
+        return -1;
+    queue&lt;tuple&lt;int, int, int&gt;&gt; q;
+    q.push({0, 0, 1});
+    grid[0][0] = 1;
+    while (!q.empty()) {
+        auto [r, c, d] = q.front(); q.pop();
+        if (r == n - 1 &amp;&amp; c == n - 1)
+            return d;
+        for (int dr = -1; dr &lt;= 1; dr++) {
+            for (int dc = -1; dc &lt;= 1; dc++) {
+                int nr = r + dr, nc = c + dc;
+                if (nr &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; grid[nr][nc] == 0) {
+                    grid[nr][nc] = 1;
+                    q.push({nr, nc, d + 1});
+                }
+            }
+        }
+    }
+    return -1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int shortestPathBinaryMatrix(int[][] grid) {
+    int n = grid.length;
+    if (grid[0][0] == 1 || grid[n - 1][n - 1] == 1)
+        return -1;
+    Queue&lt;int[]&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(new int[]{0, 0, 1});
+    grid[0][0] = 1;
+    while (!q.isEmpty()) {
+        int[] cur = q.poll();
+        int r = cur[0], c = cur[1], d = cur[2];
+        if (r == n - 1 &amp;&amp; c == n - 1)
+            return d;
+        for (int dr = -1; dr &lt;= 1; dr++) {
+            for (int dc = -1; dc &lt;= 1; dc++) {
+                int nr = r + dr, nc = c + dc;
+                if (nr &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; grid[nr][nc] == 0) {
+                    grid[nr][nc] = 1;
+                    q.offer(new int[]{nr, nc, d + 1});
+                }
+            }
+        }
+    }
+    return -1;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def shortestPathBinaryMatrix(grid):
+    n = len(grid)
+    if grid[0][0] == 1 or grid[n - 1][n - 1] == 1:
+        return -1
+    q = deque([(0, 0, 1)])
+    grid[0][0] = 1
+    while q:
+        r, c, d = q.popleft()
+        if r == n - 1 and c == n - 1:
+            return d
+        for dr in [-1, 0, 1]:
+            for dc in [-1, 0, 1]:
+                nr, nc = r + dr, c + dc
+                if 0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n and grid[nr][nc] == 0:
+                    grid[nr][nc] = 1
+                    q.append((nr, nc, d + 1))
+    return -1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start the BFS wave.</strong> Open cells are clear floor; walls are hedges. Enqueue (0,0) with distance 1 and mark it visited.</li>
+<li><strong>Expand (0,0).</strong> Distance 1. Mark and enqueue neighbors (1,0), (1,1) at distance 2.</li>
+<li><strong>Expand (1,0).</strong> Distance 2. Mark and enqueue neighbors (2,1) at distance 3.</li>
+<li><strong>Expand (1,1).</strong> Distance 2. Mark and enqueue neighbors (0,2), (2,2) at distance 3.</li>
+<li><strong>Expand (2,1).</strong> Distance 3. Mark and enqueue neighbors (3,2) at distance 4.</li>
+<li><strong>Expand (0,2).</strong> Distance 3. Mark and enqueue neighbors (0,3), (1,3) at distance 4.</li>
+<li><strong>Expand (2,2).</strong> Distance 3. Mark and enqueue neighbors (3,3) at distance 4.</li>
+<li><strong>Reached the corner.</strong> Popped (3,3) at distance 4. Shortest 8-directional path length is 4.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/alien-dictionary">Alien dictionary</a>. Next: <a href="/dsa-visual/p/path-with-minimum-effort">Path with minimum effort</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

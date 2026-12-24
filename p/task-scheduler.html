@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Task Scheduler (LeetCode 621) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Task Scheduler, animated step by step with C++, Java and Python code. Given tasks labeled by letters and a cooldown n between identical tasks, return the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/task-scheduler">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Task Scheduler (LeetCode 621) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Task Scheduler, animated step by step with C++, Java and Python code. Given tasks labeled by letters and a cooldown n between identical tasks, return the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/task-scheduler">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Task Scheduler (LeetCode 621)","description":"Task Scheduler, animated step by step with C++, Java and Python code. Given tasks labeled by letters and a cooldown n between identical tasks, return the…","url":"https://www.siddharthsaini.com/dsa-visual/p/task-scheduler","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Task Scheduler","item":"https://www.siddharthsaini.com/dsa-visual/p/task-scheduler"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Task Scheduler</h1>
+<p>LeetCode 621 · Medium · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(total intervals × log 26) · Space O(26)</p>
+<p>Given tasks labeled by letters and a cooldown n between identical tasks, return the minimum number of intervals needed to finish all tasks.</p>
+<p>Example: <code>tasks = [&quot;A&quot;, &quot;A&quot;, &quot;A&quot;, &quot;B&quot;, &quot;B&quot;, &quot;B&quot;], n = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Count each task and put negative counts in a min-heap so the most frequent task is always at the top.</li><li>Each tick, run the top task and if it still has copies left, put it in the cooldown queue until time + n.</li><li>When the front task in the queue finishes cooling down, push it back into the heap.</li></ol>
+<p><strong>Remember:</strong> Always run the available task with the highest remaining count using a max-heap. Park any unfinished task in a cooldown queue until time + n.</p>
+<h2>C++ solution</h2>
+<pre><code>int leastInterval(vector&lt;char&gt;&amp; tasks, int n) {
+    int counts[26] = {};
+    for (char c : tasks) counts[c - 'A']++;
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; heap;
+    for (int c : counts) if (c &gt; 0) heap.push(-c);
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    int time = 0;
+    while (!heap.empty() || !q.empty()) {
+        time++;
+        if (!heap.empty()) {
+            int left = heap.top() + 1; heap.pop();
+            if (left &lt; 0) {
+                q.push({left, time + n});
+            }
+        }
+        if (!q.empty() &amp;&amp; q.front().second == time) {
+            heap.push(q.front().first); q.pop();
+        }
+    }
+    return time;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int leastInterval(char[] tasks, int n) {
+    int[] counts = new int[26];
+    for (char c : tasks) counts[c - 'A']++;
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;();
+    for (int c : counts) if (c &gt; 0) heap.add(-c);
+    Queue&lt;int[]&gt; q = new LinkedList&lt;&gt;();
+    int time = 0;
+    while (!heap.isEmpty() || !q.isEmpty()) {
+        time++;
+        if (!heap.isEmpty()) {
+            int left = heap.poll() + 1;
+            if (left &lt; 0) {
+                q.add(new int[]{left, time + n});
+            }
+        }
+        if (!q.isEmpty() &amp;&amp; q.peek()[1] == time) {
+            heap.add(q.poll()[0]);
+        }
+    }
+    return time;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def leastInterval(tasks, n):
+    counts = Counter(tasks)
+    heap = [-c for c in counts.values()]
+    heap.sort()
+    q = deque()
+    time = 0
+    while heap or q:
+        time += 1
+        if heap:
+            left = heappop(heap) + 1
+            if left &lt; 0:
+                q.append((left, time + n))
+        if q and q[0][1] == time:
+            heappush(heap, q.popleft()[0])
+    return time</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Count &amp; negate.</strong> A appears 3 times, B appears 3 times. Negate them for a min-heap acting as a max-heap.</li>
+<li><strong>t = 1: run.</strong> Run most frequent task (-2 left). Park until t=3.</li>
+<li><strong>t = 2: run.</strong> Run most frequent task (-2 left). Park until t=4.</li>
+<li><strong>t = 3: idle.</strong> No task ready — CPU idles for this slot. Task (-2) finishes cooldown and re-enters heap.</li>
+<li><strong>t = 4: run.</strong> Run most frequent task (-1 left). Park until t=6. Task (-2) finishes cooldown and re-enters heap.</li>
+<li><strong>t = 5: run.</strong> Run most frequent task (-1 left). Park until t=7.</li>
+<li><strong>t = 6: idle.</strong> No task ready — CPU idles for this slot. Task (-1) finishes cooldown and re-enters heap.</li>
+<li><strong>t = 7: run.</strong> Run last copy of a task (finished!). Task (-1) finishes cooldown and re-enters heap.</li>
+<li><strong>t = 8: run.</strong> Run last copy of a task (finished!).</li>
+<li><strong>All tasks done.</strong> Finished in 8 intervals (6 work slots + 2 idle slots).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/merge-k-sorted-lists">Sort K sorted array</a>. Next: <a href="/dsa-visual/p/hand-of-straights">Hands of Straights</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find Median from Data Stream (LeetCode 295) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Find Median from Data Stream, animated step by step with C++, Java and Python code. Design a structure that supports adding numbers from a stream and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/find-median-from-data-stream">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Find Median from Data Stream (LeetCode 295) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Find Median from Data Stream, animated step by step with C++, Java and Python code. Design a structure that supports adding numbers from a stream and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/find-median-from-data-stream">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find Median from Data Stream (LeetCode 295)","description":"Find Median from Data Stream, animated step by step with C++, Java and Python code. Design a structure that supports adding numbers from a stream and…","url":"https://www.siddharthsaini.com/dsa-visual/p/find-median-from-data-stream","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find Median from Data Stream","item":"https://www.siddharthsaini.com/dsa-visual/p/find-median-from-data-stream"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Find Median from Data Stream</h1>
+<p>LeetCode 295 · Hard · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(log n) add, O(1) median · Space O(n)</p>
+<p>Design a structure that supports adding numbers from a stream and returning the median of all numbers added so far.</p>
+<p>Example: <code>add(1), add(2), median, add(3), median, add(4), median</code></p>
+<h2>The easy way</h2>
+<ol><li>Push every new number into the lower max-heap, then move its largest item over to the upper min-heap so ordering stays valid.</li><li>If the upper heap gets bigger than the lower heap, pull its smallest item back into the lower heap.</li><li>If odd count, the median is lo’s top; if even, average the tops of lo and hi.</li></ol>
+<p><strong>Remember:</strong> Split the numbers into two heaps: a max-heap lo for the smaller half and a min-heap hi for the larger half. Keep them balanced so lo has equal size or 1 extra element.</p>
+<h2>C++ solution</h2>
+<pre><code>class MedianFinder {
+    priority_queue&lt;int&gt; lo;
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; hi;
+public:
+    void addNum(int num) {
+        lo.push(num);
+        hi.push(lo.top()); lo.pop();
+        if (hi.size() &gt; lo.size()) {
+            lo.push(hi.top()); hi.pop();
+        }
+    }
+    double findMedian() {
+        if (lo.size() &gt; hi.size()) {
+            return static_cast&lt;double&gt;(lo.top());
+        }
+        return (lo.top() + hi.top()) / 2.0;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class MedianFinder {
+    PriorityQueue&lt;Integer&gt; lo = new PriorityQueue&lt;&gt;((a, b) -&gt; b - a);
+    PriorityQueue&lt;Integer&gt; hi = new PriorityQueue&lt;&gt;();
+    void addNum(int num) {
+        lo.add(num);
+        hi.add(lo.poll());
+        if (hi.size() &gt; lo.size()) {
+            lo.add(hi.poll());
+        }
+    }
+    double findMedian() {
+        if (lo.size() &gt; hi.size()) {
+            return lo.peek();
+        }
+        return (lo.peek() + hi.peek()) / 2.0;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class MedianFinder:
+    def __init__(self):
+        self.lo = []
+        self.hi = []
+    def addNum(self, num):
+        heappush(self.lo, -num)
+        heappush(self.hi, -heappop(self.lo))
+        if len(self.hi) &gt; len(self.lo):
+            heappush(self.lo, -heappop(self.hi))
+    def findMedian(self):
+        if len(self.lo) &gt; len(self.hi):
+            return float(-self.lo[0])
+        return (-self.lo[0] + self.hi[0]) / 2</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>addNum(1).</strong> Push 1 → lo, shuttle → hi, rebalance back to lo. lo=[1], hi=[].</li>
+<li><strong>addNum(2).</strong> Push 2 → lo, shuttle max (2) → hi. Balanced: lo=[1], hi=[2].</li>
+<li><strong>findMedian() → 1.5.</strong> Even count: average top of lo (1) and top of hi (2) = 1.5.</li>
+<li><strong>addNum(3).</strong> Push 3 → lo, shuttle → hi, rebalance pulls 2 back to lo. lo=[2, 1], hi=[3].</li>
+<li><strong>findMedian() → 2.</strong> Odd count (lo bigger): return top of lo = 2.</li>
+<li><strong>addNum(4).</strong> Push 4 → lo, shuttle max (4) → hi. Balanced: lo=[2, 1], hi=[3, 4].</li>
+<li><strong>findMedian() → 2.5.</strong> Even count: (2 + 3) / 2 = 2.5.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/kth-largest-element-in-a-stream">Kth largest element in a stream of running integers</a>. Next: <a href="/dsa-visual/p/top-k-frequent-elements">K most frequent elements</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

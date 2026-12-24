@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Construct a BST from a preorder traversal (LeetCode 1008) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Construct a BST from a preorder traversal, animated step by step with C++, Java and Python code. Rebuild the unique binary search tree that produces the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/construct-binary-search-tree-from-preorder-traversal">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Construct a BST from a preorder traversal (LeetCode 1008) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Construct a BST from a preorder traversal, animated step by step with C++, Java and Python code. Rebuild the unique binary search tree that produces the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/construct-binary-search-tree-from-preorder-traversal">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Construct a BST from a preorder traversal (LeetCode 1008)","description":"Construct a BST from a preorder traversal, animated step by step with C++, Java and Python code. Rebuild the unique binary search tree that produces the…","url":"https://www.siddharthsaini.com/dsa-visual/p/construct-binary-search-tree-from-preorder-traversal","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Construct a BST from a preorder traversal","item":"https://www.siddharthsaini.com/dsa-visual/p/construct-binary-search-tree-from-preorder-traversal"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Construct a BST from a preorder traversal</h1>
+<p>LeetCode 1008 · Medium · Step 14 : Binary Search Trees [Concept and Problems] · Time O(n) · Space O(height)</p>
+<p>Rebuild the unique binary search tree that produces the given preorder traversal.</p>
+<p>Example: <code>preorder = [8, 5, 1, 7, 10, 12]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep one shared pointer i moving forward through preorder.</li><li>Out of numbers, or the next value exceeds our upper bound? Return None.</li><li>Otherwise consume preorder[i] as the new node.</li><li>Build its left subtree with bound = node.val, then its right with the same bound.</li></ol>
+<p><strong>Remember:</strong> Preorder visits root, then left, then right. Keep one index i and an upper bound: left children stay under root.val, right children stay under the parent’s bound.</p>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* bstFromPreorder(vector&lt;int&gt;&amp; preorder) {
+    int i = 0;
+    return build(preorder, i, INT_MAX);
+}
+TreeNode* build(const vector&lt;int&gt;&amp; preorder, int&amp; i, int bound) {
+    if (i == (int)preorder.size() || preorder[i] &gt; bound) {
+        return nullptr;
+    }
+    TreeNode* root = new TreeNode(preorder[i]);
+    i++;
+    root-&gt;left = build(preorder, i, root-&gt;val);
+    root-&gt;right = build(preorder, i, bound);
+    return root;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>private int i = 0;
+public TreeNode bstFromPreorder(int[] preorder) {
+    return build(preorder, Integer.MAX_VALUE);
+}
+private TreeNode build(int[] preorder, int bound) {
+    if (i == preorder.length || preorder[i] &gt; bound) {
+        return null;
+    }
+    TreeNode root = new TreeNode(preorder[i]);
+    i++;
+    root.left = build(preorder, root.val);
+    root.right = build(preorder, bound);
+    return root;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def bstFromPreorder(preorder):
+    i = 0
+    def build(bound):
+        nonlocal i
+        if i == len(preorder) or preorder[i] &gt; bound:
+            return None
+        root = TreeNode(preorder[i])
+        i += 1
+        root.left = build(root.val)
+        root.right = build(bound)
+        return root
+    return build(inf)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with root 8.</strong> build(∞): 8 &lt;= ∞, so create root 8 and advance i to 1.</li>
+<li><strong>Left child 5.</strong> build(8): 5 &lt;= 8, create 5 as 8.left. Next recurse left with bound 5.</li>
+<li><strong>Left child 1.</strong> build(5): 1 &lt;= 5, create 1 as 5.left. Next value 7 &gt; 1 and 7 &gt; 5, so 1 gets no children.</li>
+<li><strong>Right child 7.</strong> Back at 5, build(8): 7 &lt;= 8, so 7 attaches as 5.right! Next value 10 &gt; 8 bounces to root 8.</li>
+<li><strong>Right subtree 10, 12.</strong> Back at 8, build(∞): attach 10 as 8.right, then 12 as 10.right.</li>
+<li><strong>Done.</strong> i == len(preorder). The whole BST is built in one O(n) pass.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/lowest-common-ancestor-of-a-binary-search-tree">LCA in Binary Search Tree</a>. Next: <a href="/dsa-visual/p/inorder-successor-in-bst">Inorder Successor/Predecessor in BST</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

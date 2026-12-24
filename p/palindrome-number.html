@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Check Palindrome (LeetCode 9) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Check Palindrome, animated step by step with C++, Java and Python code. Decide whether an integer reads the same forwards and backwards, without turning it…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/palindrome-number">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Check Palindrome (LeetCode 9) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Check Palindrome, animated step by step with C++, Java and Python code. Decide whether an integer reads the same forwards and backwards, without turning it…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/palindrome-number">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Check Palindrome (LeetCode 9)","description":"Check Palindrome, animated step by step with C++, Java and Python code. Decide whether an integer reads the same forwards and backwards, without turning it…","url":"https://www.siddharthsaini.com/dsa-visual/p/palindrome-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Check Palindrome","item":"https://www.siddharthsaini.com/dsa-visual/p/palindrome-number"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>Check Palindrome</h1>
+<p>LeetCode 9 · Easy · Step 1 : Learn the basics · Time O(log n) · Space O(1)</p>
+<p>Decide whether an integer reads the same forwards and backwards, without turning it into a string.</p>
+<p>Example: <code>x = 12321</code></p>
+<h2>The easy way</h2>
+<ol><li>Negative numbers and non-zero numbers ending in 0 can never be palindromes.</li><li>Peel digits off the back of <code>x</code> into <code>half</code> until <code>half</code> is at least as big as <code>x</code>.</li><li>Even length matches <code>x == half</code>; odd length drops the middle digit with <code>x == half // 10</code>.</li></ol>
+<p><strong>Remember:</strong> Reverse only the second half of the number until it catches up to the first half. Then compare the two halves (ignoring the middle digit for odd lengths).</p>
+<h2>C++ solution</h2>
+<pre><code>bool isPalindrome(int x) {
+    if (x &lt; 0 || (x % 10 == 0 &amp;&amp; x != 0)) {
+        return false;
+    }
+    int half = 0;
+    while (x &gt; half) {
+        half = half * 10 + x % 10;
+        x /= 10;
+    }
+    return x == half || x == half / 10;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public boolean isPalindrome(int x) {
+    if (x &lt; 0 || (x % 10 == 0 &amp;&amp; x != 0)) {
+        return false;
+    }
+    int half = 0;
+    while (x &gt; half) {
+        half = half * 10 + x % 10;
+        x /= 10;
+    }
+    return x == half || x == half / 10;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isPalindrome(x):
+    if x &lt; 0 or (x % 10 == 0 and x != 0):
+        return False
+    half = 0
+    while x &gt; half:
+        half = half * 10 + x % 10
+        x = x // 10
+    return x == half or x == half // 10</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Quick guard check.</strong> <code>12321</code> is positive and does not end in 0, so it could be a palindrome.</li>
+<li><strong>Move 1 to half.</strong> Peel <code>1</code> from <code>x</code> and push it onto <code>half</code>. Now <code>x = 1232</code>, <code>half = 1</code>.</li>
+<li><strong>Move 2 to half.</strong> Peel <code>2</code> from <code>x</code> and push it onto <code>half</code>. Now <code>x = 123</code>, <code>half = 12</code>.</li>
+<li><strong>Move 3 to half.</strong> Peel <code>3</code> from <code>x</code> and push it onto <code>half</code>. Now <code>x = 12</code>, <code>half = 123</code>.</li>
+<li><strong>Reached the middle.</strong> <code>x = 12</code> is no longer greater than <code>half = 123</code>, so stop reversing.</li>
+<li><strong>Compare halves.</strong> Odd length: drop the middle digit <code>3</code>. <code>12 == 12</code> is True!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/reverse-integer">Reverse a Number</a>. Next: <a href="/dsa-visual/p/armstrong-number">Armstrong Numbers</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

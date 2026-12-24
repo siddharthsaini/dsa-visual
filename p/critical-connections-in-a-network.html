@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Bridges in Graph (LeetCode 1192) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Bridges in Graph, animated step by step with C++, Java and Python code. A critical connection (bridge) is an edge whose removal splits the graph into more…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/critical-connections-in-a-network">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Bridges in Graph (LeetCode 1192) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Bridges in Graph, animated step by step with C++, Java and Python code. A critical connection (bridge) is an edge whose removal splits the graph into more…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/critical-connections-in-a-network">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Bridges in Graph (LeetCode 1192)","description":"Bridges in Graph, animated step by step with C++, Java and Python code. A critical connection (bridge) is an edge whose removal splits the graph into more…","url":"https://www.siddharthsaini.com/dsa-visual/p/critical-connections-in-a-network","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Bridges in Graph","item":"https://www.siddharthsaini.com/dsa-visual/p/critical-connections-in-a-network"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Bridges in Graph</h1>
+<p>LeetCode 1192 · Hard · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V + E)</p>
+<p>A critical connection (bridge) is an edge whose removal splits the graph into more components. Find all bridges in an undirected graph.</p>
+<p>Example: <code>n = 4, connections = [[0,1],[1,2],[2,0],[1,3]]</code></p>
+<h2>The easy way</h2>
+<ol><li>On entering node u, set both its discovery time tin[u] and lowest reachable time low[u] to the timer.</li><li>Ignore the edge that goes straight back to your parent.</li><li>After returning from child v, pull low[u] = min(low[u], low[v]). If low[v] &gt; tin[u], edge (u, v) is a bridge.</li><li>If v was already visited, it is a back-edge: update low[u] = min(low[u], tin[v]).</li></ol>
+<p><strong>Remember:</strong> Use Tarjan’s DFS. Track discovery time tin[u] and lowest reachable time low[u]. An edge (u, v) is a bridge iff v’s subtree has no back-edge to u or above (low[v] &gt; tin[u]).</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; criticalConnections(int n, vector&lt;vector&lt;int&gt;&gt;&amp; connections) {
+    vector&lt;vector&lt;int&gt;&gt; g(n);
+    for (auto&amp; e : connections) {
+        g[e[0]].push_back(e[1]);
+        g[e[1]].push_back(e[0]);
+    }
+    vector&lt;int&gt; tin(n, -1), low(n, 0);
+    vector&lt;vector&lt;int&gt;&gt; bridges;
+    int timer = 0;
+    dfs(0, -1, g, tin, low, bridges, timer);
+    return bridges;
+}
+void dfs(int u, int par, const vector&lt;vector&lt;int&gt;&gt;&amp; g, vector&lt;int&gt;&amp; tin, vector&lt;int&gt;&amp; low, vector&lt;vector&lt;int&gt;&gt;&amp; bridges, int&amp; timer) {
+    tin[u] = low[u] = timer++;
+    for (int v : g[u]) {
+        if (v == par) continue;
+        if (tin[v] == -1) {
+            dfs(v, u, g, tin, low, bridges, timer);
+            low[u] = min(low[u], low[v]);
+            if (low[v] &gt; tin[u])
+                bridges.push_back({u, v});
+        } else {
+            low[u] = min(low[u], tin[v]);
+        }
+    }
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>private int timer = 0;
+public List&lt;List&lt;Integer&gt;&gt; criticalConnections(int n, List&lt;List&lt;Integer&gt;&gt; connections) {
+    List&lt;Integer&gt;[] g = new ArrayList[n];
+    for (int i = 0; i &lt; n; i++) g[i] = new ArrayList&lt;&gt;();
+    for (List&lt;Integer&gt; e : connections) {
+        g[e.get(0)].add(e.get(1));
+        g[e.get(1)].add(e.get(0));
+    }
+    int[] tin = new int[n], low = new int[n];
+    Arrays.fill(tin, -1);
+    List&lt;List&lt;Integer&gt;&gt; bridges = new ArrayList&lt;&gt;();
+    dfs(0, -1, g, tin, low, bridges);
+    return bridges;
+}
+private void dfs(int u, int par, List&lt;Integer&gt;[] g, int[] tin, int[] low, List&lt;List&lt;Integer&gt;&gt; bridges) {
+    tin[u] = low[u] = timer++;
+    for (int v : g[u]) {
+        if (v == par) continue;
+        if (tin[v] == -1) {
+            dfs(v, u, g, tin, low, bridges);
+            low[u] = Math.min(low[u], low[v]);
+            if (low[v] &gt; tin[u])
+                bridges.add(Arrays.asList(u, v));
+        } else {
+            low[u] = Math.min(low[u], tin[v]);
+        }
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def criticalConnections(n, connections):
+    g = [[] for _ in range(n)]
+    for u, v in connections:
+        g[u].append(v)
+        g[v].append(u)
+    tin = [-1] * n
+    low = [0] * n
+    bridges = []
+    timer = [0]
+    def dfs(u, par):
+        tin[u] = low[u] = timer[0]
+        timer[0] += 1
+        for v in g[u]:
+            if v == par:
+                continue
+            if tin[v] == -1:
+                dfs(v, u)
+                low[u] = min(low[u], low[v])
+                if low[v] &gt; tin[u]:
+                    bridges.append([u, v])
+            else:
+                low[u] = min(low[u], tin[v])
+    dfs(0, -1)
+    return bridges</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start Tarjan DFS at 0.</strong> tin = discovery time, low = earliest reachable time via subtree + back-edges.</li>
+<li><strong>Visit 0 → 1.</strong> Stamp tin[0]=0, tin[1]=1.</li>
+<li><strong>Visit 1 → 2.</strong> Stamp tin[2]=2. Next, check neighbors of node 2.</li>
+<li><strong>Back-edge 2 → 0!.</strong> Node 0 is already visited (tin=0), so low[2] drops to 0, then unwinds low[1] to 0. Cycle edges are safe!</li>
+<li><strong>Visit 1 → 3.</strong> Stamp tin[3]=low[3]=3. Node 3 has no other edges.</li>
+<li><strong>Bridge found: [1, 3].</strong> low[3] (3) &gt; tin[1] (1), so removing edge 1–3 disconnects node 3!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/swim-in-rising-water">Swim in rising water</a>. Next: <a href="/dsa-visual/p/climbing-stairs">Climbing Stars</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

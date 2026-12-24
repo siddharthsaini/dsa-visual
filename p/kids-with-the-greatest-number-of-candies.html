@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Kids With the Greatest Number of Candies (LeetCode 1431) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Kids With the Greatest Number of Candies, animated step by step with Java and Python code. Each kid has some candies. For each kid, say whether giving them…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies">
+  <meta name="description" content="Kids With the Greatest Number of Candies, animated step by step with C++, Java and Python code. Each kid has some candies. For each kid, say whether giving…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/kids-with-the-greatest-number-of-candies">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Kids With the Greatest Number of Candies (LeetCode 1431) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Kids With the Greatest Number of Candies, animated step by step with Java and Python code. Each kid has some candies. For each kid, say whether giving them…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Kids With the Greatest Number of Candies, animated step by step with C++, Java and Python code. Each kid has some candies. For each kid, say whether giving…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/kids-with-the-greatest-number-of-candies">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Kids With the Greatest Number of Candies (LeetCode 1431)","description":"Kids With the Greatest Number of Candies, animated step by step with Java and Python code. Each kid has some candies. For each kid, say whether giving them…","url":"https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Kids With the Greatest Number of Candies","item":"https://www.leet-visual.app/p/kids-with-the-greatest-number-of-candies"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Kids With the Greatest Number of Candies (LeetCode 1431)","description":"Kids With the Greatest Number of Candies, animated step by step with C++, Java and Python code. Each kid has some candies. For each kid, say whether giving…","url":"https://www.siddharthsaini.com/dsa-visual/p/kids-with-the-greatest-number-of-candies","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Kids With the Greatest Number of Candies","item":"https://www.siddharthsaini.com/dsa-visual/p/kids-with-the-greatest-number-of-candies"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Array / String</p>
+<p><a href="/dsa-visual/">All problems</a> / Array / String</p>
 <h1>Kids With the Greatest Number of Candies</h1>
 <p>LeetCode 1431 · Easy · Array / String · Time O(n) · Space O(n)</p>
 <p>Each kid has some candies. For each kid, say whether giving them all the extra candies would put them in first place (ties count).</p>
@@ -42,6 +42,13 @@
 <h2>The easy way</h2>
 <ol><li>Find who has the most candies now.</li><li>Give each kid the extra candies in turn. Do they reach that number? Yes or no.</li></ol>
 <p><strong>Remember:</strong> Find the current best once. Then each kid is a single comparison against it.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;bool&gt; kidsWithCandies(vector&lt;int&gt;&amp; candies, int extra) {
+    int best = *max_element(candies.begin(), candies.end());
+    vector&lt;bool&gt; ans;
+    for (int c : candies) ans.push_back(c + extra &gt;= best);
+    return ans;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public List&lt;Boolean&gt; kidsWithCandies(int[] candies, int extra) {
     int best = 0;
@@ -63,12 +70,9 @@
 <li><strong>Kid 3.</strong> 1 + 3 = 4, which is below 5. Not enough.</li>
 <li><strong>Kid 4.</strong> 3 + 3 = 6, which is at least 5. This kid can lead.</li>
 <li><strong>All checked.</strong> One pass to find the best, one pass to compare.</li></ol>
-<p>Previous: <a href="/p/greatest-common-divisor-of-strings">Greatest Common Divisor of Strings</a>. Next: <a href="/p/can-place-flowers">Can Place Flowers</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/greatest-common-divisor-of-strings">Greatest Common Divisor of Strings</a>. Next: <a href="/dsa-visual/p/can-place-flowers">Can Place Flowers</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

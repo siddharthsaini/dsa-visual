@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Partition Set Into 2 Subsets With Min Absolute Sum Diff (LeetCode 2035) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Partition Set Into 2 Subsets With Min Absolute Sum Diff, animated step by step with C++, Java and Python code. Split an array of 2n integers (positive or…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/partition-array-into-two-arrays-to-minimize-sum-difference">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Partition Set Into 2 Subsets With Min Absolute Sum Diff (LeetCode 2035) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Partition Set Into 2 Subsets With Min Absolute Sum Diff, animated step by step with C++, Java and Python code. Split an array of 2n integers (positive or…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/partition-array-into-two-arrays-to-minimize-sum-difference">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Partition Set Into 2 Subsets With Min Absolute Sum Diff (LeetCode 2035)","description":"Partition Set Into 2 Subsets With Min Absolute Sum Diff, animated step by step with C++, Java and Python code. Split an array of 2n integers (positive or…","url":"https://www.siddharthsaini.com/dsa-visual/p/partition-array-into-two-arrays-to-minimize-sum-difference","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Partition Set Into 2 Subsets With Min Absolute Sum Diff","item":"https://www.siddharthsaini.com/dsa-visual/p/partition-array-into-two-arrays-to-minimize-sum-difference"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Partition Set Into 2 Subsets With Min Absolute Sum Diff</h1>
+<p>LeetCode 2035 · Hard · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n · 2ⁿ) · Space O(2ⁿ)</p>
+<p>Split an array of 2n integers (positive or negative) into two arrays of length n so the absolute difference of their sums is as small as possible.</p>
+<p>Example: <code>nums = [3, 9, 7, 3]</code></p>
+<h2>The easy way</h2>
+<ol><li>Cut the array into two halves of length n and compute the total sum.</li><li>For each half, group all subset sums by how many elements (k) were picked.</li><li>Pair k items from the left with n − k items from the right, binary-searching for the pair closest to half the total.</li></ol>
+<p><strong>Remember:</strong> Use meet-in-the-middle: enumerate subset sums by count k for each half. For every k-sum a on the left, binary-search the (n − k)-sum on the right closest to total / 2 − a.</p>
+<h2>C++ solution</h2>
+<pre><code>int minimumDifference(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size() / 2;
+    vector&lt;int&gt; left(nums.begin(), nums.begin() + n);
+    vector&lt;int&gt; right(nums.begin() + n, nums.end());
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    auto sums = [](const vector&lt;int&gt;&amp; arr) {
+        int m = arr.size();
+        vector&lt;unordered_set&lt;int&gt;&gt; res(m + 1);
+        res[0].insert(0);
+        for (int x : arr) {
+            for (int k = m; k &gt; 0; k--) {
+                vector&lt;int&gt; prev(res[k - 1].begin(), res[k - 1].end());
+                for (int s : prev) {
+                    res[k].insert(s + x);
+                }
+            }
+        }
+        return res;
+    };
+    auto ls = sums(left);
+    auto rs = sums(right);
+    int best = INT_MAX;
+    for (int k = 0; k &lt;= n; k++) {
+        vector&lt;int&gt; rlist(rs[n - k].begin(), rs[n - k].end());
+        sort(rlist.begin(), rlist.end());
+        for (int a : ls[k]) {
+            double need = total / 2.0 - a;
+            int j = lower_bound(rlist.begin(), rlist.end(), need) - rlist.begin();
+            for (int idx : {j, j - 1}) {
+                if (idx &gt;= 0 &amp;&amp; idx &lt; (int)rlist.size()) {
+                    int sub = a + rlist[idx];
+                    best = min(best, abs(total - 2 * sub));
+                }
+            }
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int minimumDifference(int[] nums) {
+    int n = nums.length / 2, total = 0;
+    for (int x : nums) total += x;
+    int[] left = java.util.Arrays.copyOfRange(nums, 0, n);
+    int[] right = java.util.Arrays.copyOfRange(nums, n, 2 * n);
+    java.util.List&lt;java.util.Set&lt;Integer&gt;&gt; ls = sums(left);
+    java.util.List&lt;java.util.Set&lt;Integer&gt;&gt; rs = sums(right);
+    int best = Integer.MAX_VALUE;
+    for (int k = 0; k &lt;= n; k++) {
+        java.util.List&lt;Integer&gt; rlist = new java.util.ArrayList&lt;&gt;(rs.get(n - k));
+        java.util.Collections.sort(rlist);
+        for (int a : ls.get(k)) {
+            double need = total / 2.0 - a;
+            int j = lowerBound(rlist, need);
+            for (int idx : new int[]{j, j - 1}) {
+                if (idx &gt;= 0 &amp;&amp; idx &lt; rlist.size()) {
+                    int sub = a + rlist.get(idx);
+                    best = Math.min(best, Math.abs(total - 2 * sub));
+                }
+            }
+        }
+    }
+    return best;
+}
+java.util.List&lt;java.util.Set&lt;Integer&gt;&gt; sums(int[] arr) {
+    java.util.List&lt;java.util.Set&lt;Integer&gt;&gt; res = new java.util.ArrayList&lt;&gt;();
+    for (int i = 0; i &lt;= arr.length; i++) res.add(new java.util.HashSet&lt;&gt;());
+    res.get(0).add(0);
+    for (int x : arr) {
+        for (int k = arr.length; k &gt; 0; k--) {
+            for (int s : new java.util.ArrayList&lt;&gt;(res.get(k - 1))) {
+                res.get(k).add(s + x);
+            }
+        }
+    }
+    return res;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minimumDifference(nums):
+    n = len(nums) // 2
+    left, right = nums[:n], nums[n:]
+    total = sum(nums)
+    def sums(arr):
+        res = [set() for _ in range(len(arr) + 1)]
+        res[0].add(0)
+        for x in arr:
+            for k in range(len(arr), 0, -1):
+                for s in list(res[k - 1]):
+                    res[k].add(s + x)
+        return res
+    ls = sums(left)
+    rs = sums(right)
+    best = inf
+    for k in range(n + 1):
+        rlist = sorted(rs[n - k])
+        for a in ls[k]:
+            need = total / 2 - a
+            j = bisect_left(rlist, need)
+            for idx in (j, j - 1):
+                if 0 &lt;= idx &lt; len(rlist):
+                    sub = a + rlist[idx]
+                    best = min(best, abs(total - 2 * sub))
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Split in half.</strong> We need 2 elements per side, aiming near total / 2 = 11.</li>
+<li><strong>Group subset sums.</strong> Row k holds all sums using k items from each half.</li>
+<li><strong>Try k = 0.</strong> Pair left[0] = {0} with right[2] = {10}. Best diff so far: 2.</li>
+<li><strong>Try k = 1.</strong> Pair left[1] = {3, 9} with right[1] = {3, 7}. Best diff so far: 2.</li>
+<li><strong>Try k = 2.</strong> Pair left[2] = {12} with right[0] = {0}. Best diff so far: 2.</li>
+<li><strong>Smallest gap.</strong> Best subset sum is 0 + 10 = 10, leaving 10 vs 12 for diff 2.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/partition-equal-subset-sum">Partition Equal Subset Sum</a>. Next: <a href="/dsa-visual/p/coin-change">Minimum Coins</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

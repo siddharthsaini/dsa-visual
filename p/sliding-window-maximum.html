@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Sliding Window maximum (LeetCode 239) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Sliding Window maximum, animated step by step with C++, Java and Python code. Return the maximum value inside every contiguous window of size k as it slides…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/sliding-window-maximum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Sliding Window maximum (LeetCode 239) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Sliding Window maximum, animated step by step with C++, Java and Python code. Return the maximum value inside every contiguous window of size k as it slides…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/sliding-window-maximum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sliding Window maximum (LeetCode 239)","description":"Sliding Window maximum, animated step by step with C++, Java and Python code. Return the maximum value inside every contiguous window of size k as it slides…","url":"https://www.siddharthsaini.com/dsa-visual/p/sliding-window-maximum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Sliding Window maximum","item":"https://www.siddharthsaini.com/dsa-visual/p/sliding-window-maximum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Sliding Window maximum</h1>
+<p>LeetCode 239 · Hard · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(k)</p>
+<p>Return the maximum value inside every contiguous window of size k as it slides across nums.</p>
+<p>Example: <code>nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a decreasing deque of indices — the largest value inside the window always sits at the front.</li><li>Before pushing r, pop smaller-or-equal values from the back; they can never be the max again.</li><li>Pop the front if it slid out of the window (&lt;= r − k). Once r &gt;= k − 1, record nums[dq[0]].</li></ol>
+<p><strong>Remember:</strong> Maintain a monotonic decreasing deque of indices. Drop smaller values from the back, drop expired indices from the front, and the front always holds the window maximum.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; maxSlidingWindow(vector&lt;int&gt;&amp; nums, int k) {
+    deque&lt;int&gt; dq;
+    vector&lt;int&gt; ans;
+    for (int r = 0; r &lt; (int)nums.size(); r++) {
+        while (!dq.empty() &amp;&amp; nums[dq.back()] &lt;= nums[r])
+            dq.pop_back();
+        dq.push_back(r);
+        if (dq.front() &lt;= r - k)
+            dq.pop_front();
+        if (r &gt;= k - 1)
+            ans.push_back(nums[dq.front()]);
+    }
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] maxSlidingWindow(int[] nums, int k) {
+    Deque&lt;Integer&gt; dq = new ArrayDeque&lt;&gt;();
+    int[] ans = new int[nums.length - k + 1];
+    int w = 0;
+    for (int r = 0; r &lt; nums.length; r++) {
+        while (!dq.isEmpty() &amp;&amp; nums[dq.peekLast()] &lt;= nums[r])
+            dq.pollLast();
+        dq.addLast(r);
+        if (dq.peekFirst() &lt;= r - k)
+            dq.pollFirst();
+        if (r &gt;= k - 1)
+            ans[w++] = nums[dq.peekFirst()];
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxSlidingWindow(nums, k):
+    dq = deque()
+    ans = []
+    for r in range(len(nums)):
+        while dq and nums[dq[-1]] &lt;= nums[r]:
+            dq.pop()
+        dq.append(r)
+        if dq[0] &lt;= r - k:
+            dq.popleft()
+        if r &gt;= k - 1:
+            ans.append(nums[dq[0]])
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Decreasing deque of indices. Front dq[0] is always the current window max.</li>
+<li><strong>r = 0, nums[r] = 1.</strong> Push idx 0 (1).</li>
+<li><strong>r = 1, nums[r] = 3.</strong> Push idx 1 (3).</li>
+<li><strong>r = 2, nums[r] = -1.</strong> Push idx 2 (-1). Window max = 3.</li>
+<li><strong>r = 3, nums[r] = -3.</strong> Push idx 3 (-3). Window max = 3.</li>
+<li><strong>r = 4, nums[r] = 5.</strong> Push idx 4 (5). Window max = 5.</li>
+<li><strong>r = 5, nums[r] = 3.</strong> Push idx 5 (3). Window max = 5.</li>
+<li><strong>r = 6, nums[r] = 6.</strong> Push idx 6 (6). Window max = 6.</li>
+<li><strong>r = 7, nums[r] = 7.</strong> Push idx 7 (7). Window max = 7.</li>
+<li><strong>Done -&gt; [3, 3, 5, 5, 6, 7].</strong> Each index enters and leaves the deque at most once: O(n) total.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/maximal-rectangle">Maximal Rectangles</a>. Next: <a href="/dsa-visual/p/lru-cache">LRU cache (IMPORTANT)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

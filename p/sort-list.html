@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Sort LL (LeetCode 148) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Sort LL, animated step by step with C++, Java and Python code. Sort a singly linked list in ascending order in O(n log n) time.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/sort-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Sort LL (LeetCode 148) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Sort LL, animated step by step with C++, Java and Python code. Sort a singly linked list in ascending order in O(n log n) time.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/sort-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sort LL (LeetCode 148)","description":"Sort LL, animated step by step with C++, Java and Python code. Sort a singly linked list in ascending order in O(n log n) time.","url":"https://www.siddharthsaini.com/dsa-visual/p/sort-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Sort LL","item":"https://www.siddharthsaini.com/dsa-visual/p/sort-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Sort LL</h1>
+<p>LeetCode 148 · Medium · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n log n) · Space O(log n)</p>
+<p>Sort a singly linked list in ascending order in O(n log n) time.</p>
+<p>Example: <code>head = 4 → 2 → 1 → 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Lists of length 0 or 1 are already sorted.</li><li>Start fast one step ahead so slow stops at the end of the first half, then cut the list into two halves.</li><li>Sort both halves recursively.</li><li>Merge the two sorted halves by always attaching the smaller head node.</li></ol>
+<p><strong>Remember:</strong> Merge sort fits linked lists naturally: split at the middle with slow/fast, recursively sort each half, then merge the two sorted chains.</p>
+<h2>C++ solution</h2>
+<pre><code>ListNode* sortList(ListNode* head) {
+    if (!head || !head-&gt;next)
+        return head;
+    ListNode *slow = head, *fast = head-&gt;next;
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+    }
+    ListNode* mid = slow-&gt;next;
+    slow-&gt;next = nullptr;
+    ListNode* left = sortList(head);
+    ListNode* right = sortList(mid);
+    ListNode dummy(0), *tail = &amp;dummy;
+    while (left &amp;&amp; right) {
+        if (left-&gt;val &lt;= right-&gt;val) {
+            tail-&gt;next = left;
+            left = left-&gt;next;
+        } else {
+            tail-&gt;next = right;
+            right = right-&gt;next;
+        }
+        tail = tail-&gt;next;
+    }
+    tail-&gt;next = left ? left : right;
+    return dummy.next;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public ListNode sortList(ListNode head) {
+    if (head == null || head.next == null)
+        return head;
+    ListNode slow = head, fast = head.next;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    ListNode mid = slow.next;
+    slow.next = null;
+    ListNode left = sortList(head);
+    ListNode right = sortList(mid);
+    ListNode dummy = new ListNode(0), tail = dummy;
+    while (left != null &amp;&amp; right != null) {
+        if (left.val &lt;= right.val) {
+            tail.next = left;
+            left = left.next;
+        } else {
+            tail.next = right;
+            right = right.next;
+        }
+        tail = tail.next;
+    }
+    tail.next = left != null ? left : right;
+    return dummy.next;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def sortList(head):
+    if not head or not head.next:
+        return head
+    slow, fast = head, head.next
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    mid = slow.next
+    slow.next = None
+    left = sortList(head)
+    right = sortList(mid)
+    dummy = ListNode(0)
+    tail = dummy
+    while left and right:
+        if left.val &lt;= right.val:
+            tail.next = left
+            left = left.next
+        else:
+            tail.next = right
+            right = right.next
+        tail = tail.next
+    tail.next = left or right
+    return dummy.next</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Unsorted list.</strong> Split the list recursively, then merge sorted halves.</li>
+<li><strong>Find split point.</strong> With <code>fast</code> starting at <code>head.next</code>, <code>slow</code> stops at <code>2</code> (end of left half).</li>
+<li><strong>Cut into two halves.</strong> Set <code>mid = 1</code> and break the link after <code>2</code>.</li>
+<li><strong>Sort each half.</strong> <code>[4, 2]</code> splits and merges into <code>[2, 4]</code>. <code>[1, 3]</code> becomes <code>[1, 3]</code>.</li>
+<li><strong>Pick smaller: 1.</strong> <code>1 &lt; 2</code>, attach <code>1</code>.</li>
+<li><strong>Pick smaller: 2.</strong> <code>2 &lt;= 3</code>, attach <code>2</code>.</li>
+<li><strong>Pick smaller: 3.</strong> <code>3 &lt; 4</code>, attach <code>3</code>.</li>
+<li><strong>Attach leftover tail.</strong> <code>right</code> is empty. Append remaining <code>left</code> (<code>4</code>).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/remove-nth-node-from-end-of-list">Remove Nth node from the back of the LL</a>. Next: <a href="/dsa-visual/p/intersection-of-two-linked-lists">Find the intersection point of Y LL</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

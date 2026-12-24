@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>LCA in Binary Search Tree (LeetCode 235) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="LCA in Binary Search Tree, animated step by step with C++, Java and Python code. Find the lowest common ancestor of two nodes p and q in a binary search tree.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/lowest-common-ancestor-of-a-binary-search-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="LCA in Binary Search Tree (LeetCode 235) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="LCA in Binary Search Tree, animated step by step with C++, Java and Python code. Find the lowest common ancestor of two nodes p and q in a binary search tree.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/lowest-common-ancestor-of-a-binary-search-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"LCA in Binary Search Tree (LeetCode 235)","description":"LCA in Binary Search Tree, animated step by step with C++, Java and Python code. Find the lowest common ancestor of two nodes p and q in a binary search tree.","url":"https://www.siddharthsaini.com/dsa-visual/p/lowest-common-ancestor-of-a-binary-search-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"LCA in Binary Search Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/lowest-common-ancestor-of-a-binary-search-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>LCA in Binary Search Tree</h1>
+<p>LeetCode 235 · Medium · Step 14 : Binary Search Trees [Concept and Problems] · Time O(height) · Space O(1)</p>
+<p>Find the lowest common ancestor of two nodes p and q in a binary search tree.</p>
+<p>Example: <code>root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 0, q = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Start at the root and walk down while cur exists.</li><li>Both p and q smaller than cur? Both live on the left, so go left.</li><li>Both larger? Both live on the right, so go right.</li><li>Otherwise they split here (or one equals cur): cur is the LCA.</li></ol>
+<p><strong>Remember:</strong> Start at the root. If both targets are smaller, go left; if both are larger, go right. The first node where they split (or match one) is the LCA.</p>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
+    TreeNode* cur = root;
+    while (cur) {
+        if (p-&gt;val &lt; cur-&gt;val &amp;&amp; q-&gt;val &lt; cur-&gt;val) {
+            cur = cur-&gt;left;
+        } else if (p-&gt;val &gt; cur-&gt;val &amp;&amp; q-&gt;val &gt; cur-&gt;val) {
+            cur = cur-&gt;right;
+        } else {
+            return cur;
+        }
+    }
+    return nullptr;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+    TreeNode cur = root;
+    while (cur != null) {
+        if (p.val &lt; cur.val &amp;&amp; q.val &lt; cur.val) {
+            cur = cur.left;
+        } else if (p.val &gt; cur.val &amp;&amp; q.val &gt; cur.val) {
+            cur = cur.right;
+        } else {
+            return cur;
+        }
+    }
+    return null;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def lowestCommonAncestor(root, p, q):
+    cur = root
+    while cur:
+        if p.val &lt; cur.val and q.val &lt; cur.val:
+            cur = cur.left
+        elif p.val &gt; cur.val and q.val &gt; cur.val:
+            cur = cur.right
+        else:
+            return cur
+    return None</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at root 6.</strong> Find the LCA of p = 0 and q = 5.</li>
+<li><strong>Both &lt; 6: go left.</strong> 0 &lt; 6 and 5 &lt; 6, so the entire right subtree (8, 7, 9) is ruled out.</li>
+<li><strong>Split point at 2.</strong> 0 &lt; 2 while 5 &gt; 2. They diverge here, so node 2 is the lowest common ancestor.</li>
+<li><strong>Done.</strong> Return node 2 in O(height) time and O(1) extra space.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/validate-binary-search-tree">Check if a tree is a BST or BT</a>. Next: <a href="/dsa-visual/p/construct-binary-search-tree-from-preorder-traversal">Construct a BST from a preorder traversal</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

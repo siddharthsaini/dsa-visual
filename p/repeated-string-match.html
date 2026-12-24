@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Rabin Karp (LeetCode 686) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Rabin Karp, animated step by step with C++, Java and Python code. Return the minimum number of times a must be repeated so that b is a substring of it, or…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/repeated-string-match">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Rabin Karp (LeetCode 686) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Rabin Karp, animated step by step with C++, Java and Python code. Return the minimum number of times a must be repeated so that b is a substring of it, or…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/repeated-string-match">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Rabin Karp (LeetCode 686)","description":"Rabin Karp, animated step by step with C++, Java and Python code. Return the minimum number of times a must be repeated so that b is a substring of it, or…","url":"https://www.siddharthsaini.com/dsa-visual/p/repeated-string-match","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 18 : Strings","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Rabin Karp","item":"https://www.siddharthsaini.com/dsa-visual/p/repeated-string-match"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 18 : Strings</p>
+<h1>Rabin Karp</h1>
+<p>LeetCode 686 · Medium · Step 18 : Strings · Time O(n + m) · Space O(n + m)</p>
+<p>Return the minimum number of times <code>a</code> must be repeated so that <code>b</code> is a substring of it, or <code>−1</code> if impossible.</p>
+<p>Example: <code>a = &quot;abcd&quot;, b = &quot;cdabcdab&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Repeat a just enough times to be at least as long as b: ceil(len(b) / len(a)).</li><li>Run Rabin-Karp on that repeated string. If b fits, you are done.</li><li>Otherwise append one more copy of a (for wrap-around) and check with Rabin-Karp again.</li><li>Still no match? Then b can never appear inside any number of repeats: return −1.</li></ol>
+<p><strong>Remember:</strong> We need at least <code>ceil(len(b) / len(a))</code> copies to cover <code>b</code>'s length, and at most one extra copy (<code>reps + 1</code>) to handle wrap-around. Use Rabin-Karp to test both.</p>
+<h2>C++ solution</h2>
+<pre><code>int repeatedStringMatch(string a, string b) {
+    auto rabinKarp = [](const string&amp; text, const string&amp; pat) {
+        int n = (int)text.size(), m = (int)pat.size();
+        long long base = 31, mod = 1000000007LL;
+        long long top = 1;
+        for (int i = 0; i &lt; m - 1; i++) top = (top * base) % mod;
+        long long ph = 0, th = 0;
+        for (int i = 0; i &lt; m; i++) {
+            ph = (ph * base + pat[i]) % mod;
+            th = (th * base + text[i]) % mod;
+        }
+        for (int i = 0; i &lt;= n - m; i++) {
+            if (th == ph &amp;&amp; text.compare(i, m, pat) == 0) return true;
+            if (i + m &lt; n) {
+                long long drop = (text[i] * top) % mod;
+                th = ((th - drop + mod) * base + text[i + m]) % mod;
+            }
+        }
+        return false;
+    };
+    int reps = ((int)b.size() + (int)a.size() - 1) / (int)a.size();
+    string cur;
+    for (int i = 0; i &lt; reps; i++) cur += a;
+    if (rabinKarp(cur, b)) {
+        return reps;
+    }
+    if (rabinKarp(cur + a, b)) {
+        return reps + 1;
+    }
+    return -1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int repeatedStringMatch(String a, String b) {
+    int reps = (b.length() + a.length() - 1) / a.length();
+    String cur = a.repeat(reps);
+    if (rabinKarp(cur, b)) {
+        return reps;
+    }
+    if (rabinKarp(cur + a, b)) {
+        return reps + 1;
+    }
+    return -1;
+}
+
+private boolean rabinKarp(String text, String pat) {
+    int n = text.length(), m = pat.length();
+    long base = 31, mod = 1000000007L;
+    long top = 1;
+    for (int i = 0; i &lt; m - 1; i++) top = (top * base) % mod;
+    long ph = 0, th = 0;
+    for (int i = 0; i &lt; m; i++) {
+        ph = (ph * base + pat.charAt(i)) % mod;
+        th = (th * base + text.charAt(i)) % mod;
+    }
+    for (int i = 0; i &lt;= n - m; i++) {
+        if (th == ph &amp;&amp; text.substring(i, i + m).equals(pat)) return true;
+        if (i + m &lt; n) {
+            long drop = (text.charAt(i) * top) % mod;
+            th = ((th - drop + mod) * base + text.charAt(i + m)) % mod;
+        }
+    }
+    return false;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def repeatedStringMatch(a, b):
+    def rabinKarp(text, pat):
+        n, m = len(text), len(pat)
+        base, mod = 31, 1000000007
+        top = pow(base, m - 1, mod)
+        ph = 0
+        th = 0
+        for i in range(m):
+            ph = (ph * base + ord(pat[i])) % mod
+            th = (th * base + ord(text[i])) % mod
+        for i in range(n - m + 1):
+            if th == ph and text[i:i + m] == pat:
+                return True
+            if i + m &lt; n:
+                th = ((th - ord(text[i]) * top) * base + ord(text[i + m])) % mod
+        return False
+    reps = ceil(len(b) / len(a))
+    cur = a * reps
+    if rabinKarp(cur, b):
+        return reps
+    if rabinKarp(cur + a, b):
+        return reps + 1
+    return -1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Minimum copies.</strong> <code>len(b) = 8</code>, <code>len(a) = 4</code> → start with <code>reps = ceil(8 / 4) = 2</code> copies.</li>
+<li><strong>Try 2 copies: &quot;abcdabcd&quot;.</strong> Run Rabin-Karp for &quot;cdabcdab&quot; inside &quot;abcdabcd&quot;. No window matches!</li>
+<li><strong>Try 3 copies: &quot;abcdabcdabcd&quot;.</strong> Add one more copy of <code>a</code>. Rabin-Karp hits at index 2! Return **3**.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-the-index-of-the-first-occurrence-in-a-string">Hashing In Strings / Theory</a>. Next: <a href="/dsa-visual/p/shortest-palindrome">Shortest Palindrome</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

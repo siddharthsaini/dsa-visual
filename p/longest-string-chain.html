@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Longest String Chain (LeetCode 1048) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Longest String Chain, animated step by step with C++, Java and Python code. Word A is a predecessor of word B if you can add one letter anywhere in A to get…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/longest-string-chain">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Longest String Chain (LeetCode 1048) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Longest String Chain, animated step by step with C++, Java and Python code. Word A is a predecessor of word B if you can add one letter anywhere in A to get…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/longest-string-chain">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest String Chain (LeetCode 1048)","description":"Longest String Chain, animated step by step with C++, Java and Python code. Word A is a predecessor of word B if you can add one letter anywhere in A to get…","url":"https://www.siddharthsaini.com/dsa-visual/p/longest-string-chain","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Longest String Chain","item":"https://www.siddharthsaini.com/dsa-visual/p/longest-string-chain"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Longest String Chain</h1>
+<p>LeetCode 1048 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n · L²) · Space O(n · L)</p>
+<p>Word A is a predecessor of word B if you can add one letter anywhere in A to get B. Return the length of the longest possible word chain.</p>
+<p>Example: <code>words = [&quot;a&quot;, &quot;b&quot;, &quot;ba&quot;, &quot;bca&quot;, &quot;bdca&quot;]</code></p>
+<h2>The easy way</h2>
+<ol><li>Sort words from shortest to longest.</li><li>Try dropping one letter at a time to form each possible predecessor.</li><li>If that shorter word is in the map, extend its best chain length by 1.</li></ol>
+<p><strong>Remember:</strong> Sort words by length so every predecessor is already solved. For each word, delete each single letter position and look up the best chain for that shorter word in a map.</p>
+<h2>C++ solution</h2>
+<pre><code>int longestStrChain(vector&lt;string&gt;&amp; words) {
+    sort(words.begin(), words.end(), [](const string&amp; a, const string&amp; b) { return a.size() &lt; b.size(); });
+    unordered_map&lt;string, int&gt; dp;
+    int best = 1;
+    for (const string&amp; w : words) {
+        dp[w] = 1;
+        for (int k = 0; k &lt; (int)w.size(); k++) {
+            string prev = w.substr(0, k) + w.substr(k + 1);
+            if (dp.count(prev)) {
+                dp[w] = max(dp[w], dp[prev] + 1);
+            }
+        }
+        best = max(best, dp[w]);
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>import java.util.*;
+class Solution {
+    public int longestStrChain(String[] words) {
+        Arrays.sort(words, (a, b) -&gt; a.length() - b.length());
+        Map&lt;String, Integer&gt; dp = new HashMap&lt;&gt;();
+        int best = 1;
+        for (String w : words) {
+            dp.put(w, 1);
+            for (int k = 0; k &lt; w.length(); k++) {
+                String prev = w.substring(0, k) + w.substring(k + 1);
+                if (dp.containsKey(prev)) {
+                    dp.put(w, Math.max(dp.get(w), dp.get(prev) + 1));
+                }
+            }
+            best = Math.max(best, dp.get(w));
+        }
+        return best;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def longestStrChain(words):
+    words.sort(key=len)
+    dp = {}
+    best = 1
+    for w in words:
+        dp[w] = 1
+        for k in range(len(w)):
+            prev = w[:k] + w[k + 1:]
+            if prev in dp:
+                dp[w] = max(dp[w], dp[prev] + 1)
+        best = max(best, dp[w])
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Sorted by length.</strong> Process shortest words first so every predecessor is already in dp.</li>
+<li><strong>Word &quot;a&quot;.</strong> No predecessor in dp → dp[&quot;a&quot;] = 1.</li>
+<li><strong>Word &quot;b&quot;.</strong> No predecessor in dp → dp[&quot;b&quot;] = 1.</li>
+<li><strong>Word &quot;ba&quot;.</strong> Drop one letter to get &quot;a&quot; (len 1) → dp[&quot;ba&quot;] = 2.</li>
+<li><strong>Word &quot;bca&quot;.</strong> Drop one letter to get &quot;ba&quot; (len 2) → dp[&quot;bca&quot;] = 3.</li>
+<li><strong>Word &quot;bdca&quot;.</strong> Drop one letter to get &quot;bca&quot; (len 3) → dp[&quot;bdca&quot;] = 4.</li>
+<li><strong>Longest chain.</strong> Best chain length is 4: &quot;a&quot; → &quot;ba&quot; → &quot;bca&quot; → &quot;bdca&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/largest-divisible-subset">Largest Divisible Subset</a>. Next: <a href="/dsa-visual/p/number-of-longest-increasing-subsequence">Number of Longest Increasing Subsequences</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Print all the Nodes at a distance of K in a Binary Tree (LeetCode 863) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Print all the Nodes at a distance of K in a Binary Tree, animated step by step with C++, Java and Python code. Return all node values that are exactly k…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/all-nodes-distance-k-in-a-binary-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Print all the Nodes at a distance of K in a Binary Tree (LeetCode 863) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Print all the Nodes at a distance of K in a Binary Tree, animated step by step with C++, Java and Python code. Return all node values that are exactly k…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/all-nodes-distance-k-in-a-binary-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Print all the Nodes at a distance of K in a Binary Tree (LeetCode 863)","description":"Print all the Nodes at a distance of K in a Binary Tree, animated step by step with C++, Java and Python code. Return all node values that are exactly k…","url":"https://www.siddharthsaini.com/dsa-visual/p/all-nodes-distance-k-in-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Print all the Nodes at a distance of K in a Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/all-nodes-distance-k-in-a-binary-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Print all the Nodes at a distance of K in a Binary Tree</h1>
+<p>LeetCode 863 · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(n)</p>
+<p>Return all node values that are exactly k edges away from the target node (upward or downward).</p>
+<p>Example: <code>root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>First walk the tree and record every node's parent.</li><li>Start a queue at target and mark it visited.</li><li>Expand k rings outward, stepping to left, right, and parent without revisiting nodes.</li><li>Everything left in the queue is exactly k steps away.</li></ol>
+<p><strong>Remember:</strong> Record each node's parent so the tree acts like an undirected graph, then run BFS outward from target for exactly k steps.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; distanceK(TreeNode* root, TreeNode* target, int k) {
+    unordered_map&lt;TreeNode*, TreeNode*&gt; parent;
+    mark(root, nullptr, parent);
+    queue&lt;TreeNode*&gt; q; q.push(target);
+    unordered_set&lt;TreeNode*&gt; seen; seen.insert(target);
+    for (int d = 0; d &lt; k; d++) {
+        for (int i = q.size(); i &gt; 0; i--) {
+            TreeNode* cur = q.front(); q.pop();
+            for (TreeNode* nxt : {cur-&gt;left, cur-&gt;right, parent[cur]}) {
+                if (nxt &amp;&amp; seen.insert(nxt).second) q.push(nxt);
+            }
+        }
+    }
+    vector&lt;int&gt; ans;
+    while (!q.empty()) { ans.push_back(q.front()-&gt;val); q.pop(); }
+    return ans;
+}
+void mark(TreeNode* node, TreeNode* p, unordered_map&lt;TreeNode*, TreeNode*&gt;&amp; parent) {
+    if (!node) return;
+    parent[node] = p;
+    mark(node-&gt;left, node, parent);
+    mark(node-&gt;right, node, parent);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; distanceK(TreeNode root, TreeNode target, int k) {
+    Map&lt;TreeNode, TreeNode&gt; parent = new HashMap&lt;&gt;();
+    mark(root, null, parent);
+    Queue&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;(); q.add(target);
+    Set&lt;TreeNode&gt; seen = new HashSet&lt;&gt;(); seen.add(target);
+    for (int d = 0; d &lt; k; d++) {
+        for (int i = q.size(); i &gt; 0; i--) {
+            TreeNode cur = q.poll();
+            for (TreeNode nxt : new TreeNode[]{cur.left, cur.right, parent.get(cur)}) {
+                if (nxt != null &amp;&amp; seen.add(nxt)) q.add(nxt);
+            }
+        }
+    }
+    List&lt;Integer&gt; ans = new ArrayList&lt;&gt;();
+    for (TreeNode n : q) ans.add(n.val);
+    return ans;
+}
+private void mark(TreeNode node, TreeNode p, Map&lt;TreeNode, TreeNode&gt; parent) {
+    if (node == null) return;
+    parent.put(node, p);
+    mark(node.left, node, parent);
+    mark(node.right, node, parent);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def distanceK(root, target, k):
+    parent = {}
+    def mark(node, p):
+        if not node: return
+        parent[node] = p
+        mark(node.left, node)
+        mark(node.right, node)
+    mark(root, None)
+    q, seen = deque([target]), set([target])
+    for _ in range(k):
+        for _ in range(len(q)):
+            cur = q.popleft()
+            for nxt in (cur.left, cur.right, parent[cur]):
+                if nxt and nxt not in seen:
+                    seen.add(nxt)
+                    q.append(nxt)
+    return [n.val for n in q]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Record parents.</strong> Save parent links so we can walk up from target 5 as well as down.</li>
+<li><strong>Distance 0.</strong> Start BFS at target 5.</li>
+<li><strong>Distance 1.</strong> Expand from 5 to left (6), right (2), and parent (3).</li>
+<li><strong>Distance 2.</strong> Expand again to reach 7, 4, and 1.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/maximum-width-of-binary-tree">Maximum width of a Binary Tree</a>. Next: <a href="/dsa-visual/p/count-complete-tree-nodes">Count total Nodes in a COMPLETE Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

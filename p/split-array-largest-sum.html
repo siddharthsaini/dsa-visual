@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Split array - Largest Sum (LeetCode 410) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Split array - Largest Sum, animated step by step with C++, Java and Python code. Split nums into k non-empty contiguous subarrays so that the largest…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/split-array-largest-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Split array - Largest Sum (LeetCode 410) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Split array - Largest Sum, animated step by step with C++, Java and Python code. Split nums into k non-empty contiguous subarrays so that the largest…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/split-array-largest-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Split array - Largest Sum (LeetCode 410)","description":"Split array - Largest Sum, animated step by step with C++, Java and Python code. Split nums into k non-empty contiguous subarrays so that the largest…","url":"https://www.siddharthsaini.com/dsa-visual/p/split-array-largest-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Split array - Largest Sum","item":"https://www.siddharthsaini.com/dsa-visual/p/split-array-largest-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Split array - Largest Sum</h1>
+<p>LeetCode 410 · Hard · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(n log sum) · Space O(1)</p>
+<p>Split <code>nums</code> into <code>k</code> non-empty contiguous subarrays so that the largest subarray sum is minimized. Return that sum.</p>
+<p>Example: <code>nums = [7, 2, 5, 10, 8], k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Any cap must be at least <code>max(nums)</code> and at most <code>sum(nums)</code>.</li><li>Pack elements left-to-right; whenever adding <code>x</code> exceeds <code>mid</code>, cut a new subarray.</li><li>If we needed <code>&lt;= k</code> subarrays, <code>mid</code> works—try a tighter cap (<code>hi = mid</code>).</li><li>If too many subarrays were needed, raise the cap (<code>lo = mid + 1</code>).</li></ol>
+<p><strong>Remember:</strong> Same binary-search-on-answer pattern as Ship Packages: search the maximum allowed subarray sum between <code>max(nums)</code> and <code>sum(nums)</code>, greedily starting a new group on overflow.</p>
+<h2>C++ solution</h2>
+<pre><code>int splitArray(const vector&lt;int&gt;&amp; nums, int k) {
+    int lo = *max_element(nums.begin(), nums.end());
+    int hi = accumulate(nums.begin(), nums.end(), 0);
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int groups = 1, cur = 0;
+        for (int x : nums) {
+            if (cur + x &gt; mid) {
+                groups++;
+                cur = 0;
+            }
+            cur += x;
+        }
+        if (groups &lt;= k)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int splitArray(int[] nums, int k) {
+    int lo = 0, hi = 0;
+    for (int x : nums) {
+        lo = Math.max(lo, x);
+        hi += x;
+    }
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int groups = 1, cur = 0;
+        for (int x : nums) {
+            if (cur + x &gt; mid) {
+                groups++;
+                cur = 0;
+            }
+            cur += x;
+        }
+        if (groups &lt;= k)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def splitArray(nums, k):
+    lo, hi = max(nums), sum(nums)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        groups = 1
+        cur = 0
+        for x in nums:
+            if cur + x &gt; mid:
+                groups += 1
+                cur = 0
+            cur += x
+        if groups &lt;= k:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Cap bounds.</strong> Split into k = 2 contiguous groups. Cap lies in [10, 32].</li>
+<li><strong>Cap 21: 2 groups.</strong> &lt;= 2 groups! Try a tighter cap: hi = 21.</li>
+<li><strong>Cap 15: 3 groups.</strong> Need 3 &gt; 2 groups. Too tight! Set lo = 16.</li>
+<li><strong>Cap 18: 2 groups.</strong> &lt;= 2 groups! Try a tighter cap: hi = 18.</li>
+<li><strong>Cap 17: 3 groups.</strong> Need 3 &gt; 2 groups. Too tight! Set lo = 18.</li>
+<li><strong>Minimized max sum: 18.</strong> Split into [7, 2, 5] (sum 14) and [10, 8] (sum 18).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/kth-missing-positive-number">Kth Missing Positive Number</a>. Next: <a href="/dsa-visual/p/minimize-max-distance-to-gas-station">Minimize Max Distance to Gas Station</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

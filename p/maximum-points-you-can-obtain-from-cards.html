@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Maximum point you can obtain from cards (LeetCode 1423) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Maximum point you can obtain from cards, animated step by step with C++, Java and Python code. Take exactly k cards from the start or end of the row to…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximum-points-you-can-obtain-from-cards">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Maximum point you can obtain from cards (LeetCode 1423) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Maximum point you can obtain from cards, animated step by step with C++, Java and Python code. Take exactly k cards from the start or end of the row to…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximum-points-you-can-obtain-from-cards">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum point you can obtain from cards (LeetCode 1423)","description":"Maximum point you can obtain from cards, animated step by step with C++, Java and Python code. Take exactly k cards from the start or end of the row to…","url":"https://www.siddharthsaini.com/dsa-visual/p/maximum-points-you-can-obtain-from-cards","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 10 : Sliding Window & Two Pointer Combined Problems","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximum point you can obtain from cards","item":"https://www.siddharthsaini.com/dsa-visual/p/maximum-points-you-can-obtain-from-cards"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 10 : Sliding Window &amp; Two Pointer Combined Problems</p>
+<h1>Maximum point you can obtain from cards</h1>
+<p>LeetCode 1423 · Medium · Step 10 : Sliding Window &amp; Two Pointer Combined Problems · Time O(k) · Space O(1)</p>
+<p>Take exactly k cards from the start or end of the row to maximize your total score.</p>
+<p>Example: <code>cardPoints = [1, 2, 3, 4, 5, 6, 1], k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Take the first k cards as our starting score.</li><li>Each turn, drop one card from the inside of the left pick and take one from the right end.</li><li>Remember the highest combined score across all k + 1 splits.</li></ol>
+<p><strong>Remember:</strong> Start by taking all k cards from the left. Then trade the innermost left card for the next right card, one by one, keeping the best sum.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxScore(vector&lt;int&gt;&amp; cards, int k) {
+    int left = accumulate(cards.begin(), cards.begin() + k, 0);
+    int right = 0;
+    int best = left;
+    int n = cards.size();
+    for (int i = 0; i &lt; k; i++) {
+        left -= cards[k - 1 - i];
+        right += cards[n - 1 - i];
+        best = max(best, left + right);
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int maxScore(int[] cards, int k) {
+    int left = 0, right = 0, n = cards.length;
+    for (int i = 0; i &lt; k; i++) left += cards[i];
+    int best = left;
+    for (int i = 0; i &lt; k; i++) {
+        left -= cards[k - 1 - i];
+        right += cards[n - 1 - i];
+        best = Math.max(best, left + right);
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxScore(cards, k):
+    left = sum(cards[:k])
+    right = 0
+    best = left
+    n = len(cards)
+    for i in range(k):
+        left -= cards[k - 1 - i]
+        right += cards[n - 1 - i]
+        best = max(best, left + right)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>All from left.</strong> Take 3 cards from left: 6.</li>
+<li><strong>Trade 3 → 1.</strong> Drop left card 3, take right card 1. Total = 4, best = 6.</li>
+<li><strong>Trade 2 → 6.</strong> Drop left card 2, take right card 6. Total = 8, best = 8.</li>
+<li><strong>Trade 1 → 5.</strong> Drop left card 1, take right card 5. Total = 12, best = 12.</li>
+<li><strong>Done.</strong> Best score from 3 cards is 12.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/number-of-substrings-containing-all-three-characters">Number of substring containing all three characters</a>. Next: <a href="/dsa-visual/p/longest-substring-with-at-most-k-distinct-characters">Longest Substring with At Most K Distinct Characters</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

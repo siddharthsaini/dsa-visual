@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Number of operations to make network connected (LeetCode 1319) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Number of operations to make network connected, animated step by step with C++, Java and Python code. You have n computers and existing cables. You may…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/number-of-operations-to-make-network-connected">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Number of operations to make network connected (LeetCode 1319) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Number of operations to make network connected, animated step by step with C++, Java and Python code. You have n computers and existing cables. You may…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/number-of-operations-to-make-network-connected">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of operations to make network connected (LeetCode 1319)","description":"Number of operations to make network connected, animated step by step with C++, Java and Python code. You have n computers and existing cables. You may…","url":"https://www.siddharthsaini.com/dsa-visual/p/number-of-operations-to-make-network-connected","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Number of operations to make network connected","item":"https://www.siddharthsaini.com/dsa-visual/p/number-of-operations-to-make-network-connected"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Number of operations to make network connected</h1>
+<p>LeetCode 1319 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(E α(n)) · Space O(n)</p>
+<p>You have n computers and existing cables. You may unplug any redundant cable and move it anywhere. Return the minimum moves to connect all computers, or −1 if impossible.</p>
+<p>Example: <code>n = 5, connections = [[0,1],[0,2],[1,2],[3,4]]</code></p>
+<h2>The easy way</h2>
+<ol><li>If there are fewer than n − 1 cables in total, connecting n computers is impossible: return −1.</li><li>Start with n separate components using Union-Find.</li><li>Process each cable. If it joins two different components, merge them and decrement comps.</li><li>Whatever cables formed cycles are spare. You need comps − 1 moves to link the remaining groups.</li></ol>
+<p><strong>Remember:</strong> Connecting n computers needs at least n − 1 cables. If enough cables exist, count connected components with Union-Find; joining c components takes c − 1 cable moves.</p>
+<h2>C++ solution</h2>
+<pre><code>int makeConnected(int n, vector&lt;vector&lt;int&gt;&gt;&amp; connections) {
+    if ((int)connections.size() &lt; n - 1) return -1;
+    vector&lt;int&gt; par(n);
+    iota(par.begin(), par.end(), 0);
+    int comps = n;
+    for (auto&amp; c : connections) {
+        int ra = find(par, c[0]), rb = find(par, c[1]);
+        if (ra != rb) {
+            par[rb] = ra;
+            comps--;
+        }
+    }
+    return comps - 1;
+}
+int find(vector&lt;int&gt;&amp; par, int x) {
+    while (par[x] != x) {
+        par[x] = par[par[x]];
+        x = par[x];
+    }
+    return x;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int makeConnected(int n, int[][] connections) {
+    if (connections.length &lt; n - 1) return -1;
+    int[] par = new int[n];
+    for (int i = 0; i &lt; n; i++) par[i] = i;
+    int comps = n;
+    for (int[] c : connections) {
+        int ra = find(par, c[0]), rb = find(par, c[1]);
+        if (ra != rb) {
+            par[rb] = ra;
+            comps--;
+        }
+    }
+    return comps - 1;
+}
+private int find(int[] par, int x) {
+    while (par[x] != x) {
+        par[x] = par[par[x]];
+        x = par[x];
+    }
+    return x;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def makeConnected(n, connections):
+    if len(connections) &lt; n - 1:
+        return -1
+    par = list(range(n))
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    comps = n
+    for a, b in connections:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            par[rb] = ra
+            comps -= 1
+    return comps - 1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Check cable count.</strong> n = 5 needs at least 4 cables. We have 4, so connecting is possible.</li>
+<li><strong>Cable 0–1 merges.</strong> Joins component 0 and 1. comps drops to 4.</li>
+<li><strong>Cable 0–2 merges.</strong> Joins component 0 and 2. comps drops to 3.</li>
+<li><strong>Cable 1–2 is spare.</strong> Nodes 1 and 2 are already connected! This redundant cable can be moved.</li>
+<li><strong>Cable 3–4 merges.</strong> Joins component 3 and 4. comps drops to 2.</li>
+<li><strong>Answer: comps − 1 = 1.</strong> Two components remain: {0,1,2} and {3,4}. Move the spare cable 1–2 to link them.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance">Find the city with the smallest number of neighbors in a threshold distance</a>. Next: <a href="/dsa-visual/p/most-stones-removed-with-same-row-or-column">Most stones removed with same rows or columns</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

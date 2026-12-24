@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Candy (LeetCode 135) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Candy, animated step by step with C++, Java and Python code. Each child gets at least 1 candy. Higher-rated neighbors must get strictly more candies. Find…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/candy">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Candy (LeetCode 135) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Candy, animated step by step with C++, Java and Python code. Each child gets at least 1 candy. Higher-rated neighbors must get strictly more candies. Find…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/candy">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Candy (LeetCode 135)","description":"Candy, animated step by step with C++, Java and Python code. Each child gets at least 1 candy. Higher-rated neighbors must get strictly more candies. Find…","url":"https://www.siddharthsaini.com/dsa-visual/p/candy","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Candy","item":"https://www.siddharthsaini.com/dsa-visual/p/candy"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Candy</h1>
+<p>LeetCode 135 · Hard · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n) · Space O(n)</p>
+<p>Each child gets at least 1 candy. Higher-rated neighbors must get strictly more candies. Find the minimum total.</p>
+<p>Example: <code>ratings = [1, 2, 4, 3, 2, 1]</code></p>
+<h2>The easy way</h2>
+<ol><li>Give every child 1 candy to start.</li><li>Walk left to right: if a child beats their left neighbor, give them one more candy.</li><li>Walk right to left: if a child beats their right neighbor, raise them to max(current, right + 1).</li><li>Sum all candies.</li></ol>
+<p><strong>Remember:</strong> Start everyone with 1 candy. One left-to-right pass fixes rising slopes against left neighbors; one right-to-left pass fixes falling slopes using max so rising slopes never break.</p>
+<h2>C++ solution</h2>
+<pre><code>int candy(vector&lt;int&gt;&amp; ratings) {
+    int n = ratings.size();
+    vector&lt;int&gt; candies(n, 1);
+    for (int i = 1; i &lt; n; i++) {
+        if (ratings[i] &gt; ratings[i - 1]) {
+            candies[i] = candies[i - 1] + 1;
+        }
+    }
+    for (int i = n - 2; i &gt;= 0; i--) {
+        if (ratings[i] &gt; ratings[i + 1]) {
+            candies[i] = max(candies[i], candies[i + 1] + 1);
+        }
+    }
+    return accumulate(candies.begin(), candies.end(), 0);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int candy(int[] ratings) {
+    int n = ratings.length;
+    int[] candies = new int[n];
+    Arrays.fill(candies, 1);
+    for (int i = 1; i &lt; n; i++) {
+        if (ratings[i] &gt; ratings[i - 1]) {
+            candies[i] = candies[i - 1] + 1;
+        }
+    }
+    for (int i = n - 2; i &gt;= 0; i--) {
+        if (ratings[i] &gt; ratings[i + 1]) {
+            candies[i] = Math.max(candies[i], candies[i + 1] + 1);
+        }
+    }
+    int total = 0;
+    for (int c : candies) total += c;
+    return total;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def candy(ratings):
+    n = len(ratings)
+    candies = [1] * n
+    for i in range(1, n):
+        if ratings[i] &gt; ratings[i - 1]:
+            candies[i] = candies[i - 1] + 1
+    for i in range(n - 2, -1, -1):
+        if ratings[i] &gt; ratings[i + 1]:
+            candies[i] = max(candies[i], candies[i + 1] + 1)
+    return sum(candies)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Everyone gets 1.</strong> Start with 1 candy per child.</li>
+<li><strong>Left → right pass.</strong> rating[1] = 2 &gt; 1. Give 2 candies.</li>
+<li><strong>Left → right pass.</strong> rating[2] = 4 &gt; 2. Give 3 candies.</li>
+<li><strong>After left pass.</strong> Rising slopes are fixed. Now fix falling slopes right to left.</li>
+<li><strong>Right → left pass.</strong> rating[4] = 2 &gt; 1. max(1, 2) = 2.</li>
+<li><strong>Right → left pass.</strong> rating[3] = 3 &gt; 2. max(1, 3) = 3.</li>
+<li><strong>Right → left pass.</strong> rating[2] = 4 &gt; 3. max(3, 4) = 4.</li>
+<li><strong>Minimum total.</strong> All neighbors satisfied. Sum = 13.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/jump-game-ii">Jump Game 2</a>. Next: <a href="/dsa-visual/p/insert-interval">Insert Interval</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

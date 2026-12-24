@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Word Break (LeetCode 139) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Word Break, animated step by step with C++, Java and Python code. Given a string s and a dictionary of words, return true if s can be segmented into a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/word-break">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Word Break (LeetCode 139) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Word Break, animated step by step with C++, Java and Python code. Given a string s and a dictionary of words, return true if s can be segmented into a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/word-break">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Word Break (LeetCode 139)","description":"Word Break, animated step by step with C++, Java and Python code. Given a string s and a dictionary of words, return true if s can be segmented into a…","url":"https://www.siddharthsaini.com/dsa-visual/p/word-break","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Word Break","item":"https://www.siddharthsaini.com/dsa-visual/p/word-break"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Word Break</h1>
+<p>LeetCode 139 · Medium · Step 7 : Recursion [PatternWise] · Time O(n² · k) · Space O(n)</p>
+<p>Given a string s and a dictionary of words, return true if s can be segmented into a space-separated sequence of one or more dictionary words.</p>
+<p>Example: <code>s = &quot;leetcode&quot;, wordDict = [&quot;leet&quot;, &quot;code&quot;]</code></p>
+<h2>The easy way</h2>
+<ol><li>Reaching index len(s) means every prefix matched a dictionary word.</li><li>If we already solved starting index i, return its cached True/False result.</li><li>Try every end j: if s[i:j] is in words and the rest dfs(j) works, cache True; otherwise cache False.</li></ol>
+<p><strong>Remember:</strong> Recursively try every prefix s[i:j] that exists in wordDict and check whether the suffix starting at j also breaks cleanly. Memoize each index i so failed suffixes are never recomputed.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    bool wordBreak(string s, vector&lt;string&gt;&amp; wordDict) {
+        unordered_set&lt;string&gt; words(wordDict.begin(), wordDict.end());
+        unordered_map&lt;int, bool&gt; memo;
+        return dfs(0, s, words, memo);
+    }
+private:
+    bool dfs(int i, const string&amp; s, unordered_set&lt;string&gt;&amp; words, unordered_map&lt;int, bool&gt;&amp; memo) {
+        if (i == static_cast&lt;int&gt;(s.size()))
+            return true;
+        if (memo.count(i))
+            return memo[i];
+        for (int j = i + 1; j &lt;= static_cast&lt;int&gt;(s.size()); j++) {
+            if (words.count(s.substr(i, j - i)) &amp;&amp; dfs(j, s, words, memo)) {
+                memo[i] = true;
+                return true;
+            }
+        }
+        memo[i] = false;
+        return false;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public boolean wordBreak(String s, List&lt;String&gt; wordDict) {
+        Set&lt;String&gt; words = new HashSet&lt;&gt;(wordDict);
+        Map&lt;Integer, Boolean&gt; memo = new HashMap&lt;&gt;();
+        return dfs(0, s, words, memo);
+    }
+    boolean dfs(int i, String s, Set&lt;String&gt; words, Map&lt;Integer, Boolean&gt; memo) {
+        if (i == s.length())
+            return true;
+        if (memo.containsKey(i))
+            return memo.get(i);
+        for (int j = i + 1; j &lt;= s.length(); j++) {
+            if (words.contains(s.substring(i, j)) &amp;&amp; dfs(j, s, words, memo)) {
+                memo.put(i, true);
+                return true;
+            }
+        }
+        memo.put(i, false);
+        return false;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def wordBreak(s, wordDict):
+    words = set(wordDict)
+    memo = {}
+    def dfs(i):
+        if i == len(s):
+            return True
+        if i in memo:
+            return memo[i]
+        for j in range(i + 1, len(s) + 1):
+            if s[i:j] in words and dfs(j):
+                memo[i] = True
+                return True
+        memo[i] = False
+        return False
+    return dfs(0)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Goal: split &quot;leetcode&quot;.</strong> Check if &quot;leetcode&quot; breaks into words from [&quot;leet&quot;, &quot;code&quot;].</li>
+<li><strong>Try prefixes from i = 0.</strong> &quot;l&quot;, &quot;le&quot;, &quot;lee&quot; are not in wordDict.</li>
+<li><strong>Match &quot;leet&quot; (0..4).</strong> &quot;leet&quot; is in wordDict! Recurse to dfs(4).</li>
+<li><strong>Match &quot;code&quot; (4..8).</strong> &quot;code&quot; is in wordDict! Recurse to dfs(8).</li>
+<li><strong>Reached i = 8 → True.</strong> dfs(8) hits the base case and returns True. Cache memo[4] = memo[0] = True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/n-queens">N Queen</a>. Next: <a href="/dsa-visual/p/sudoku-solver">Sudoko Solver</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

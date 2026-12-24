@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Most stones removed with same rows or columns (LeetCode 947) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Most stones removed with same rows or columns, animated step by step with C++, Java and Python code. A stone can be removed if another stone shares its row…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/most-stones-removed-with-same-row-or-column">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Most stones removed with same rows or columns (LeetCode 947) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Most stones removed with same rows or columns, animated step by step with C++, Java and Python code. A stone can be removed if another stone shares its row…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/most-stones-removed-with-same-row-or-column">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Most stones removed with same rows or columns (LeetCode 947)","description":"Most stones removed with same rows or columns, animated step by step with C++, Java and Python code. A stone can be removed if another stone shares its row…","url":"https://www.siddharthsaini.com/dsa-visual/p/most-stones-removed-with-same-row-or-column","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Most stones removed with same rows or columns","item":"https://www.siddharthsaini.com/dsa-visual/p/most-stones-removed-with-same-row-or-column"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Most stones removed with same rows or columns</h1>
+<p>LeetCode 947 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(n α(n)) · Space O(n)</p>
+<p>A stone can be removed if another stone shares its row or column. Return the maximum number of stones that can be removed.</p>
+<p>Example: <code>stones = [[0,0],[0,1],[1,0],[1,2],[2,1],[2,2]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Write a Union-Find over a map so rows and columns create entries only when used.</li><li>For each stone (r, c), union row r with column c + 10001 so row IDs and column IDs never collide.</li><li>Count distinct roots among all stones — that is the number of connected components.</li><li>One stone must stay per component, so you can remove len(stones) − len(roots).</li></ol>
+<p><strong>Remember:</strong> Every connected component of stones (sharing a row or column) can be reduced down to 1 stone. Union each stone’s row with its column (offset so rows and cols stay disjoint), then return stones − components.</p>
+<h2>C++ solution</h2>
+<pre><code>int removeStones(vector&lt;vector&lt;int&gt;&gt;&amp; stones) {
+    unordered_map&lt;int, int&gt; par;
+    for (auto&amp; s : stones) {
+        int ra = find(par, s[0]), rb = find(par, s[1] + 10001);
+        if (ra != rb) par[rb] = ra;
+    }
+    unordered_set&lt;int&gt; roots;
+    for (auto&amp; s : stones) roots.insert(find(par, s[0]));
+    return (int)stones.size() - (int)roots.size();
+}
+int find(unordered_map&lt;int, int&gt;&amp; par, int x) {
+    if (!par.count(x)) par[x] = x;
+    while (par[x] != x) {
+        par[x] = par[par[x]];
+        x = par[x];
+    }
+    return x;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int removeStones(int[][] stones) {
+    Map&lt;Integer, Integer&gt; par = new HashMap&lt;&gt;();
+    for (int[] s : stones) {
+        int ra = find(par, s[0]), rb = find(par, s[1] + 10001);
+        if (ra != rb) par.put(rb, ra);
+    }
+    Set&lt;Integer&gt; roots = new HashSet&lt;&gt;();
+    for (int[] s : stones) roots.add(find(par, s[0]));
+    return stones.length - roots.size();
+}
+private int find(Map&lt;Integer, Integer&gt; par, int x) {
+    par.putIfAbsent(x, x);
+    while (par.get(x) != x) {
+        par.put(x, par.get(par.get(x)));
+        x = par.get(x);
+    }
+    return x;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def removeStones(stones):
+    par = {}
+    def find(x):
+        if x not in par:
+            par[x] = x
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    for r, c in stones:
+        ra, rb = find(r), find(c + 10001)
+        if ra != rb:
+            par[rb] = ra
+    roots = set([find(r) for r, c in stones])
+    return len(stones) - len(roots)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>6 stones on a 3×3 board.</strong> Two stones connect if they share a row or a column.</li>
+<li><strong>Union r0 ↔ c0.</strong> Row 0 and column 0 are now in root 0.</li>
+<li><strong>Union r0 ↔ c1.</strong> Row 0 and column 1 are now in root 0.</li>
+<li><strong>Union r1 ↔ c0.</strong> Row 1 and column 0 are now in root 1.</li>
+<li><strong>Union r1 ↔ c2.</strong> Row 1 and column 2 are now in root 1.</li>
+<li><strong>Union r2 ↔ c1.</strong> Row 2 and column 1 are now in root 2.</li>
+<li><strong>Union r2 ↔ c2.</strong> Row 2 and column 2 are now in root 2.</li>
+<li><strong>Remove 6 − 1 = 5 stones.</strong> All 6 stones belong to 1 connected component, so 5 can be removed and 1 remains.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/number-of-operations-to-make-network-connected">Number of operations to make network connected</a>. Next: <a href="/dsa-visual/p/accounts-merge">Accounts merge</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

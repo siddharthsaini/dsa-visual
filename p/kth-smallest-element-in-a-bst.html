@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find K-th smallest/largest element in BST (LeetCode 230) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Find K-th smallest/largest element in BST, animated step by step with C++, Java and Python code. Return the k-th smallest value (1-indexed) in a binary…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/kth-smallest-element-in-a-bst">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Find K-th smallest/largest element in BST (LeetCode 230) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Find K-th smallest/largest element in BST, animated step by step with C++, Java and Python code. Return the k-th smallest value (1-indexed) in a binary…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/kth-smallest-element-in-a-bst">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find K-th smallest/largest element in BST (LeetCode 230)","description":"Find K-th smallest/largest element in BST, animated step by step with C++, Java and Python code. Return the k-th smallest value (1-indexed) in a binary…","url":"https://www.siddharthsaini.com/dsa-visual/p/kth-smallest-element-in-a-bst","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find K-th smallest/largest element in BST","item":"https://www.siddharthsaini.com/dsa-visual/p/kth-smallest-element-in-a-bst"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Find K-th smallest/largest element in BST</h1>
+<p>LeetCode 230 · Medium · Step 14 : Binary Search Trees [Concept and Problems] · Time O(height + k) · Space O(height)</p>
+<p>Return the k-th smallest value (1-indexed) in a binary search tree.</p>
+<p>Example: <code>root = [5, 3, 6, 2, 4, null, null, 1], k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a stack of nodes to revisit, and start at the root.</li><li>Slide all the way left, pushing every node onto the stack.</li><li>Pop the next smallest node, decrease k, and return if k reaches 0.</li><li>Otherwise step into its right subtree and repeat.</li></ol>
+<p><strong>Remember:</strong> Inorder traversal visits a BST in sorted order. Walk left onto a stack, pop nodes one by one while counting down k, and stop the moment k hits 0.</p>
+<h2>C++ solution</h2>
+<pre><code>int kthSmallest(TreeNode* root, int k) {
+    stack&lt;TreeNode*&gt; st;
+    TreeNode* cur = root;
+    while (cur || !st.empty()) {
+        while (cur) {
+            st.push(cur);
+            cur = cur-&gt;left;
+        }
+        cur = st.top(); st.pop();
+        k--;
+        if (k == 0) return cur-&gt;val;
+        cur = cur-&gt;right;
+    }
+    return -1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int kthSmallest(TreeNode root, int k) {
+    Deque&lt;TreeNode&gt; stack = new ArrayDeque&lt;&gt;();
+    TreeNode cur = root;
+    while (cur != null || !stack.isEmpty()) {
+        while (cur != null) {
+            stack.push(cur);
+            cur = cur.left;
+        }
+        cur = stack.pop();
+        k--;
+        if (k == 0) return cur.val;
+        cur = cur.right;
+    }
+    return -1;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def kthSmallest(root, k):
+    stack = []
+    cur = root
+    while cur or stack:
+        while cur:
+            stack.append(cur)
+            cur = cur.left
+        cur = stack.pop()
+        k -= 1
+        if k == 0: return cur.val
+        cur = cur.right
+    return -1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Find the 3rd smallest value. Start at root 5 with an empty stack.</li>
+<li><strong>Slide all the way left.</strong> Push 5, 3, 2, and 1 onto the stack until cur becomes None.</li>
+<li><strong>Pop 1 (1st smallest).</strong> Pop 1 and decrement k to 2. Right child is None, so pop again next.</li>
+<li><strong>Pop 2 (2nd smallest).</strong> Pop 2 and decrement k to 1. Step to cur.right (None).</li>
+<li><strong>Pop 3 (3rd smallest!).</strong> Pop 3 and decrement k to 0. k == 0, so return 3 immediately!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/insert-into-a-binary-search-tree">Insert a given Node in Binary Search Tree</a>. Next: <a href="/dsa-visual/p/validate-binary-search-tree">Check if a tree is a BST or BT</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

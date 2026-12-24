@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count number of nice subarrays (LeetCode 1248) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Count number of nice subarrays, animated step by step with C++, Java and Python code. A subarray is nice if it contains exactly k odd numbers. Count all…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-number-of-nice-subarrays">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Count number of nice subarrays (LeetCode 1248) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Count number of nice subarrays, animated step by step with C++, Java and Python code. A subarray is nice if it contains exactly k odd numbers. Count all…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-number-of-nice-subarrays">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count number of nice subarrays (LeetCode 1248)","description":"Count number of nice subarrays, animated step by step with C++, Java and Python code. A subarray is nice if it contains exactly k odd numbers. Count all…","url":"https://www.siddharthsaini.com/dsa-visual/p/count-number-of-nice-subarrays","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 10 : Sliding Window & Two Pointer Combined Problems","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count number of nice subarrays","item":"https://www.siddharthsaini.com/dsa-visual/p/count-number-of-nice-subarrays"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 10 : Sliding Window &amp; Two Pointer Combined Problems</p>
+<h1>Count number of nice subarrays</h1>
+<p>LeetCode 1248 · Medium · Step 10 : Sliding Window &amp; Two Pointer Combined Problems · Time O(n) · Space O(1)</p>
+<p>A subarray is nice if it contains exactly k odd numbers. Count all nice subarrays of nums.</p>
+<p>Example: <code>nums = [1, 1, 2, 1, 1], k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Reduce every number to odd (1) or even (0) using % 2.</li><li>Slide [l..r] keeping at most g odd numbers, adding r − l + 1 each step.</li><li>atMost(k) − atMost(k − 1) leaves subarrays with exactly k odds.</li></ol>
+<p><strong>Remember:</strong> Treat each element as nums[i] % 2 (1 for odd, 0 for even). Then it is identical to Binary Subarrays With Sum: atMost(k) − atMost(k − 1).</p>
+<h2>C++ solution</h2>
+<pre><code>int atMost(const vector&lt;int&gt;&amp; nums, int g) {
+    if (g &lt; 0)
+        return 0;
+    int l = 0, odd = 0, ans = 0;
+    for (int r = 0; r &lt; (int)nums.size(); r++) {
+        odd += nums[r] % 2;
+        while (odd &gt; g) {
+            odd -= nums[l] % 2;
+            l++;
+        }
+        ans += r - l + 1;
+    }
+    return ans;
+}
+int numberOfSubarrays(vector&lt;int&gt;&amp; nums, int k) {
+    return atMost(nums, k) - atMost(nums, k - 1);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int numberOfSubarrays(int[] nums, int k) {
+    return atMost(nums, k) - atMost(nums, k - 1);
+}
+private int atMost(int[] nums, int g) {
+    if (g &lt; 0) return 0;
+    int l = 0, odd = 0, ans = 0;
+    for (int r = 0; r &lt; nums.length; r++) {
+        odd += nums[r] % 2;
+        while (odd &gt; g) {
+            odd -= nums[l] % 2;
+            l++;
+        }
+        ans += r - l + 1;
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def numberOfSubarrays(nums, k):
+    def atMost(g):
+        if g &lt; 0:
+            return 0
+        l = 0
+        odd = 0
+        ans = 0
+        for r in range(len(nums)):
+            odd += nums[r] % 2
+            while odd &gt; g:
+                odd -= nums[l] % 2
+                l += 1
+            ans += r - l + 1
+        return ans
+    return atMost(k) - atMost(k - 1)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>View parity.</strong> Count odds via atMost(3) − atMost(2).</li>
+<li><strong>atMost(3): r = 0.</strong> Window [0..0] has 1 odd(s) ≤ 3. Add 1 → 1.</li>
+<li><strong>atMost(3): r = 1.</strong> Window [0..1] has 2 odd(s) ≤ 3. Add 2 → 3.</li>
+<li><strong>atMost(3): r = 2.</strong> Window [0..2] has 2 odd(s) ≤ 3. Add 3 → 6.</li>
+<li><strong>atMost(3): r = 3.</strong> Window [0..3] has 3 odd(s) ≤ 3. Add 4 → 10.</li>
+<li><strong>atMost(3): r = 4.</strong> Window [1..4] has 3 odd(s) ≤ 3. Add 4 → 14.</li>
+<li><strong>atMost(2): r = 0.</strong> Window [0..0] has 1 odd(s) ≤ 2. Add 1 → 1.</li>
+<li><strong>atMost(2): r = 1.</strong> Window [0..1] has 2 odd(s) ≤ 2. Add 2 → 3.</li>
+<li><strong>atMost(2): r = 2.</strong> Window [0..2] has 2 odd(s) ≤ 2. Add 3 → 6.</li>
+<li><strong>atMost(2): r = 3.</strong> Window [1..3] has 2 odd(s) ≤ 2. Add 3 → 9.</li>
+<li><strong>atMost(2): r = 4.</strong> Window [2..4] has 2 odd(s) ≤ 2. Add 3 → 12.</li>
+<li><strong>Done.</strong> 14 − 12 = 2 nice subarrays.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/binary-subarrays-with-sum">Binary subarray with sum</a>. Next: <a href="/dsa-visual/p/number-of-substrings-containing-all-three-characters">Number of substring containing all three characters</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

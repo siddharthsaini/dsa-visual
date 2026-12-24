@@ -2,7 +2,7 @@
 // alive between steps, and animates the difference: blocks slide and swap, pointers glide,
 // values fly from the cell they came from to the cell they land in.
 
-import { HEAD, SIGNED, skinHeight, drawSkin, drawWater, drawTrend, drawNumber, drawBurst, drawArrow, rockAt } from './skins.js';
+import { HEAD, SIGNED, skinHeight, drawSkin, drawWater, drawPool, drawTrend, drawNumber, drawBurst, drawArrow, rockAt } from './skins.js';
 
 const DEG = Math.PI / 180;
 const THETA0 = 17 * DEG, PHI = 50 * DEG, SP = Math.sin(PHI), CP = Math.cos(PHI);
@@ -33,7 +33,7 @@ export function measure(steps) {
       q.lo = Math.min(q.lo, ...pv.map((v) => Math.max(v, -1)));
       q.len = Math.max(q.len, ...p.items.map((x) => x.length));
       q.pins = Math.max(q.pins, pinStack(p.ptr));
-      if (p.skin) { q.skin = p.skin; const m = p.raw.map((x) => (SIGNED.has(p.skin) ? +x : Math.abs(+x))); q.top = Math.max(q.top ?? -Infinity, ...m); q.low = Math.min(q.low ?? Infinity, ...m); q.tall = Math.max(q.tall || 0, ...m.map((x, i) => skinHeight(p.skin, x, q, p, i))); }
+      if (p.skin) { q.skin = p.skin; const m = p.raw.map((x) => (SIGNED.has(p.skin) ? +x : Math.abs(+x))); q.top = Math.max(q.top ?? -Infinity, ...m); q.low = Math.min(q.low ?? Infinity, ...m); q.tall = Math.max(q.tall || 0, ...m.map((x, i) => skinHeight(p.skin, x, q, p, i) + (p.pool ? (2 * (p.pool[i] || 0)) / (q.top || 1) : 0))); }
       if (p.bars) { q.bars = true; const m = p.raw.map((x) => Math.abs(+x) || 0); q.max = Math.max(q.max, ...m); q.min = Math.min(q.min ?? Infinity, ...m); }
       if (p.type === 'list') { q.hi = Math.max(q.hi, p.items.length); if (p.rev) q.lo = -1; }
     } else if (p.type === 'map') {
@@ -163,8 +163,9 @@ export function buildScene(step, specs, mode, prevSeq = {}) {
       if (sk === 'water') { if (p.win) { const [l, r] = p.win; add(k + '#water', { kind: 'water', part: k, u: (at(l) + at(r)) / 2, v: Vv + 0.5, w: at(r) - at(l) - 0.34, d: 1, h: Math.min(H(l), H(r)) }); } }
       else if (p.win && p.win[1] >= p.win[0]) add(k + '#w', { kind: 'plate', u: (at(p.win[0]) + at(p.win[1])) / 2, v: Vv + 0.62, w: at(p.win[1]) - at(p.win[0]) + q.pitch, d: 1.75 });
       p.items.forEach((x, i) => {
-        add(ids[i], { kind: 'box', part: k, u: at(i), v: Vv + 0.5, z: Z(i), w: sk === 'water' ? 0.34 : q.cw, d: 1, h: H(i), text: x, state: hi[i] || '',
-          ...(sk && { skin: sk, bite: p.bite, extra: (p.extra || {})[i], fill: (+p.raw[i] - q.low) / (q.top - q.low || 1), bloom: x === '1' ? 1 : 0, size: 0.27 + (0.2 * Math.abs(+x)) / q.top }) });
+        const poolH = p.pool && p.pool[i] > 0 ? (2 * p.pool[i]) / (q.top || 1) : 0;
+        add(ids[i], { kind: 'box', part: k, u: at(i), v: Vv + 0.5, z: Z(i), w: sk === 'water' && !p.pool ? 0.34 : q.cw, d: 1, h: H(i), text: x, state: hi[i] || '',
+          ...(sk && { skin: sk, bite: p.bite, extra: (p.extra || {})[i], poolH, fill: (+p.raw[i] - q.low) / (q.top - q.low || 1), bloom: x === '1' ? 1 : 0, size: 0.27 + (0.2 * Math.abs(+x)) / (q.top || 1) }) });
         add(k + '#i' + i, { kind: 'floor', u: at(i), v: Vv + 1.28, text: String(i), size: 0.3 });
       });
       if (p.trend) add(k + '#trend', { kind: 'trend', part: k });
@@ -183,7 +184,9 @@ export function buildScene(step, specs, mode, prevSeq = {}) {
       p.cells.forEach((row, r) => row.forEach((x, c) => {
         const s = hi[r + ',' + c] || '', wall = x === '▪';
         add(k + '#' + r + ',' + c, { kind: 'box', part: k, grid: true, u: cu(c), v: cv(r), z: wall ? 0 : lift(s), w: q.cw, d: 1, h: wall ? 0.75 : s === 'dim' ? 0.15 : x === '' ? 0.12 : 0.34, text: wall ? '' : String(x), state: wall ? 'wall' : s,
-          ...(p.skin === 'orange' && { skin: 'orange', z: 0, h: 0.12, rot: x === 2 ? 1 : 0 }), ...(p.skin === 'hedge' && wall && { skin: 'hedge' }) });
+          ...(p.skin === 'orange' && { skin: 'orange', z: 0, h: 0.12, rot: x === 2 ? 1 : 0 }),
+          ...(p.skin === 'hedge' && wall && { skin: 'hedge' }),
+          ...(p.skin === 'queen' && { skin: 'queen', z: 0, h: 0.16, chess: r + c }) });
       }));
     } else if (p.type === 'tree') {
       const at = (i) => { const d = Math.floor(Math.log2(i + 1)); return { u: U + ((i + 1 - 2 ** d + 0.5) / 2 ** d - 0.5) * q.w, v: Vv + d * q.pv + 0.5 }; };
@@ -262,7 +265,7 @@ export function chooseLayout(steps, specs, W, H) {
 
 const hex = (s) => { s = s.trim(); if (s.length === 4) s = '#' + [...s.slice(1)].map((c) => c + c).join(''); return [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16)); };
 const rgb = (c, m = 1) => `rgb(${c.map((x) => Math.round(Math.min(255, x * m))).join(',')})`;
-const NUM = ['u', 'v', 'z', 'w', 'd', 'h', 'r', 'a', 'u1', 'v1', 'u2', 'v2', 'dir', 'arc', 'bloom', 'rot', 'popped', 'open'];
+const NUM = ['u', 'v', 'z', 'w', 'd', 'h', 'r', 'a', 'u1', 'v1', 'u2', 'v2', 'dir', 'arc', 'bloom', 'rot', 'popped', 'open', 'poolH'];
 
 export class Stage {
   constructor(canvas, { interactive = true, max = 84, hud = true } = {}) {
@@ -437,6 +440,7 @@ export class Stage {
     for (const o of solid) (o.kind === 'box' ? this.dBox(o, now) : o.kind === 'cyl' ? this.dCyl(o, now) : this.dLaser(o));
     for (const o of objs) if (o.kind === 'edge' && o.arc) this.dEdge(o, now, calm);
     for (const o of objs) if (o.kind === 'water') drawWater(this, o, calm ? 0 : now, solid.filter((x) => x.part === o.part));
+    for (const o of solid) if (o.poolH > 0.01) drawPool(this, { ...o, ph: o.poolH }, calm ? 0 : now);
     for (const o of objs) if (o.kind === 'trend') drawTrend(this, o, solid.filter((x) => x.part === o.part));
     for (const o of solid) if (o.skin) drawNumber(this, o);
     c.globalAlpha = 1;

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Kth Missing Positive Number (LeetCode 1539) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Kth Missing Positive Number, animated step by step with C++, Java and Python code. Given a strictly increasing array of positive integers and k, return the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/kth-missing-positive-number">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Kth Missing Positive Number (LeetCode 1539) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Kth Missing Positive Number, animated step by step with C++, Java and Python code. Given a strictly increasing array of positive integers and k, return the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/kth-missing-positive-number">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Kth Missing Positive Number (LeetCode 1539)","description":"Kth Missing Positive Number, animated step by step with C++, Java and Python code. Given a strictly increasing array of positive integers and k, return the…","url":"https://www.siddharthsaini.com/dsa-visual/p/kth-missing-positive-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Kth Missing Positive Number","item":"https://www.siddharthsaini.com/dsa-visual/p/kth-missing-positive-number"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Kth Missing Positive Number</h1>
+<p>LeetCode 1539 · Easy · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log n) · Space O(1)</p>
+<p>Given a strictly increasing array of positive integers and k, return the kth missing positive integer.</p>
+<p>Example: <code>nums = [2, 3, 4, 7, 11], k = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Search the first index where at least <code>k</code> positive numbers are missing.</li><li>Before <code>nums[mid]</code>, exactly <code>nums[mid] - (mid + 1)</code> integers are missing. If fewer than <code>k</code>, look right.</li><li>Otherwise at least <code>k</code> are already missing by <code>mid</code>, so pull <code>hi</code> left to <code>mid</code>.</li><li>After <code>lo</code> present numbers plus <code>k</code> missing ones, the answer is simply <code>lo + k</code>.</li></ol>
+<p><strong>Remember:</strong> If nothing were missing, index <code>mid</code> would hold <code>mid + 1</code>. So <code>nums[mid] - (mid + 1)</code> counts exactly how many positive numbers are missing before <code>nums[mid]</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>int findKthPositive(const vector&lt;int&gt;&amp; nums, int k) {
+    int lo = 0, hi = nums.size();
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] - (mid + 1) &lt; k)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    return lo + k;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int findKthPositive(int[] nums, int k) {
+    int lo = 0, hi = nums.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] - (mid + 1) &lt; k)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    return lo + k;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findKthPositive(nums, k):
+    lo, hi = 0, len(nums)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if nums[mid] - (mid + 1) &lt; k:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo + k</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Missing counts.</strong> Each index tells us how many positives are missing before it: nums[i] − (i + 1).</li>
+<li><strong>Index 2: 1 missing.</strong> 1 &lt; 5. Not enough missing yet! Set lo = 3.</li>
+<li><strong>Index 4: 6 missing.</strong> 6 &gt;= 5. Answer is before nums[4]! Set hi = 4.</li>
+<li><strong>Index 3: 3 missing.</strong> 3 &lt; 5. Not enough missing yet! Set lo = 4.</li>
+<li><strong>Answer = 4 + 5 = 9.</strong> 4 array numbers sit before the 5th missing positive, so it is 9.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/capacity-to-ship-packages-within-d-days">Capacity to Ship Packages within D Days</a>. Next: <a href="/dsa-visual/p/split-array-largest-sum">Split array - Largest Sum</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

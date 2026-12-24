@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>LFU cache (LeetCode 460) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="LFU cache, animated step by step with C++, Java and Python code. Design an LFU cache supporting get(key) and put(key, value) in O(1) time. Evict the least…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/lfu-cache">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="LFU cache (LeetCode 460) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="LFU cache, animated step by step with C++, Java and Python code. Design an LFU cache supporting get(key) and put(key, value) in O(1) time. Evict the least…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/lfu-cache">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"LFU cache (LeetCode 460)","description":"LFU cache, animated step by step with C++, Java and Python code. Design an LFU cache supporting get(key) and put(key, value) in O(1) time. Evict the least…","url":"https://www.siddharthsaini.com/dsa-visual/p/lfu-cache","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"LFU cache","item":"https://www.siddharthsaini.com/dsa-visual/p/lfu-cache"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>LFU cache</h1>
+<p>LeetCode 460 · Hard · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(1) per operation · Space O(cap)</p>
+<p>Design an LFU cache supporting get(key) and put(key, value) in O(1) time. Evict the least frequently used key, breaking ties by LRU.</p>
+<p>Example: <code>cap = 2: put(1,1), put(2,2), get(1), put(3,3), get(2), get(3), put(4,4), get(1), get(3), get(4)</code></p>
+<h2>The easy way</h2>
+<ol><li>Track value, frequency, and an ordered bucket of keys for each frequency level.</li><li>touch(key) moves a key up from bucket f to bucket f + 1, bumping minf if bucket f emptied.</li><li>When full, evict the oldest key in bucket minf; every brand-new key starts in bucket 1 with minf = 1.</li></ol>
+<p><strong>Remember:</strong> Group keys by frequency in insertion-ordered maps so LRU ties break automatically. Track minf so eviction always finds the lowest non-empty group in O(1).</p>
+<h2>C++ solution</h2>
+<pre><code>class LFUCache {
+    int cap = 0, minf = 0;
+    unordered_map&lt;int, int&gt; val;
+    unordered_map&lt;int, int&gt; freq;
+    unordered_map&lt;int, list&lt;int&gt;&gt; groups;
+    unordered_map&lt;int, list&lt;int&gt;::iterator&gt; pos;
+    void touch(int key) {
+        int f = freq[key];
+        groups[f].erase(pos[key]);
+        if (groups[f].empty() &amp;&amp; minf == f)
+            minf++;
+        freq[key] = f + 1;
+        groups[f + 1].push_back(key);
+        pos[key] = prev(groups[f + 1].end());
+    }
+public:
+    void setup(int capacity) {
+        cap = capacity; minf = 0;
+        val.clear(); freq.clear(); groups.clear(); pos.clear();
+    }
+    int get(int key) {
+        if (!val.count(key)) return -1;
+        touch(key);
+        return val[key];
+    }
+    void put(int key, int value) {
+        if (cap == 0) return;
+        if (val.count(key)) {
+            val[key] = value; touch(key); return;
+        }
+        if ((int)val.size() == cap) {
+            int old = groups[minf].front();
+            groups[minf].pop_front();
+            val.erase(old);
+            freq.erase(old); pos.erase(old);
+        }
+        val[key] = value;
+        freq[key] = 1;
+        groups[1].push_back(key);
+        pos[key] = prev(groups[1].end());
+        minf = 1;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class LFUCache {
+    int cap, minf;
+    Map&lt;Integer, Integer&gt; val = new HashMap&lt;&gt;();
+    Map&lt;Integer, Integer&gt; freq = new HashMap&lt;&gt;();
+    Map&lt;Integer, LinkedHashSet&lt;Integer&gt;&gt; groups = new HashMap&lt;&gt;();
+    void setup(int capacity) {
+        cap = capacity; minf = 0;
+        val.clear(); freq.clear(); groups.clear();
+    }
+    void touch(int key) {
+        int f = freq.get(key);
+        groups.get(f).remove(key);
+        if (groups.get(f).isEmpty() &amp;&amp; minf == f)
+            minf++;
+        freq.put(key, f + 1);
+        groups.computeIfAbsent(f + 1, k -&gt; new LinkedHashSet&lt;&gt;()).add(key);
+    }
+    int get(int key) {
+        if (!val.containsKey(key)) return -1;
+        touch(key);
+        return val.get(key);
+    }
+    void put(int key, int value) {
+        if (cap == 0) return;
+        if (val.containsKey(key)) {
+            val.put(key, value); touch(key); return;
+        }
+        if (val.size() == cap) {
+            int old = groups.get(minf).iterator().next();
+            groups.get(minf).remove(old);
+            val.remove(old);
+            freq.remove(old);
+        }
+        val.put(key, value);
+        freq.put(key, 1);
+        groups.computeIfAbsent(1, k -&gt; new LinkedHashSet&lt;&gt;()).add(key);
+        minf = 1;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class LFUCache:
+    def __init__(self):
+        self.cap = 0
+        self.minf = 0
+        self.vals = {}
+        self.freq = {}
+        self.groups = {}
+    def setup(self, capacity):
+        self.cap = capacity
+        self.minf = 0
+        self.vals = {}
+        self.freq = {}
+        self.groups = {}
+    def touch(self, key):
+        f = self.freq[key]
+        self.groups[f].pop(key)
+        if not self.groups[f] and self.minf == f:
+            self.minf += 1
+        self.freq[key] = f + 1
+        if f + 1 not in self.groups:
+            self.groups[f + 1] = {}
+        self.groups[f + 1][key] = True
+    def get(self, key):
+        if key not in self.vals:
+            return -1
+        self.touch(key)
+        return self.vals[key]
+    def put(self, key, value):
+        if self.cap == 0:
+            return
+        if key in self.vals:
+            self.vals[key] = value
+            self.touch(key)
+            return
+        if len(self.vals) == self.cap:
+            old = self.groups[self.minf].keys()[0]
+            self.groups[self.minf].pop(old)
+            self.vals.pop(old)
+            self.freq.pop(old)
+        self.vals[key] = value
+        self.freq[key] = 1
+        if 1 not in self.groups:
+            self.groups[1] = {}
+        self.groups[1][key] = True
+        self.minf = 1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty LFU cache (cap = 2).</strong> Each frequency bucket keeps keys in LRU-to-MRU order.</li>
+<li><strong>put(1,1), put(2,2).</strong> Both start in bucket freq=1. 1 is older than 2; minf = 1.</li>
+<li><strong>get(1) -&gt; 1.</strong> Key 1 moves up to bucket freq=2. Bucket 1 still holds [2], so minf stays 1.</li>
+<li><strong>put(3,3): evict 2.</strong> Full! Evict oldest in bucket minf=1 (key 2). Insert 3 into freq=1.</li>
+<li><strong>get(2) -&gt; -1, get(3) -&gt; 3.</strong> 2 missed. 3 moves to freq=2; bucket 1 is empty so minf bumps to 2!</li>
+<li><strong>put(4,4): evict 1 (LRU tie-break).</strong> Bucket minf=2 has [1, 3]. Key 1 is older, so evict 1 and insert 4 into freq=1.</li>
+<li><strong>get(1)-&gt;-1, get(3)-&gt;3, get(4)-&gt;4.</strong> Final output: [1, -1, 3, -1, 3, 4]. All operations ran in O(1)!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/lru-cache">LRU cache (IMPORTANT)</a>. Next: <a href="/dsa-visual/p/longest-substring-without-repeating-characters">Longest Substring Without Repeating Characters</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Can Place Flowers (LeetCode 605) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Can Place Flowers, animated step by step with Java and Python code. A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next to…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/can-place-flowers">
+  <meta name="description" content="Can Place Flowers, animated step by step with C++, Java and Python code. A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/can-place-flowers">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Can Place Flowers (LeetCode 605) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Can Place Flowers, animated step by step with Java and Python code. A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next to…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/can-place-flowers">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Can Place Flowers, animated step by step with C++, Java and Python code. A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/can-place-flowers">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Can Place Flowers (LeetCode 605)","description":"Can Place Flowers, animated step by step with Java and Python code. A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next to…","url":"https://www.leet-visual.app/p/can-place-flowers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Can Place Flowers","item":"https://www.leet-visual.app/p/can-place-flowers"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Can Place Flowers (LeetCode 605)","description":"Can Place Flowers, animated step by step with C++, Java and Python code. A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next…","url":"https://www.siddharthsaini.com/dsa-visual/p/can-place-flowers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Can Place Flowers","item":"https://www.siddharthsaini.com/dsa-visual/p/can-place-flowers"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Array / String</p>
+<p><a href="/dsa-visual/">All problems</a> / Array / String</p>
 <h1>Can Place Flowers</h1>
 <p>LeetCode 605 · Easy · Array / String · Time O(n) · Space O(1)</p>
 <p>A flowerbed has some plots planted (1) and some empty (0). Flowers cannot sit next to each other. Can n more be planted?</p>
@@ -42,6 +42,19 @@
 <h2>The easy way</h2>
 <ol><li>Walk along the flowerbed, one plot at a time.</li><li>Plot empty, and nobody on either side? Plant here right away.</li><li>Did we plant enough? Then the answer is yes.</li></ol>
 <p><strong>Remember:</strong> Be greedy: plant at the first plot whose neighbours are both empty. Planting early never hurts later options.</p>
+<h2>C++ solution</h2>
+<pre><code>bool canPlaceFlowers(vector&lt;int&gt;&amp; bed, int n) {
+    int m = bed.size();
+    for (int i = 0; i &lt; m; i++) {
+        bool left = i == 0 || bed[i - 1] == 0;
+        bool right = i == m - 1 || bed[i + 1] == 0;
+        if (bed[i] == 0 &amp;&amp; left &amp;&amp; right) {
+            bed[i] = 1;
+            n--;
+        }
+    }
+    return n &lt;= 0;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public boolean canPlaceFlowers(int[] bed, int n) {
     for (int i = 0; i &lt; bed.length; i++) {
@@ -74,12 +87,9 @@
 <li><strong>Skip 6.</strong> The plot on the left has a flower.</li>
 <li><strong>Plant at 7.</strong> This plot is empty and so are both sides (the edge of the bed counts as empty). Plant here.</li>
 <li><strong>Enough room.</strong> <code>n</code> reached 0, so every flower found a place. Answer: true.</li></ol>
-<p>Previous: <a href="/p/kids-with-the-greatest-number-of-candies">Kids With the Greatest Number of Candies</a>. Next: <a href="/p/reverse-vowels-of-a-string">Reverse Vowels of a String</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/kids-with-the-greatest-number-of-candies">Kids With the Greatest Number of Candies</a>. Next: <a href="/dsa-visual/p/reverse-vowels-of-a-string">Reverse Vowels of a String</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

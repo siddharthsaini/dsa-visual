@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Bipartite Graph (DFS) (LeetCode 785) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Bipartite Graph (DFS), animated step by step with C++, Java and Python code. Can you color every node with one of two colors (0 or 1) so no edge connects…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/is-graph-bipartite">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Bipartite Graph (DFS) (LeetCode 785) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Bipartite Graph (DFS), animated step by step with C++, Java and Python code. Can you color every node with one of two colors (0 or 1) so no edge connects…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/is-graph-bipartite">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Bipartite Graph (DFS) (LeetCode 785)","description":"Bipartite Graph (DFS), animated step by step with C++, Java and Python code. Can you color every node with one of two colors (0 or 1) so no edge connects…","url":"https://www.siddharthsaini.com/dsa-visual/p/is-graph-bipartite","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Bipartite Graph (DFS)","item":"https://www.siddharthsaini.com/dsa-visual/p/is-graph-bipartite"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Bipartite Graph (DFS)</h1>
+<p>LeetCode 785 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V)</p>
+<p>Can you color every node with one of two colors (0 or 1) so no edge connects two nodes of the same color?</p>
+<p>Example: <code>graph = [[1,3],[0,2],[1,3],[0,2]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Assign node u color c (either 0 or 1) as soon as we enter it.</li><li>If a neighbor is already colored the same as u, return False — conflict found.</li><li>Otherwise recursively color the neighbor with 1 − c (the opposite color).</li><li>Loop over all nodes so disconnected components are checked too.</li></ol>
+<p><strong>Remember:</strong> DFS 2-coloring: give each unvisited node color 0, and force every neighbor to take the opposite color (1 − c). If any edge meets a neighbor with the same color, it is not bipartite.</p>
+<h2>C++ solution</h2>
+<pre><code>bool isBipartite(vector&lt;vector&lt;int&gt;&gt;&amp; graph) {
+    unordered_map&lt;int, int&gt; color;
+    for (int u = 0; u &lt; (int)graph.size(); u++) {
+        if (!color.count(u) &amp;&amp; !dfs(u, 0, graph, color))
+            return false;
+    }
+    return true;
+}
+bool dfs(int u, int c, const vector&lt;vector&lt;int&gt;&gt;&amp; graph, unordered_map&lt;int, int&gt;&amp; color) {
+    color[u] = c;
+    for (int v : graph[u]) {
+        if (color.count(v)) {
+            if (color[v] == c) return false;
+        } else if (!dfs(v, 1 - c, graph, color)) {
+            return false;
+        }
+    }
+    return true;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean isBipartite(int[][] graph) {
+    Map&lt;Integer, Integer&gt; color = new HashMap&lt;&gt;();
+    for (int u = 0; u &lt; graph.length; u++) {
+        if (!color.containsKey(u) &amp;&amp; !dfs(u, 0, graph, color))
+            return false;
+    }
+    return true;
+}
+boolean dfs(int u, int c, int[][] graph, Map&lt;Integer, Integer&gt; color) {
+    color.put(u, c);
+    for (int v : graph[u]) {
+        if (color.containsKey(v)) {
+            if (color.get(v) == c) return false;
+        } else if (!dfs(v, 1 - c, graph, color)) {
+            return false;
+        }
+    }
+    return true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isBipartite(graph):
+    color = {}
+    def dfs(u, c):
+        color[u] = c
+        for v in graph[u]:
+            if v in color:
+                if color[v] == c:
+                    return False
+            elif not dfs(v, 1 - c):
+                return False
+        return True
+    for u in range(len(graph)):
+        if u not in color and not dfs(u, 0):
+            return False
+    return True</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Two colors needed.</strong> Try painting with color 0 (green) and color 1 (amber).</li>
+<li><strong>Color 0 → green.</strong> Start DFS at node 0 with color 0.</li>
+<li><strong>Color 1 → amber.</strong> Edge 0–1: neighbor 1 must take 1 − 0 = 1.</li>
+<li><strong>Color 2 → green.</strong> Edge 1–2: neighbor 2 must take 1 − 1 = 0.</li>
+<li><strong>Color 3 → amber.</strong> Edge 2–3: neighbor 3 takes color 1.</li>
+<li><strong>Check edge 3–0.</strong> Node 3 is 1, node 0 is 0 — different colors! Graph is bipartite.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/number-of-distinct-islands-ii">Number of Distinct Islands [dfs multisource]</a>. Next: <a href="/dsa-visual/p/course-schedule-ii">Cycle Detection in Directed Graph (DFS)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

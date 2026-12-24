@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Number of island II (LeetCode 305) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Number of island II, animated step by step with C++, Java and Python code. Start with an m × n ocean of 0s. Flip cells to land (1) one by one in positions…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/number-of-islands-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Number of island II (LeetCode 305) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Number of island II, animated step by step with C++, Java and Python code. Start with an m × n ocean of 0s. Flip cells to land (1) one by one in positions…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/number-of-islands-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of island II (LeetCode 305)","description":"Number of island II, animated step by step with C++, Java and Python code. Start with an m × n ocean of 0s. Flip cells to land (1) one by one in positions…","url":"https://www.siddharthsaini.com/dsa-visual/p/number-of-islands-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Number of island II","item":"https://www.siddharthsaini.com/dsa-visual/p/number-of-islands-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Number of island II</h1>
+<p>LeetCode 305 · Hard · Step 15 : Graphs [Concepts &amp; Problems] · Time O(k α(mn)) · Space O(k)</p>
+<p>Start with an m × n ocean of 0s. Flip cells to land (1) one by one in positions. After each flip, report the current number of 4-connected islands.</p>
+<p>Example: <code>m = 3, n = 3, positions = [[0,0],[0,1],[1,2],[2,1],[1,1]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Ignore duplicate land flips: if the cell is already land, just record the current island count.</li><li>A new land cell begins as its own island, so increment cnt.</li><li>Check its 4 neighbors. Each time a neighbor belongs to a different island, union them and decrement cnt.</li><li>Append cnt after each position.</li></ol>
+<p><strong>Remember:</strong> Maintain islands dynamically with Union-Find. Each new land cell starts with count + 1, then checks its 4 neighbors — every merge with a distinct island lowers count by 1.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; numIslands2(int m, int n, vector&lt;vector&lt;int&gt;&gt;&amp; positions) {
+    unordered_map&lt;int, int&gt; par;
+    vector&lt;int&gt; ans;
+    int cnt = 0;
+    int dirs[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+    for (auto&amp; p : positions) {
+        int r = p[0], c = p[1], key = r * n + c;
+        if (par.count(key)) {
+            ans.push_back(cnt);
+            continue;
+        }
+        par[key] = key;
+        cnt++;
+        for (auto&amp; d : dirs) {
+            int nr = r + d[0], nc = c + d[1], nk = nr * n + nc;
+            if (nr &gt;= 0 &amp;&amp; nr &lt; m &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; par.count(nk)) {
+                int ra = find(par, key), rb = find(par, nk);
+                if (ra != rb) {
+                    par[rb] = ra;
+                    cnt--;
+                }
+            }
+        }
+        ans.push_back(cnt);
+    }
+    return ans;
+}
+int find(unordered_map&lt;int, int&gt;&amp; par, int x) {
+    while (par[x] != x) {
+        par[x] = par[par[x]];
+        x = par[x];
+    }
+    return x;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; numIslands2(int m, int n, int[][] positions) {
+    Map&lt;Integer, Integer&gt; par = new HashMap&lt;&gt;();
+    List&lt;Integer&gt; ans = new ArrayList&lt;&gt;();
+    int cnt = 0;
+    int[][] dirs = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+    for (int[] p : positions) {
+        int r = p[0], c = p[1], key = r * n + c;
+        if (par.containsKey(key)) {
+            ans.add(cnt);
+            continue;
+        }
+        par.put(key, key);
+        cnt++;
+        for (int[] d : dirs) {
+            int nr = r + d[0], nc = c + d[1], nk = nr * n + nc;
+            if (nr &gt;= 0 &amp;&amp; nr &lt; m &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; par.containsKey(nk)) {
+                int ra = find(par, key), rb = find(par, nk);
+                if (ra != rb) {
+                    par.put(rb, ra);
+                    cnt--;
+                }
+            }
+        }
+        ans.add(cnt);
+    }
+    return ans;
+}
+private int find(Map&lt;Integer, Integer&gt; par, int x) {
+    while (par.get(x) != x) {
+        par.put(x, par.get(par.get(x)));
+        x = par.get(x);
+    }
+    return x;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def numIslands2(m, n, positions):
+    par = {}
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    ans = []
+    cnt = 0
+    for r, c in positions:
+        key = r * n + c
+        if key in par:
+            ans.append(cnt)
+            continue
+        par[key] = key
+        cnt += 1
+        for dr, dc in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
+            nr, nc = r + dr, c + dc
+            nk = nr * n + nc
+            if 0 &lt;= nr &lt; m and 0 &lt;= nc &lt; n and nk in par:
+                ra, rb = find(key), find(nk)
+                if ra != rb:
+                    par[rb] = ra
+                    cnt -= 1
+        ans.append(cnt)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty ocean.</strong> Start with a 3×3 grid of water (0). Flip cells to land (1) one by one.</li>
+<li><strong>Add land (0,0).</strong> No adjacent island found. New island brings total to 1.</li>
+<li><strong>Add land (0,1).</strong> Merged with 1 distinct island! Total is now 1.</li>
+<li><strong>Add land (1,2).</strong> No adjacent island found. New island brings total to 2.</li>
+<li><strong>Add land (2,1).</strong> No adjacent island found. New island brings total to 3.</li>
+<li><strong>Add land (1,1).</strong> Merged with 3 distinct islands! Total is now 1.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/accounts-merge">Accounts merge</a>. Next: <a href="/dsa-visual/p/making-a-large-island">Making a Large Island</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

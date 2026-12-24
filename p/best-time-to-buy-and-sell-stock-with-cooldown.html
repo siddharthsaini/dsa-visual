@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Buy and Sell Stocks With Cooldown (LeetCode 309) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Buy and Sell Stocks With Cooldown, animated step by step with C++, Java and Python code. Buy and sell as many times as you like, except after selling you…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-cooldown">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Buy and Sell Stocks With Cooldown (LeetCode 309) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Buy and Sell Stocks With Cooldown, animated step by step with C++, Java and Python code. Buy and sell as many times as you like, except after selling you…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-cooldown">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Buy and Sell Stocks With Cooldown (LeetCode 309)","description":"Buy and Sell Stocks With Cooldown, animated step by step with C++, Java and Python code. Buy and sell as many times as you like, except after selling you…","url":"https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-cooldown","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Buy and Sell Stocks With Cooldown","item":"https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-cooldown"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Buy and Sell Stocks With Cooldown</h1>
+<p>LeetCode 309 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n) · Space O(1)</p>
+<p>Buy and sell as many times as you like, except after selling you must wait one cooldown day before buying again. Return the maximum profit.</p>
+<p>Example: <code>prices = [1, 2, 3, 0, 2]</code></p>
+<h2>The easy way</h2>
+<ol><li>Three states: holding a share, just sold today, or resting with no share.</li><li>To buy today, you must come from rest — respecting yesterday’s cooldown.</li><li>After selling yesterday, today you can rest and be ready to buy tomorrow.</li></ol>
+<p><strong>Remember:</strong> Each day has three states: hold (own a share), sold (just sold today), and rest (no share, not cooling down). You can only buy from rest, never directly from sold.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxProfit(vector&lt;int&gt;&amp; prices) {
+    int hold = INT_MIN, sold = 0, rest = 0;
+    for (int p : prices) {
+        int nh = max(hold, rest - p);
+        int ns = hold + p;
+        int nr = max(rest, sold);
+        hold = nh; sold = ns; rest = nr;
+    }
+    return max(sold, rest);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int maxProfit(int[] prices) {
+        int hold = Integer.MIN_VALUE, sold = 0, rest = 0;
+        for (int p : prices) {
+            int nh = Math.max(hold, rest - p);
+            int ns = hold + p;
+            int nr = Math.max(rest, sold);
+            hold = nh; sold = ns; rest = nr;
+        }
+        return Math.max(sold, rest);
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxProfit(prices):
+    hold, sold, rest = -inf, 0, 0
+    for p in prices:
+        nh = max(hold, rest - p)
+        ns = hold + p
+        nr = max(rest, sold)
+        hold, sold, rest = nh, ns, nr
+    return max(sold, rest)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initial states.</strong> Start with hold = −∞, sold = 0, rest = 0.</li>
+<li><strong>Day 0, price 1.</strong> hold = -1, sold = -Infinity, rest = 0.</li>
+<li><strong>Day 1, price 2.</strong> hold = -1, sold = 1, rest = 0.</li>
+<li><strong>Day 2, price 3.</strong> hold = -1, sold = 2, rest = 1.</li>
+<li><strong>Day 3, price 0.</strong> hold = 1, sold = -1, rest = 2.</li>
+<li><strong>Day 4, price 2.</strong> hold = 1, sold = 3, rest = 2.</li>
+<li><strong>Done.</strong> Buy 1 → sell 2 (+1), cooldown at 3, buy 0 → sell 2 (+2). Answer: 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/best-time-to-buy-and-sell-stock-iv">Buy and Stock Sell IV</a>. Next: <a href="/dsa-visual/p/longest-increasing-subsequence">Longest Increasing Subsequence</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

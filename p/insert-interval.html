@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Insert Interval (LeetCode 57) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Insert Interval, animated step by step with C++, Java and Python code. Insert newInterval into a sorted list of non-overlapping intervals, merging any…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/insert-interval">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Insert Interval (LeetCode 57) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Insert Interval, animated step by step with C++, Java and Python code. Insert newInterval into a sorted list of non-overlapping intervals, merging any…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/insert-interval">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Insert Interval (LeetCode 57)","description":"Insert Interval, animated step by step with C++, Java and Python code. Insert newInterval into a sorted list of non-overlapping intervals, merging any…","url":"https://www.siddharthsaini.com/dsa-visual/p/insert-interval","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Insert Interval","item":"https://www.siddharthsaini.com/dsa-visual/p/insert-interval"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Insert Interval</h1>
+<p>LeetCode 57 · Medium · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n) · Space O(n)</p>
+<p>Insert newInterval into a sorted list of non-overlapping intervals, merging any overlaps.</p>
+<p>Example: <code>intervals = [[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], new = [4, 8]</code></p>
+<h2>The easy way</h2>
+<ol><li>Phase 1: copy every interval that finishes strictly before new starts.</li><li>Phase 2: merge every interval that overlaps new, then append the merged interval.</li><li>Phase 3: copy the remaining intervals after new.</li></ol>
+<p><strong>Remember:</strong> Three clean phases: copy intervals that end before new starts, merge all overlapping intervals into new, then copy the remaining intervals.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; insert(vector&lt;vector&lt;int&gt;&gt;&amp; intervals, vector&lt;int&gt;&amp; nw) {
+    vector&lt;vector&lt;int&gt;&gt; res;
+    int i = 0, n = intervals.size();
+    while (i &lt; n &amp;&amp; intervals[i][1] &lt; nw[0]) {
+        res.push_back(intervals[i]);
+        i++;
+    }
+    while (i &lt; n &amp;&amp; intervals[i][0] &lt;= nw[1]) {
+        nw[0] = min(nw[0], intervals[i][0]);
+        nw[1] = max(nw[1], intervals[i][1]);
+        i++;
+    }
+    res.push_back(nw);
+    while (i &lt; n) {
+        res.push_back(intervals[i]);
+        i++;
+    }
+    return res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int[][] insert(int[][] intervals, int[] nw) {
+    List&lt;int[]&gt; res = new ArrayList&lt;&gt;();
+    int i = 0, n = intervals.length;
+    while (i &lt; n &amp;&amp; intervals[i][1] &lt; nw[0]) {
+        res.add(intervals[i]);
+        i++;
+    }
+    while (i &lt; n &amp;&amp; intervals[i][0] &lt;= nw[1]) {
+        nw[0] = Math.min(nw[0], intervals[i][0]);
+        nw[1] = Math.max(nw[1], intervals[i][1]);
+        i++;
+    }
+    res.add(nw);
+    while (i &lt; n) {
+        res.add(intervals[i]);
+        i++;
+    }
+    return res.toArray(new int[0][]);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def insert(intervals, new):
+    res = []
+    i = 0
+    n = len(intervals)
+    while i &lt; n and intervals[i][1] &lt; new[0]:
+        res.append(intervals[i])
+        i += 1
+    while i &lt; n and intervals[i][0] &lt;= new[1]:
+        new[0] = min(new[0], intervals[i][0])
+        new[1] = max(new[1], intervals[i][1])
+        i += 1
+    res.append(new)
+    while i &lt; n:
+        res.append(intervals[i])
+        i += 1
+    return res</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Input.</strong> Insert [4, 8] into the sorted intervals.</li>
+<li><strong>Before new.</strong> [1, 2] ends before 4. Copy it.</li>
+<li><strong>Merge overlap.</strong> [3, 5] overlaps → new becomes [3, 8].</li>
+<li><strong>Merge overlap.</strong> [6, 7] overlaps → new becomes [3, 8].</li>
+<li><strong>Merge overlap.</strong> [8, 10] overlaps → new becomes [3, 10].</li>
+<li><strong>Append merged.</strong> Push merged [3, 10] into res.</li>
+<li><strong>After new.</strong> Copy remaining [12, 16].</li>
+<li><strong>Done.</strong> Merged intervals are sorted and non-overlapping.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/candy">Candy</a>. Next: <a href="/dsa-visual/p/merge-k-sorted-lists">Sort K sorted array</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

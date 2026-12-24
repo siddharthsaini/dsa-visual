@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Find the Difference of Two Arrays (LeetCode 2215) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Find the Difference of Two Arrays, animated step by step with Java and Python code. Give two lists: the distinct numbers found only in the first array, and…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/find-the-difference-of-two-arrays">
+  <meta name="description" content="Find the Difference of Two Arrays, animated step by step with C++, Java and Python code. Give two lists: the distinct numbers found only in the first array…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/find-the-difference-of-two-arrays">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Find the Difference of Two Arrays (LeetCode 2215) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Find the Difference of Two Arrays, animated step by step with Java and Python code. Give two lists: the distinct numbers found only in the first array, and…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/find-the-difference-of-two-arrays">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Find the Difference of Two Arrays, animated step by step with C++, Java and Python code. Give two lists: the distinct numbers found only in the first array…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/find-the-difference-of-two-arrays">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the Difference of Two Arrays (LeetCode 2215)","description":"Find the Difference of Two Arrays, animated step by step with Java and Python code. Give two lists: the distinct numbers found only in the first array, and…","url":"https://www.leet-visual.app/p/find-the-difference-of-two-arrays","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Find the Difference of Two Arrays","item":"https://www.leet-visual.app/p/find-the-difference-of-two-arrays"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the Difference of Two Arrays (LeetCode 2215)","description":"Find the Difference of Two Arrays, animated step by step with C++, Java and Python code. Give two lists: the distinct numbers found only in the first array…","url":"https://www.siddharthsaini.com/dsa-visual/p/find-the-difference-of-two-arrays","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Hash Map / Set","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find the Difference of Two Arrays","item":"https://www.siddharthsaini.com/dsa-visual/p/find-the-difference-of-two-arrays"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Hash Map / Set</p>
+<p><a href="/dsa-visual/">All problems</a> / Hash Map / Set</p>
 <h1>Find the Difference of Two Arrays</h1>
 <p>LeetCode 2215 · Easy · Hash Map / Set · Time O(n + m) · Space O(n + m)</p>
 <p>Give two lists: the distinct numbers found only in the first array, and the distinct numbers found only in the second.</p>
@@ -42,6 +42,14 @@
 <h2>The easy way</h2>
 <ol><li>Turn both lists into sets, so checking &quot;is it there?&quot; is instant.</li><li>Keep only what the other set does not have. Do it both ways.</li></ol>
 <p><strong>Remember:</strong> A set answers &quot;is this number in there?&quot; in one step, and it removes duplicates for free.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; findDifference(vector&lt;int&gt;&amp; a, vector&lt;int&gt;&amp; b) {
+    unordered_set&lt;int&gt; A(a.begin(), a.end()), B(b.begin(), b.end());
+    vector&lt;int&gt; onlyA, onlyB;
+    for (int x : A) if (!B.count(x)) onlyA.push_back(x);
+    for (int x : B) if (!A.count(x)) onlyB.push_back(x);
+    return {onlyA, onlyB};
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public List&lt;List&lt;Integer&gt;&gt; findDifference(int[] a, int[] b) {
     Set&lt;Integer&gt; A = new HashSet&lt;&gt;(), B = new HashSet&lt;&gt;();
@@ -65,12 +73,9 @@
 <li><strong>Is 4 in A?.</strong> No. 4 belongs only to B.</li>
 <li><strong>Is 6 in A?.</strong> No. 6 belongs only to B.</li>
 <li><strong>Both differences.</strong> Each side keeps only what the other lacks.</li></ol>
-<p>Previous: <a href="/p/find-pivot-index">Find Pivot Index</a>. Next: <a href="/p/unique-number-of-occurrences">Unique Number of Occurrences</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/find-pivot-index">Find Pivot Index</a>. Next: <a href="/dsa-visual/p/unique-number-of-occurrences">Unique Number of Occurrences</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

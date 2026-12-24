@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Search in a row and column wise sorted matrix (LeetCode 240) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Search in a row and column wise sorted matrix, animated step by step with C++, Java and Python code. Each row rises left-to-right and each column rises…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Search in a row and column wise sorted matrix (LeetCode 240) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Search in a row and column wise sorted matrix, animated step by step with C++, Java and Python code. Each row rises left-to-right and each column rises…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Search in a row and column wise sorted matrix (LeetCode 240)","description":"Search in a row and column wise sorted matrix, animated step by step with C++, Java and Python code. Each row rises left-to-right and each column rises…","url":"https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Search in a row and column wise sorted matrix","item":"https://www.siddharthsaini.com/dsa-visual/p/search-a-2d-matrix-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Search in a row and column wise sorted matrix</h1>
+<p>LeetCode 240 · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(m + n) · Space O(1)</p>
+<p>Each row rises left-to-right and each column rises top-to-bottom. Return True if <code>target</code> is in the matrix.</p>
+<p>Example: <code>mat = [[1, 4, 7, 11], [2, 5, 8, 12], [3, 6, 9, 16], [10, 13, 14, 17]], target = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Stand at the top-right corner: everything below is larger, everything left is smaller.</li><li>If the cell is larger than <code>target</code>, step left (<code>c -= 1</code>) to discard that whole column.</li><li>If the cell is smaller than <code>target</code>, step down (<code>r += 1</code>) to discard that whole row.</li><li>Stepping off the bottom or left edge means <code>target</code> is not present.</li></ol>
+<p><strong>Remember:</strong> Start at the top-right corner. Every comparison rules out an entire row (if too small, move down) or an entire column (if too large, move left).</p>
+<h2>C++ solution</h2>
+<pre><code>bool searchMatrix(const vector&lt;vector&lt;int&gt;&gt;&amp; mat, int target) {
+    int r = 0, c = (int)mat[0].size() - 1;
+    while (r &lt; (int)mat.size() &amp;&amp; c &gt;= 0) {
+        if (mat[r][c] == target)
+            return true;
+        else if (mat[r][c] &gt; target)
+            c--;
+        else
+            r++;
+    }
+    return false;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean searchMatrix(int[][] mat, int target) {
+    int r = 0, c = mat[0].length - 1;
+    while (r &lt; mat.length &amp;&amp; c &gt;= 0) {
+        if (mat[r][c] == target)
+            return true;
+        else if (mat[r][c] &gt; target)
+            c--;
+        else
+            r++;
+    }
+    return false;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def searchMatrix(mat, target):
+    r, c = 0, len(mat[0]) - 1
+    while r &lt; len(mat) and c &gt;= 0:
+        if mat[r][c] == target:
+            return True
+        elif mat[r][c] &gt; target:
+            c -= 1
+        else:
+            r += 1
+    return False</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start top-right.</strong> From (0, 3) = 11, left is smaller and down is larger. Searching for 5.</li>
+<li><strong>11 &gt; 5: drop column 3.</strong> Everything below 11 is larger too. Move left to column 2.</li>
+<li><strong>7 &gt; 5: drop column 2.</strong> Everything below 7 is larger too. Move left to column 1.</li>
+<li><strong>4 &lt; 5: drop row 0.</strong> Everything left of 4 is smaller too. Move down to row 1.</li>
+<li><strong>Found at (1, 1).</strong> mat[1][1] = 5 equals 5! Return True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/search-a-2d-matrix">Search in a 2 D matrix</a>. Next: <a href="/dsa-visual/p/find-a-peak-element-ii">Find Peak Element (2D Matrix)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

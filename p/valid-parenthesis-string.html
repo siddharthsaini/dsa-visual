@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Valid Paranthesis Checker (LeetCode 678) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Valid Paranthesis Checker, animated step by step with C++, Java and Python code. Each &quot;*&quot; may act as &quot;(&quot;, &quot;)&quot;, or empty &quot;&quot;. Return True if the string can be…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/valid-parenthesis-string">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Valid Paranthesis Checker (LeetCode 678) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Valid Paranthesis Checker, animated step by step with C++, Java and Python code. Each &quot;*&quot; may act as &quot;(&quot;, &quot;)&quot;, or empty &quot;&quot;. Return True if the string can be…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/valid-parenthesis-string">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Valid Paranthesis Checker (LeetCode 678)","description":"Valid Paranthesis Checker, animated step by step with C++, Java and Python code. Each \"*\" may act as \"(\", \")\", or empty \"\". Return True if the string can be…","url":"https://www.siddharthsaini.com/dsa-visual/p/valid-parenthesis-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Valid Paranthesis Checker","item":"https://www.siddharthsaini.com/dsa-visual/p/valid-parenthesis-string"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Valid Paranthesis Checker</h1>
+<p>LeetCode 678 · Medium · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n) · Space O(1)</p>
+<p>Each &quot;*&quot; may act as &quot;(&quot;, &quot;)&quot;, or empty &quot;&quot;. Return True if the string can be balanced.</p>
+<p>Example: <code>s = &quot;(*))&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Track the range [lo..hi] of how many open &quot;(&quot; could be unmatched right now.</li><li>&quot;(&quot; shifts both up, &quot;)&quot; shifts both down, and &quot;*&quot; widens the range by 1 on both sides.</li><li>If even the max count hi drops below 0, fail. Clamp lo at 0 since we cannot have negative opens.</li><li>Valid if 0 is reachable at the end (lo == 0).</li></ol>
+<p><strong>Remember:</strong> Track the range [lo, hi] of possible open &quot;(&quot; counts. lo is the smallest count (clamped at 0), hi is the largest. If hi &lt; 0, fail early; at the end, 0 must be in range (lo == 0).</p>
+<h2>C++ solution</h2>
+<pre><code>bool checkValidString(string s) {
+    int lo = 0, hi = 0;
+    for (char c : s) {
+        if (c == '(') {
+            lo++;
+            hi++;
+        } else if (c == ')') {
+            lo--;
+            hi--;
+        } else {
+            lo--;
+            hi++;
+        }
+        if (hi &lt; 0) return false;
+        if (lo &lt; 0) lo = 0;
+    }
+    return lo == 0;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public boolean checkValidString(String s) {
+    int lo = 0, hi = 0;
+    for (char c : s.toCharArray()) {
+        if (c == '(') {
+            lo++;
+            hi++;
+        } else if (c == ')') {
+            lo--;
+            hi--;
+        } else {
+            lo--;
+            hi++;
+        }
+        if (hi &lt; 0) return false;
+        if (lo &lt; 0) lo = 0;
+    }
+    return lo == 0;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def checkValidString(s):
+    lo = 0
+    hi = 0
+    for c in s:
+        if c == &quot;(&quot;:
+            lo += 1
+            hi += 1
+        elif c == &quot;)&quot;:
+            lo -= 1
+            hi -= 1
+        else:
+            lo -= 1
+            hi += 1
+        if hi &lt; 0:
+            return False
+        if lo &lt; 0:
+            lo = 0
+    return lo == 0</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Track possible open &quot;(&quot; count range [lo..hi].</li>
+<li><strong>Read &quot;(&quot;.</strong> Range of open &quot;(&quot; is now [1..1].</li>
+<li><strong>Read &quot;*&quot;.</strong> Range of open &quot;(&quot; is now [0..2].</li>
+<li><strong>Read &quot;)&quot;.</strong> Range dipped below 0, clamped lo → 0. Range is now [0..1].</li>
+<li><strong>Read &quot;)&quot;.</strong> Range dipped below 0, clamped lo → 0. Range is now [0..0].</li>
+<li><strong>Done.</strong> lo = 0, so 0 open parentheses is reachable. Answer: True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/lemonade-change">Lemonade Change</a>. Next: <a href="/dsa-visual/p/jump-game">Jump Game</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Rotate a LL (LeetCode 61) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Rotate a LL, animated step by step with C++, Java and Python code. Rotate a linked list to the right by k places.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/rotate-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Rotate a LL (LeetCode 61) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Rotate a LL, animated step by step with C++, Java and Python code. Rotate a linked list to the right by k places.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/rotate-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Rotate a LL (LeetCode 61)","description":"Rotate a LL, animated step by step with C++, Java and Python code. Rotate a linked list to the right by k places.","url":"https://www.siddharthsaini.com/dsa-visual/p/rotate-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Rotate a LL","item":"https://www.siddharthsaini.com/dsa-visual/p/rotate-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Rotate a LL</h1>
+<p>LeetCode 61 · Medium · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(1)</p>
+<p>Rotate a linked list to the right by k places.</p>
+<p>Example: <code>head = 1 → 2 → 3 → 4 → 5, k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Walk to the tail to find the length n.</li><li>Reduce k mod n; if it is 0, the list does not change.</li><li>Link tail to head to make a circle, then step to the new tail at position n − k.</li><li>Save new_head = new_tail.next, break the link after new_tail, and return new_head.</li></ol>
+<p><strong>Remember:</strong> Find the length n and tail, reduce k mod n, connect tail back to head to form a ring, then break the ring after n − k nodes.</p>
+<h2>C++ solution</h2>
+<pre><code>ListNode* rotateRight(ListNode* head, int k) {
+    if (!head || !head-&gt;next || k == 0)
+        return head;
+    int n = 1;
+    ListNode* tail = head;
+    while (tail-&gt;next) {
+        tail = tail-&gt;next;
+        n++;
+    }
+    k = k % n;
+    if (k == 0)
+        return head;
+    tail-&gt;next = head;
+    int steps = n - k;
+    ListNode* newTail = head;
+    for (int i = 0; i &lt; steps - 1; i++)
+        newTail = newTail-&gt;next;
+    ListNode* newHead = newTail-&gt;next;
+    newTail-&gt;next = nullptr;
+    return newHead;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public ListNode rotateRight(ListNode head, int k) {
+    if (head == null || head.next == null || k == 0)
+        return head;
+    int n = 1;
+    ListNode tail = head;
+    while (tail.next != null) {
+        tail = tail.next;
+        n++;
+    }
+    k = k % n;
+    if (k == 0)
+        return head;
+    tail.next = head;
+    int steps = n - k;
+    ListNode newTail = head;
+    for (int i = 0; i &lt; steps - 1; i++)
+        newTail = newTail.next;
+    ListNode newHead = newTail.next;
+    newTail.next = null;
+    return newHead;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def rotateRight(head, k):
+    if not head or not head.next or k == 0:
+        return head
+    n = 1
+    tail = head
+    while tail.next:
+        tail = tail.next
+        n += 1
+    k = k % n
+    if k == 0:
+        return head
+    tail.next = head
+    steps = n - k
+    new_tail = head
+    for _ in range(steps - 1):
+        new_tail = new_tail.next
+    new_head = new_tail.next
+    new_tail.next = None
+    return new_head</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Measure length.</strong> Walk to the tail: <code>n = 5</code>, <code>tail</code> is node <code>5</code>.</li>
+<li><strong>Reduce k mod n.</strong> <code>k = 2 % 5 = 2</code>. We need to break after <code>n − k = 3</code> nodes.</li>
+<li><strong>Close into a ring.</strong> Set <code>tail.next = head</code> (<code>5 → 1</code>).</li>
+<li><strong>Find new tail.</strong> Walk <code>steps - 1 = 2</code> steps from head: <code>new_tail</code> lands on node <code>3</code>.</li>
+<li><strong>Break after node 3.</strong> Cut the arrow between <code>3</code> and <code>4</code>. <code>new_head</code> is <code>4</code>.</li>
+<li><strong>Rotated right by 2.</strong> Result is <code>4 → 5 → 1 → 2 → 3</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/reverse-nodes-in-k-group">Reverse LL in group of given size K</a>. Next: <a href="/dsa-visual/p/copy-list-with-random-pointer">Clone a Linked List with random and next pointer</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

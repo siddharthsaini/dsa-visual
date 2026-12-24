@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Jump Game 2 (LeetCode 45) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Jump Game 2, animated step by step with C++, Java and Python code. Return the minimum number of jumps needed to reach the last index.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/jump-game-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Jump Game 2 (LeetCode 45) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Jump Game 2, animated step by step with C++, Java and Python code. Return the minimum number of jumps needed to reach the last index.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/jump-game-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Jump Game 2 (LeetCode 45)","description":"Jump Game 2, animated step by step with C++, Java and Python code. Return the minimum number of jumps needed to reach the last index.","url":"https://www.siddharthsaini.com/dsa-visual/p/jump-game-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Jump Game 2","item":"https://www.siddharthsaini.com/dsa-visual/p/jump-game-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Jump Game 2</h1>
+<p>LeetCode 45 · Medium · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n) · Space O(1)</p>
+<p>Return the minimum number of jumps needed to reach the last index.</p>
+<p>Example: <code>nums = [2, 3, 1, 1, 4]</code></p>
+<h2>The easy way</h2>
+<ol><li>Track jumps taken, end of the current jump’s reach, and far for the next jump.</li><li>Scan up to the second-to-last index. Stretch far; whenever you hit end, take one jump and move end to far.</li><li>Return the total jumps taken.</li></ol>
+<p><strong>Remember:</strong> Think of each jump as a BFS layer [..end]. While scanning the current layer, compute far (the end of the next layer). When i reaches end, commit a jump and set end = far.</p>
+<h2>C++ solution</h2>
+<pre><code>int jump(vector&lt;int&gt;&amp; nums) {
+    int jumps = 0, end = 0, far = 0;
+    for (int i = 0; i &lt; (int)nums.size() - 1; i++) {
+        far = max(far, i + nums[i]);
+        if (i == end) {
+            jumps++;
+            end = far;
+        }
+    }
+    return jumps;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int jump(int[] nums) {
+    int jumps = 0, end = 0, far = 0;
+    for (int i = 0; i &lt; nums.length - 1; i++) {
+        far = Math.max(far, i + nums[i]);
+        if (i == end) {
+            jumps++;
+            end = far;
+        }
+    }
+    return jumps;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def jump(nums):
+    jumps = 0
+    end = 0
+    far = 0
+    for i in range(len(nums) - 1):
+        far = max(far, i + nums[i])
+        if i == end:
+            jumps += 1
+            end = far
+    return jumps</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Current jump ends at index 0.</li>
+<li><strong>Jump #1.</strong> Hit boundary! Commit jump #1, new end = 2.</li>
+<li><strong>Scan layer.</strong> Stretch far to 4 within current layer [..2].</li>
+<li><strong>Jump #2.</strong> Hit boundary! Commit jump #2, new end = 4.</li>
+<li><strong>Scan layer.</strong> Stretch far to 4 within current layer [..4].</li>
+<li><strong>Done.</strong> Minimum jumps to reach index 4: 2.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/jump-game">Jump Game</a>. Next: <a href="/dsa-visual/p/candy">Candy</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

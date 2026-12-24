@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Accounts merge (LeetCode 721) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Accounts merge, animated step by step with C++, Java and Python code. Each account has a name followed by emails. Two accounts belong to the same person if…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/accounts-merge">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Accounts merge (LeetCode 721) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Accounts merge, animated step by step with C++, Java and Python code. Each account has a name followed by emails. Two accounts belong to the same person if…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/accounts-merge">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Accounts merge (LeetCode 721)","description":"Accounts merge, animated step by step with C++, Java and Python code. Each account has a name followed by emails. Two accounts belong to the same person if…","url":"https://www.siddharthsaini.com/dsa-visual/p/accounts-merge","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Accounts merge","item":"https://www.siddharthsaini.com/dsa-visual/p/accounts-merge"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Accounts merge</h1>
+<p>LeetCode 721 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(NK log(NK)) · Space O(NK)</p>
+<p>Each account has a name followed by emails. Two accounts belong to the same person if they share any email. Merge them and sort each person’s emails.</p>
+<p>Example: <code>accounts = [[&quot;Alice&quot;,&quot;a@m&quot;,&quot;b@m&quot;],[&quot;Alice&quot;,&quot;b@m&quot;,&quot;c@m&quot;],[&quot;Bob&quot;,&quot;x@m&quot;]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Create a Union-Find for account indices 0..n−1 and a map owner[email] = first account seen.</li><li>When an email is already in owner, union the current account with the previous owner.</li><li>Collect every email under its owner’s final Union-Find root.</li><li>Prepend the account name and sort each group’s emails.</li></ol>
+<p><strong>Remember:</strong> Union account indices whenever they share an email (tracked in an owner map). Group all unique emails by their account’s Union-Find root, then sort.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;string&gt;&gt; accountsMerge(vector&lt;vector&lt;string&gt;&gt;&amp; accounts) {
+    int n = accounts.size();
+    vector&lt;int&gt; par(n);
+    iota(par.begin(), par.end(), 0);
+    unordered_map&lt;string, int&gt; owner;
+    for (int i = 0; i &lt; n; i++) {
+        for (size_t j = 1; j &lt; accounts[i].size(); j++) {
+            const string&amp; email = accounts[i][j];
+            if (owner.count(email)) {
+                int ra = find(par, i), rb = find(par, owner[email]);
+                if (ra != rb) par[rb] = ra;
+            } else {
+                owner[email] = i;
+            }
+        }
+    }
+    unordered_map&lt;int, vector&lt;string&gt;&gt; groups;
+    for (auto&amp; [email, i] : owner) {
+        groups[find(par, i)].push_back(email);
+    }
+    vector&lt;vector&lt;string&gt;&gt; res;
+    for (auto&amp; [root, emails] : groups) {
+        sort(emails.begin(), emails.end());
+        vector&lt;string&gt; merged = {accounts[root][0]};
+        merged.insert(merged.end(), emails.begin(), emails.end());
+        res.push_back(move(merged));
+    }
+    sort(res.begin(), res.end());
+    return res;
+}
+int find(vector&lt;int&gt;&amp; par, int x) {
+    while (par[x] != x) {
+        par[x] = par[par[x]];
+        x = par[x];
+    }
+    return x;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;List&lt;String&gt;&gt; accountsMerge(List&lt;List&lt;String&gt;&gt; accounts) {
+    int n = accounts.size();
+    int[] par = new int[n];
+    for (int i = 0; i &lt; n; i++) par[i] = i;
+    Map&lt;String, Integer&gt; owner = new HashMap&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) {
+        List&lt;String&gt; acc = accounts.get(i);
+        for (int j = 1; j &lt; acc.size(); j++) {
+            String email = acc.get(j);
+            if (owner.containsKey(email)) {
+                int ra = find(par, i), rb = find(par, owner.get(email));
+                if (ra != rb) par[rb] = ra;
+            } else {
+                owner.put(email, i);
+            }
+        }
+    }
+    Map&lt;Integer, List&lt;String&gt;&gt; groups = new HashMap&lt;&gt;();
+    for (Map.Entry&lt;String, Integer&gt; e : owner.entrySet()) {
+        groups.computeIfAbsent(find(par, e.getValue()), k -&gt; new ArrayList&lt;&gt;()).add(e.getKey());
+    }
+    List&lt;List&lt;String&gt;&gt; res = new ArrayList&lt;&gt;();
+    for (Map.Entry&lt;Integer, List&lt;String&gt;&gt; e : groups.entrySet()) {
+        Collections.sort(e.getValue());
+        List&lt;String&gt; merged = new ArrayList&lt;&gt;();
+        merged.add(accounts.get(e.getKey()).get(0));
+        merged.addAll(e.getValue());
+        res.add(merged);
+    }
+    res.sort((a, b) -&gt; a.get(0).compareTo(b.get(0)));
+    return res;
+}
+private int find(int[] par, int x) {
+    while (par[x] != x) {
+        par[x] = par[par[x]];
+        x = par[x];
+    }
+    return x;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def accountsMerge(accounts):
+    n = len(accounts)
+    par = list(range(n))
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+    owner = {}
+    for i, acc in enumerate(accounts):
+        for email in acc[1:]:
+            if email in owner:
+                ra, rb = find(i), find(owner[email])
+                if ra != rb:
+                    par[rb] = ra
+            else:
+                owner[email] = i
+    groups = defaultdict(list)
+    for email, i in owner.items():
+        groups[find(i)].append(email)
+    res = []
+    for root, emails in groups.items():
+        res.append([accounts[root][0]] + sorted(emails))
+    return sorted(res)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Three accounts.</strong> Index 0 = Alice, 1 = Alice, 2 = Bob. Shared emails will merge their indices.</li>
+<li><strong>Record a@m.</strong> First time seeing a@m; assign owner[a@m] = 0.</li>
+<li><strong>Record b@m.</strong> First time seeing b@m; assign owner[b@m] = 0.</li>
+<li><strong>Shared b@m!.</strong> Already owned by account 0. Union account 1 and 0 → par[0] = 1.</li>
+<li><strong>Record c@m.</strong> First time seeing c@m; assign owner[c@m] = 1.</li>
+<li><strong>Record x@m.</strong> First time seeing x@m; assign owner[x@m] = 2.</li>
+<li><strong>Group by root &amp; sort.</strong> Alice’s emails merge into [a@m, b@m, c@m]; Bob stays [x@m].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/most-stones-removed-with-same-row-or-column">Most stones removed with same rows or columns</a>. Next: <a href="/dsa-visual/p/number-of-islands-ii">Number of island II</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

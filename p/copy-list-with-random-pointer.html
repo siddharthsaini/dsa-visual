@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Clone a Linked List with random and next pointer (LeetCode 138) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Clone a Linked List with random and next pointer, animated step by step with C++, Java and Python code. Make a deep copy of a linked list where each node…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/copy-list-with-random-pointer">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Clone a Linked List with random and next pointer (LeetCode 138) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Clone a Linked List with random and next pointer, animated step by step with C++, Java and Python code. Make a deep copy of a linked list where each node…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/copy-list-with-random-pointer">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Clone a Linked List with random and next pointer (LeetCode 138)","description":"Clone a Linked List with random and next pointer, animated step by step with C++, Java and Python code. Make a deep copy of a linked list where each node…","url":"https://www.siddharthsaini.com/dsa-visual/p/copy-list-with-random-pointer","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Clone a Linked List with random and next pointer","item":"https://www.siddharthsaini.com/dsa-visual/p/copy-list-with-random-pointer"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Clone a Linked List with random and next pointer</h1>
+<p>LeetCode 138 · Medium · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(n)</p>
+<p>Make a deep copy of a linked list where each node has both a next pointer and a random pointer to any node (or None).</p>
+<p>Example: <code>[[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Create a map pairing each original node with its clone.</li><li>Pass 1: make a fresh clone node for every node in the original list.</li><li>Pass 2: connect each clone’s next and random pointers through the map.</li><li>Return the clone of the head node.</li></ol>
+<p><strong>Remember:</strong> Use a hash map from each original node to its brand-new clone. First pass creates all clone nodes; second pass wires every next and random pointer using the map.</p>
+<h2>C++ solution</h2>
+<pre><code>Node* copyRandomList(Node* head) {
+    if (!head)
+        return nullptr;
+    unordered_map&lt;Node*, Node*&gt; clones;
+    Node* cur = head;
+    while (cur) {
+        clones[cur] = new Node(cur-&gt;val);
+        cur = cur-&gt;next;
+    }
+    cur = head;
+    while (cur) {
+        if (cur-&gt;next)
+            clones[cur]-&gt;next = clones[cur-&gt;next];
+        if (cur-&gt;random)
+            clones[cur]-&gt;random = clones[cur-&gt;random];
+        cur = cur-&gt;next;
+    }
+    return clones[head];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public Node copyRandomList(Node head) {
+    if (head == null)
+        return null;
+    Map&lt;Node, Node&gt; clones = new HashMap&lt;&gt;();
+    Node cur = head;
+    while (cur != null) {
+        clones.put(cur, new Node(cur.val));
+        cur = cur.next;
+    }
+    cur = head;
+    while (cur != null) {
+        if (cur.next != null)
+            clones.get(cur).next = clones.get(cur.next);
+        if (cur.random != null)
+            clones.get(cur).random = clones.get(cur.random);
+        cur = cur.next;
+    }
+    return clones.get(head);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def copyRandomList(head):
+    if not head:
+        return None
+    clones = {}
+    cur = head
+    while cur:
+        clones[cur] = Node(cur.val)
+        cur = cur.next
+    cur = head
+    while cur:
+        if cur.next:
+            clones[cur].next = clones[cur.next]
+        if cur.random:
+            clones[cur].random = clones[cur.random]
+        cur = cur.next
+    return clones[head]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Original list.</strong> Each node has <code>next</code> and a <code>random</code> pointer (shown below).</li>
+<li><strong>Pass 1: Create clone.</strong> Allocate fresh <code>Node(7)</code> and store in <code>clones</code>.</li>
+<li><strong>Pass 1: Create clone.</strong> Allocate fresh <code>Node(13)</code> and store in <code>clones</code>.</li>
+<li><strong>Pass 1: Create clone.</strong> Allocate fresh <code>Node(11)</code> and store in <code>clones</code>.</li>
+<li><strong>Pass 1: Create clone.</strong> Allocate fresh <code>Node(10)</code> and store in <code>clones</code>.</li>
+<li><strong>Pass 1: Create clone.</strong> Allocate fresh <code>Node(1)</code> and store in <code>clones</code>.</li>
+<li><strong>Pass 2: Wire pointers.</strong> Link <code>clone(7)</code> to <code>clone(13)</code> and random <code>∅</code>.</li>
+<li><strong>Pass 2: Wire pointers.</strong> Link <code>clone(13)</code> to <code>clone(11)</code> and random <code>clone(7)</code>.</li>
+<li><strong>Pass 2: Wire pointers.</strong> Link <code>clone(11)</code> to <code>clone(10)</code> and random <code>clone(1)</code>.</li>
+<li><strong>Pass 2: Wire pointers.</strong> Link <code>clone(10)</code> to <code>clone(1)</code> and random <code>clone(11)</code>.</li>
+<li><strong>Pass 2: Wire pointers.</strong> Link <code>clone(1)</code> to <code>clone(∅)</code> and random <code>clone(7)</code>.</li>
+<li><strong>Deep copy ready.</strong> Every <code>next</code> and <code>random</code> pointer stays completely inside the cloned list.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/rotate-list">Rotate a LL</a>. Next: <a href="/dsa-visual/p/powx-n">Pow(x, n)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

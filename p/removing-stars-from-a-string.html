@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Removing Stars From a String (LeetCode 2390) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Removing Stars From a String, animated step by step with Java and Python code. Each star deletes itself and the closest surviving letter to its left. What…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/removing-stars-from-a-string">
+  <meta name="description" content="Removing Stars From a String, animated step by step with C++, Java and Python code. Each star deletes itself and the closest surviving letter to its left…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/removing-stars-from-a-string">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Removing Stars From a String (LeetCode 2390) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Removing Stars From a String, animated step by step with Java and Python code. Each star deletes itself and the closest surviving letter to its left. What…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/removing-stars-from-a-string">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Removing Stars From a String, animated step by step with C++, Java and Python code. Each star deletes itself and the closest surviving letter to its left…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/removing-stars-from-a-string">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Removing Stars From a String (LeetCode 2390)","description":"Removing Stars From a String, animated step by step with Java and Python code. Each star deletes itself and the closest surviving letter to its left. What…","url":"https://www.leet-visual.app/p/removing-stars-from-a-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Removing Stars From a String","item":"https://www.leet-visual.app/p/removing-stars-from-a-string"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Removing Stars From a String (LeetCode 2390)","description":"Removing Stars From a String, animated step by step with C++, Java and Python code. Each star deletes itself and the closest surviving letter to its left…","url":"https://www.siddharthsaini.com/dsa-visual/p/removing-stars-from-a-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Removing Stars From a String","item":"https://www.siddharthsaini.com/dsa-visual/p/removing-stars-from-a-string"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Stack</p>
+<p><a href="/dsa-visual/">All problems</a> / Stack</p>
 <h1>Removing Stars From a String</h1>
 <p>LeetCode 2390 · Medium · Stack · Time O(n) · Space O(n)</p>
 <p>Each star deletes itself and the closest surviving letter to its left. What text is left?</p>
@@ -42,6 +42,15 @@
 <h2>The easy way</h2>
 <ol><li>Keep a pile of letters.</li><li>A letter goes on top of the pile. A star removes the top one.</li><li>What is left in the pile is the answer.</li></ol>
 <p><strong>Remember:</strong> &quot;The closest letter to the left&quot; is whatever was added most recently. That is exactly the top of a stack.</p>
+<h2>C++ solution</h2>
+<pre><code>string removeStars(string s) {
+    string st;
+    for (char ch : s) {
+        if (ch == '*') st.pop_back();
+        else st.push_back(ch);
+    }
+    return st;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public String removeStars(String s) {
     StringBuilder st = new StringBuilder();
@@ -72,12 +81,9 @@
 <li><strong>Star.</strong> The star removes &quot;d&quot;, the most recent letter.</li>
 <li><strong>Push &quot;e&quot;.</strong> A letter goes on top of the stack.</li>
 <li><strong>What survived.</strong> The stack, bottom to top, is the answer: &quot;lecoe&quot;.</li></ol>
-<p>Previous: <a href="/p/equal-row-and-column-pairs">Equal Row and Column Pairs</a>. Next: <a href="/p/asteroid-collision">Asteroid Collision</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/equal-row-and-column-pairs">Equal Row and Column Pairs</a>. Next: <a href="/dsa-visual/p/asteroid-collision">Asteroid Collision</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

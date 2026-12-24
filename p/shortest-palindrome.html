@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Shortest Palindrome (LeetCode 214) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Shortest Palindrome, animated step by step with C++, Java and Python code. Add the fewest characters possible to the **front** of s to turn it into a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/shortest-palindrome">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Shortest Palindrome (LeetCode 214) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Shortest Palindrome, animated step by step with C++, Java and Python code. Add the fewest characters possible to the **front** of s to turn it into a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/shortest-palindrome">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Shortest Palindrome (LeetCode 214)","description":"Shortest Palindrome, animated step by step with C++, Java and Python code. Add the fewest characters possible to the **front** of s to turn it into a…","url":"https://www.siddharthsaini.com/dsa-visual/p/shortest-palindrome","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 18 : Strings","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Shortest Palindrome","item":"https://www.siddharthsaini.com/dsa-visual/p/shortest-palindrome"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 18 : Strings</p>
+<h1>Shortest Palindrome</h1>
+<p>LeetCode 214 · Hard · Step 18 : Strings · Time O(n) · Space O(n)</p>
+<p>Add the fewest characters possible to the **front** of <code>s</code> to turn it into a palindrome.</p>
+<p>Example: <code>s = &quot;aacecaaa&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Join s, a separator &quot;#&quot;, and reversed s.</li><li>Run KMP's LPS table on the combined string.</li><li>The last LPS value is the longest palindrome already at the start of s. Prepend the reverse of what is left over.</li></ol>
+<p><strong>Remember:</strong> Build <code>t = s + &quot;#&quot; + reverse(s)</code> and compute KMP's LPS array. <code>lps[-1]</code> gives the longest prefix of <code>s</code> that matches a suffix of <code>reverse(s)</code> — i.e. the longest palindromic prefix!</p>
+<h2>C++ solution</h2>
+<pre><code>string shortestPalindrome(string s) {
+    if (s.empty()) return &quot;&quot;;
+    string rev(s.rbegin(), s.rend());
+    string t = s + &quot;#&quot; + rev;
+    vector&lt;int&gt; lps(t.size(), 0);
+    int j = 0;
+    for (size_t i = 1; i &lt; t.size(); i++) {
+        while (j &gt; 0 &amp;&amp; t[i] != t[j]) {
+            j = lps[j - 1];
+        }
+        if (t[i] == t[j]) {
+            j++;
+        }
+        lps[i] = j;
+    }
+    int cut = lps.back();
+    return rev.substr(0, s.size() - cut) + s;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public String shortestPalindrome(String s) {
+    if (s.isEmpty()) return &quot;&quot;;
+    String rev = new StringBuilder(s).reverse().toString();
+    String t = s + &quot;#&quot; + rev;
+    int[] lps = new int[t.length()];
+    int j = 0;
+    for (int i = 1; i &lt; t.length(); i++) {
+        while (j &gt; 0 &amp;&amp; t.charAt(i) != t.charAt(j)) {
+            j = lps[j - 1];
+        }
+        if (t.charAt(i) == t.charAt(j)) {
+            j++;
+        }
+        lps[i] = j;
+    }
+    int cut = lps[t.length() - 1];
+    return rev.substring(0, s.length() - cut) + s;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def shortestPalindrome(s):
+    if not s:
+        return &quot;&quot;
+    rev = s[::-1]
+    t = s + &quot;#&quot; + rev
+    lps = [0] * len(t)
+    j = 0
+    for i in range(1, len(t)):
+        while j &gt; 0 and t[i] != t[j]:
+            j = lps[j - 1]
+        if t[i] == t[j]:
+            j += 1
+        lps[i] = j
+    cut = lps[-1]
+    return rev[:len(s) - cut] + s</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Reverse and separate.</strong> Build <code>t = &quot;aacecaaa&quot; + &quot;#&quot; + &quot;aaacecaa&quot;</code>. The <code>#</code> keeps prefix matches inside <code>s</code>.</li>
+<li><strong>Compute KMP LPS table.</strong> Every <code>lps[i]</code> stores the longest proper prefix of <code>t[0..i]</code> that also ends at <code>i</code>.</li>
+<li><strong>Longest palindromic prefix = 7.</strong> <code>lps[-1] = 7</code> means &quot;aacecaa&quot; is already a palindrome!</li>
+<li><strong>Prepend missing reverse.</strong> Stick &quot;a&quot; in front of &quot;aacecaaa&quot; → **&quot;aaacecaaa&quot;**.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/repeated-string-match">Rabin Karp</a>. Next: <a href="/dsa-visual/p/longest-happy-prefix">Longest happy prefix</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Cheapest flights within k stops (LeetCode 787) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Cheapest flights within k stops, animated step by step with C++, Java and Python code. Given directed flights [from, to, price], find the cheapest price…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/cheapest-flights-within-k-stops">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Cheapest flights within k stops (LeetCode 787) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Cheapest flights within k stops, animated step by step with C++, Java and Python code. Given directed flights [from, to, price], find the cheapest price…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/cheapest-flights-within-k-stops">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Cheapest flights within k stops (LeetCode 787)","description":"Cheapest flights within k stops, animated step by step with C++, Java and Python code. Given directed flights [from, to, price], find the cheapest price…","url":"https://www.siddharthsaini.com/dsa-visual/p/cheapest-flights-within-k-stops","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Cheapest flights within k stops","item":"https://www.siddharthsaini.com/dsa-visual/p/cheapest-flights-within-k-stops"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Cheapest flights within k stops</h1>
+<p>LeetCode 787 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(k · E) · Space O(V)</p>
+<p>Given directed flights [from, to, price], find the cheapest price from src to dst with at most k stops, or −1 if impossible.</p>
+<p>Example: <code>n = 4, flights = [[0,1,100],[1,2,100],[2,0,100],[1,3,600],[2,3,200]], src = 0, dst = 3, k = 1</code></p>
+<h2>The easy way</h2>
+<ol><li>Start all cities at cost ∞, except src at 0.</li><li>Each round allows one more flight. Copy dist into nxt so a single round never chains two flights.</li><li>Try every flight using old dist[u] values, save improvements in nxt[v], then swap dist = nxt.</li><li>After k + 1 flights, return dist[dst] or −1 if still unreachable.</li></ol>
+<p><strong>Remember:</strong> Run k + 1 rounds of Bellman-Ford. Read from the previous round’s distances (dist) and write into a copy (nxt) so each round adds at most one flight.</p>
+<h2>C++ solution</h2>
+<pre><code>int findCheapestPrice(int n, vector&lt;vector&lt;int&gt;&gt;&amp; flights, int src, int dst, int k) {
+    vector&lt;int&gt; dist(n, INT_MAX);
+    dist[src] = 0;
+    for (int i = 0; i &lt;= k; i++) {
+        vector&lt;int&gt; nxt = dist;
+        for (auto&amp; f : flights) {
+            int u = f[0], v = f[1], w = f[2];
+            if (dist[u] != INT_MAX &amp;&amp; dist[u] + w &lt; nxt[v]) {
+                nxt[v] = dist[u] + w;
+            }
+        }
+        dist = move(nxt);
+    }
+    return dist[dst] == INT_MAX ? -1 : dist[dst];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
+    int[] dist = new int[n];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    for (int i = 0; i &lt;= k; i++) {
+        int[] nxt = dist.clone();
+        for (int[] f : flights) {
+            int u = f[0], v = f[1], w = f[2];
+            if (dist[u] != Integer.MAX_VALUE &amp;&amp; dist[u] + w &lt; nxt[v]) {
+                nxt[v] = dist[u] + w;
+            }
+        }
+        dist = nxt;
+    }
+    return dist[dst] == Integer.MAX_VALUE ? -1 : dist[dst];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findCheapestPrice(n, flights, src, dst, k):
+    dist = [inf] * n
+    dist[src] = 0
+    for _ in range(k + 1):
+        nxt = dist.copy()
+        for u, v, w in flights:
+            if dist[u] + w &lt; nxt[v]:
+                nxt[v] = dist[u] + w
+        dist = nxt
+    return -1 if dist[dst] == inf else dist[dst]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initial distances.</strong> src = 0, dst = 3, k = 1 (at most 2 flights). Only city 0 is reachable at cost 0.</li>
+<li><strong>Round 1 (≤1 flights).</strong> Read old dist, write nxt. Updated: 0→1 (100).</li>
+<li><strong>Round 2 (≤2 flights).</strong> Read old dist, write nxt. Updated: 1→2 (200), 1→3 (700).</li>
+<li><strong>Done within k = 1 stop.</strong> 0 → 1 → 3 costs 700. The cheaper 0 → 1 → 2 → 3 (400) needs 2 stops, so it is excluded.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/path-with-minimum-effort">Path with minimum effort</a>. Next: <a href="/dsa-visual/p/network-delay-time">Network Delay time</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

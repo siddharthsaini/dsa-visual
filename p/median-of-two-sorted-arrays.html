@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Median of 2 sorted arrays (LeetCode 4) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Median of 2 sorted arrays, animated step by step with C++, Java and Python code. Given two sorted arrays a and b, return the median of the merged sorted…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/median-of-two-sorted-arrays">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Median of 2 sorted arrays (LeetCode 4) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Median of 2 sorted arrays, animated step by step with C++, Java and Python code. Given two sorted arrays a and b, return the median of the merged sorted…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/median-of-two-sorted-arrays">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Median of 2 sorted arrays (LeetCode 4)","description":"Median of 2 sorted arrays, animated step by step with C++, Java and Python code. Given two sorted arrays a and b, return the median of the merged sorted…","url":"https://www.siddharthsaini.com/dsa-visual/p/median-of-two-sorted-arrays","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Median of 2 sorted arrays","item":"https://www.siddharthsaini.com/dsa-visual/p/median-of-two-sorted-arrays"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Median of 2 sorted arrays</h1>
+<p>LeetCode 4 · Hard · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log min(m, n)) · Space O(1)</p>
+<p>Given two sorted arrays <code>a</code> and <code>b</code>, return the median of the merged sorted array in O(log min(m, n)) time.</p>
+<p>Example: <code>a = [1, 3, 8, 9, 15], b = [7, 11, 18, 19, 21, 25]</code></p>
+<h2>The easy way</h2>
+<ol><li>Always search the shorter array <code>a</code>. Cutting <code>i</code> items from <code>a</code> forces <code>j = half - i</code> items from <code>b</code>.</li><li>Read the four border values (<code>l1, r1</code> and <code>l2, r2</code>), using <code>-∞</code> and <code>+∞</code> when a cut hits an edge.</li><li>When <code>l1 &lt;= r2</code> and <code>l2 &lt;= r1</code>, every left element is &lt;= every right element—read the median right off the borders.</li><li>If <code>l1 &gt; r2</code>, we took too many from <code>a</code> (<code>hi = i - 1</code>); otherwise take more (<code>lo = i + 1</code>).</li></ol>
+<p><strong>Remember:</strong> Binary search where to cut the shorter array so the combined left half holds <code>(m + n + 1) // 2</code> elements. A cut is valid when <code>l1 &lt;= r2</code> and <code>l2 &lt;= r1</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>double findMedianSortedArrays(const vector&lt;int&gt;&amp; a, const vector&lt;int&gt;&amp; b) {
+    if (a.size() &gt; b.size())
+        return findMedianSortedArrays(b, a);
+    int m = a.size(), n = b.size();
+    int half = (m + n + 1) / 2;
+    int lo = 0, hi = m;
+    while (lo &lt;= hi) {
+        int i = lo + (hi - lo) / 2;
+        int j = half - i;
+        int l1 = i &gt; 0 ? a[i - 1] : INT_MIN;
+        int r1 = i &lt; m ? a[i] : INT_MAX;
+        int l2 = j &gt; 0 ? b[j - 1] : INT_MIN;
+        int r2 = j &lt; n ? b[j] : INT_MAX;
+        if (l1 &lt;= r2 &amp;&amp; l2 &lt;= r1) {
+            if ((m + n) % 2 == 1)
+                return max(l1, l2);
+            return ((double)max(l1, l2) + min(r1, r2)) / 2.0;
+        }
+        if (l1 &gt; r2)
+            hi = i - 1;
+        else
+            lo = i + 1;
+    }
+    return 0.0;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>double findMedianSortedArrays(int[] a, int[] b) {
+    if (a.length &gt; b.length)
+        return findMedianSortedArrays(b, a);
+    int m = a.length, n = b.length;
+    int half = (m + n + 1) / 2;
+    int lo = 0, hi = m;
+    while (lo &lt;= hi) {
+        int i = (lo + hi) / 2;
+        int j = half - i;
+        int l1 = i &gt; 0 ? a[i - 1] : Integer.MIN_VALUE;
+        int r1 = i &lt; m ? a[i] : Integer.MAX_VALUE;
+        int l2 = j &gt; 0 ? b[j - 1] : Integer.MIN_VALUE;
+        int r2 = j &lt; n ? b[j] : Integer.MAX_VALUE;
+        if (l1 &lt;= r2 &amp;&amp; l2 &lt;= r1) {
+            if ((m + n) % 2 == 1)
+                return Math.max(l1, l2);
+            return (Math.max(l1, l2) + Math.min(r1, r2)) / 2.0;
+        }
+        if (l1 &gt; r2)
+            hi = i - 1;
+        else
+            lo = i + 1;
+    }
+    return 0.0;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findMedianSortedArrays(a, b):
+    if len(a) &gt; len(b):
+        a, b = b, a
+    m, n = len(a), len(b)
+    half = (m + n + 1) // 2
+    lo, hi = 0, m
+    while lo &lt;= hi:
+        i = (lo + hi) // 2
+        j = half - i
+        l1 = a[i - 1] if i &gt; 0 else -inf
+        r1 = a[i] if i &lt; m else inf
+        l2 = b[j - 1] if j &gt; 0 else -inf
+        r2 = b[j] if j &lt; n else inf
+        if l1 &lt;= r2 and l2 &lt;= r1:
+            if (m + n) % 2 == 1:
+                return max(l1, l2)
+            return (max(l1, l2) + min(r1, r2)) / 2
+        if l1 &gt; r2:
+            hi = i - 1
+        else:
+            lo = i + 1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Partition target.</strong> Total 11 items, so the left half holds 6 items. Binary search the cut i in a.</li>
+<li><strong>Cut i = 2, j = 4 crosses.</strong> l2=19 &gt; r1=8. Move cut right: lo = 3.</li>
+<li><strong>Valid cut: i = 4, j = 2.</strong> l1=9 &lt;= r2=18 and l2=11 &lt;= r1=15. Odd total, so median = max(9, 11) = 11.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/minimize-max-distance-to-gas-station">Minimize Max Distance to Gas Station</a>. Next: <a href="/dsa-visual/p/search-a-2d-matrix">Search in a 2 D matrix</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Zig Zag Traversal of Binary Tree (LeetCode 103) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Zig Zag Traversal of Binary Tree, animated step by step with C++, Java and Python code. Return level order values, alternating direction: left-to-right on…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/binary-tree-zigzag-level-order-traversal">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Zig Zag Traversal of Binary Tree (LeetCode 103) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Zig Zag Traversal of Binary Tree, animated step by step with C++, Java and Python code. Return level order values, alternating direction: left-to-right on…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/binary-tree-zigzag-level-order-traversal">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Zig Zag Traversal of Binary Tree (LeetCode 103)","description":"Zig Zag Traversal of Binary Tree, animated step by step with C++, Java and Python code. Return level order values, alternating direction: left-to-right on…","url":"https://www.siddharthsaini.com/dsa-visual/p/binary-tree-zigzag-level-order-traversal","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Zig Zag Traversal of Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/binary-tree-zigzag-level-order-traversal"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Zig Zag Traversal of Binary Tree</h1>
+<p>LeetCode 103 · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(width)</p>
+<p>Return level order values, alternating direction: left-to-right on level 0, right-to-left on level 1, and so on.</p>
+<p>Example: <code>root = [3, 9, 20, null, null, 15, 7]</code></p>
+<h2>The easy way</h2>
+<ol><li>Start a queue with the root and a switch rev = False.</li><li>Drain one whole level left to right, queueing children as usual.</li><li>If rev is on, reverse this level before saving it.</li><li>Flip the switch for the next level.</li></ol>
+<p><strong>Remember:</strong> Run normal BFS level by level, and flip each odd level before adding it to the answer.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; zigzagLevelOrder(TreeNode* root) {
+    vector&lt;vector&lt;int&gt;&gt; ans;
+    if (!root) return ans;
+    deque&lt;TreeNode*&gt; q; q.push_back(root);
+    bool rev = false;
+    while (!q.empty()) {
+        vector&lt;int&gt; level;
+        for (int i = (int)q.size(); i &gt; 0; i--) {
+            TreeNode* node = q.front(); q.pop_front();
+            level.push_back(node-&gt;val);
+            if (node-&gt;left) q.push_back(node-&gt;left);
+            if (node-&gt;right) q.push_back(node-&gt;right);
+        }
+        if (rev) reverse(level.begin(), level.end());
+        ans.push_back(level);
+        rev = !rev;
+    }
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;List&lt;Integer&gt;&gt; zigzagLevelOrder(TreeNode root) {
+    List&lt;List&lt;Integer&gt;&gt; ans = new ArrayList&lt;&gt;();
+    if (root == null) return ans;
+    Queue&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;(); q.add(root);
+    boolean rev = false;
+    while (!q.isEmpty()) {
+        List&lt;Integer&gt; level = new ArrayList&lt;&gt;();
+        for (int i = q.size(); i &gt; 0; i--) {
+            TreeNode node = q.poll();
+            level.add(node.val);
+            if (node.left != null) q.add(node.left);
+            if (node.right != null) q.add(node.right);
+        }
+        if (rev) Collections.reverse(level);
+        ans.add(level);
+        rev = !rev;
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def zigzagLevelOrder(root):
+    if not root: return []
+    ans, q, rev = [], deque([root]), False
+    while q:
+        level = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left: q.append(node.left)
+            if node.right: q.append(node.right)
+        ans.append(level[::-1] if rev else level)
+        rev = not rev
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Alternating BFS.</strong> Collect levels normally, reversing every other one.</li>
+<li><strong>Level 0 (L→R).</strong> rev=false, so save [3].</li>
+<li><strong>Level 1 (R→L).</strong> rev=true, so save [20, 9].</li>
+<li><strong>Level 2 (L→R).</strong> rev=false, so save [15, 7].</li>
+<li><strong>Zigzag complete.</strong> Finished alternating across all levels.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/same-tree">Check if two trees are identical or not</a>. Next: <a href="/dsa-visual/p/boundary-of-binary-tree">Boundary Traversal of Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

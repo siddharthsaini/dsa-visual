@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum path sum in Grid (LeetCode 64) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Minimum path sum in Grid, animated step by step with C++, Java and Python code. Each cell holds a non-negative cost. Move only right or down from top-left…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-path-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Minimum path sum in Grid (LeetCode 64) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Minimum path sum in Grid, animated step by step with C++, Java and Python code. Each cell holds a non-negative cost. Move only right or down from top-left…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-path-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum path sum in Grid (LeetCode 64)","description":"Minimum path sum in Grid, animated step by step with C++, Java and Python code. Each cell holds a non-negative cost. Move only right or down from top-left…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-path-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum path sum in Grid","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-path-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Minimum path sum in Grid</h1>
+<p>LeetCode 64 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(R · C) · Space O(R · C)</p>
+<p>Each cell holds a non-negative cost. Move only right or down from top-left to bottom-right with the smallest total sum.</p>
+<p>Example: <code>g = [[1, 3, 1], [1, 5, 1], [4, 2, 1]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Copy the starting cell cost into dp[0][0].</li><li>Fill the top row and left column with running sums, since there is only one way along the edges.</li><li>Each interior cell takes its own cost plus the smaller of the cell above or to the left.</li></ol>
+<p><strong>Remember:</strong> Top row cells can only come from the left; first column cells only from above. Every inner cell adds its cost to the cheaper of above or left.</p>
+<h2>C++ solution</h2>
+<pre><code>int minPathSum(vector&lt;vector&lt;int&gt;&gt;&amp; g) {
+    int R = g.size(), C = g[0].size();
+    vector&lt;vector&lt;int&gt;&gt; dp(R, vector&lt;int&gt;(C, 0));
+    dp[0][0] = g[0][0];
+    for (int c = 1; c &lt; C; c++) {
+        dp[0][c] = dp[0][c - 1] + g[0][c];
+    }
+    for (int r = 1; r &lt; R; r++) {
+        dp[r][0] = dp[r - 1][0] + g[r][0];
+    }
+    for (int r = 1; r &lt; R; r++) {
+        for (int c = 1; c &lt; C; c++) {
+            dp[r][c] = g[r][c] + min(dp[r - 1][c], dp[r][c - 1]);
+        }
+    }
+    return dp[R - 1][C - 1];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int minPathSum(int[][] g) {
+    int R = g.length, C = g[0].length;
+    int[][] dp = new int[R][C];
+    dp[0][0] = g[0][0];
+    for (int c = 1; c &lt; C; c++) {
+        dp[0][c] = dp[0][c - 1] + g[0][c];
+    }
+    for (int r = 1; r &lt; R; r++) {
+        dp[r][0] = dp[r - 1][0] + g[r][0];
+    }
+    for (int r = 1; r &lt; R; r++) {
+        for (int c = 1; c &lt; C; c++) {
+            dp[r][c] = g[r][c] + Math.min(dp[r - 1][c], dp[r][c - 1]);
+        }
+    }
+    return dp[R - 1][C - 1];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minPathSum(g):
+    R, C = len(g), len(g[0])
+    dp = [[0] * C for _ in range(R)]
+    dp[0][0] = g[0][0]
+    for c in range(1, C):
+        dp[0][c] = dp[0][c - 1] + g[0][c]
+    for r in range(1, R):
+        dp[r][0] = dp[r - 1][0] + g[r][0]
+    for r in range(1, R):
+        for c in range(1, C):
+            dp[r][c] = g[r][c] + min(dp[r - 1][c], dp[r][c - 1])
+    return dp[R - 1][C - 1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Cost grid.</strong> Seed <code>dp[0][0] = 1</code>. We want the cheapest route to <code>(2, 2)</code>.</li>
+<li><strong>Border prefix sums.</strong> Top row and left column only have one incoming direction.</li>
+<li><strong>Cell (1, 1).</strong> Cost 5 + min(above 4, left 2) = 7.</li>
+<li><strong>Cell (1, 2).</strong> Cost 1 + min(above 5, left 7) = 6.</li>
+<li><strong>Cell (2, 1).</strong> Cost 2 + min(above 7, left 6) = 8.</li>
+<li><strong>Cell (2, 2).</strong> Cost 1 + min(above 6, left 8) = 7.</li>
+<li><strong>Minimum total.</strong> Cheapest path sums to 7 (1 → 3 → 1 → 1 → 1).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/unique-paths-ii">Grid Unique Paths 2</a>. Next: <a href="/dsa-visual/p/triangle">Minimum path sum in Triangular Grid</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

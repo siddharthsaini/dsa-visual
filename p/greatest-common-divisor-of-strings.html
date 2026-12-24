@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Greatest Common Divisor of Strings (LeetCode 1071) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Greatest Common Divisor of Strings, animated step by step with Java and Python code. Find the longest piece of text that, repeated some number of times…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/greatest-common-divisor-of-strings">
+  <meta name="description" content="Greatest Common Divisor of Strings, animated step by step with C++, Java and Python code. Find the longest piece of text that, repeated some number of…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/greatest-common-divisor-of-strings">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Greatest Common Divisor of Strings (LeetCode 1071) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Greatest Common Divisor of Strings, animated step by step with Java and Python code. Find the longest piece of text that, repeated some number of times…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/greatest-common-divisor-of-strings">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Greatest Common Divisor of Strings, animated step by step with C++, Java and Python code. Find the longest piece of text that, repeated some number of…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/greatest-common-divisor-of-strings">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Greatest Common Divisor of Strings (LeetCode 1071)","description":"Greatest Common Divisor of Strings, animated step by step with Java and Python code. Find the longest piece of text that, repeated some number of times…","url":"https://www.leet-visual.app/p/greatest-common-divisor-of-strings","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Greatest Common Divisor of Strings","item":"https://www.leet-visual.app/p/greatest-common-divisor-of-strings"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Greatest Common Divisor of Strings (LeetCode 1071)","description":"Greatest Common Divisor of Strings, animated step by step with C++, Java and Python code. Find the longest piece of text that, repeated some number of…","url":"https://www.siddharthsaini.com/dsa-visual/p/greatest-common-divisor-of-strings","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Array / String","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Greatest Common Divisor of Strings","item":"https://www.siddharthsaini.com/dsa-visual/p/greatest-common-divisor-of-strings"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Array / String</p>
+<p><a href="/dsa-visual/">All problems</a> / Array / String</p>
 <h1>Greatest Common Divisor of Strings</h1>
 <p>LeetCode 1071 · Easy · Array / String · Time O(n + m) · Space O(n + m)</p>
 <p>Find the longest piece of text that, repeated some number of times, builds both strings exactly.</p>
@@ -42,6 +42,14 @@
 <h2>The easy way</h2>
 <ol><li>Glue the words both ways round. If the results differ, no shared block exists.</li><li>Otherwise find the biggest number that divides both lengths.</li><li>Cut that many letters from the front. That is the block.</li></ol>
 <p><strong>Remember:</strong> If a shared building block exists, then s + t and t + s are the same text. Its length is the gcd of the two lengths.</p>
+<h2>C++ solution</h2>
+<pre><code>string gcdOfStrings(string s, string t) {
+    if (s + t != t + s) {
+        return &quot;&quot;;
+    }
+    size_t g = gcd(s.size(), t.size());
+    return s.substr(0, g);
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public String gcdOfStrings(String s, String t) {
     if (!(s + t).equals(t + s)) {
@@ -67,12 +75,9 @@ private int gcd(int a, int b) {
 <li><strong>Euclid step.</strong> 6 mod 4 = 2. Keep the smaller number and the remainder.</li>
 <li><strong>Euclid step.</strong> 4 mod 2 = 0. Keep the smaller number and the remainder.</li>
 <li><strong>Cut the block.</strong> The gcd is 2, so the first 2 letters of <code>s</code> are the answer: &quot;AB&quot;.</li></ol>
-<p>Previous: <a href="/p/merge-strings-alternately">Merge Strings Alternately</a>. Next: <a href="/p/kids-with-the-greatest-number-of-candies">Kids With the Greatest Number of Candies</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/merge-strings-alternately">Merge Strings Alternately</a>. Next: <a href="/dsa-visual/p/kids-with-the-greatest-number-of-candies">Kids With the Greatest Number of Candies</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

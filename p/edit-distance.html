@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Edit Distance (LeetCode 72) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Edit Distance, animated step by step with Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/edit-distance">
+  <meta name="description" content="Edit Distance, animated step by step with C++, Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/edit-distance">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Edit Distance (LeetCode 72) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Edit Distance, animated step by step with Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/edit-distance">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Edit Distance, animated step by step with C++, Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/edit-distance">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Edit Distance (LeetCode 72)","description":"Edit Distance, animated step by step with Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…","url":"https://www.leet-visual.app/p/edit-distance","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Edit Distance","item":"https://www.leet-visual.app/p/edit-distance"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Edit Distance (LeetCode 72)","description":"Edit Distance, animated step by step with C++, Java and Python code. Turn one word into another using the fewest single-letter insertions, deletions and…","url":"https://www.siddharthsaini.com/dsa-visual/p/edit-distance","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Edit Distance","item":"https://www.siddharthsaini.com/dsa-visual/p/edit-distance"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / DP · Multidimensional</p>
+<p><a href="/dsa-visual/">All problems</a> / DP · Multidimensional</p>
 <h1>Edit Distance</h1>
 <p>LeetCode 72 · Medium · DP · Multidimensional · Time O(n · m) · Space O(n · m)</p>
 <p>Turn one word into another using the fewest single-letter insertions, deletions and replacements.</p>
@@ -42,6 +42,23 @@
 <h2>The easy way</h2>
 <ol><li>Make a table. The edges mean &quot;delete all&quot; or &quot;insert all&quot;.</li><li>Letters match? Free: copy the diagonal.</li><li>Different? Take the smallest neighbour and add 1.</li><li>The last cell is the answer.</li></ol>
 <p><strong>Remember:</strong> Look at the last letters of two prefixes. If equal, they cost nothing. Otherwise pay 1 and take the cheapest of the three neighbours: delete (above), insert (left) or replace (diagonal).</p>
+<h2>C++ solution</h2>
+<pre><code>int minDistance(string a, string b) {
+    int m = a.size(), n = b.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(m + 1, vector&lt;int&gt;(n + 1, 0));
+    for (int i = 0; i &lt;= m; i++) dp[i][0] = i;
+    for (int j = 0; j &lt;= n; j++) dp[0][j] = j;
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (a[i - 1] == b[j - 1]) {
+                dp[i][j] = dp[i - 1][j - 1];
+            } else {
+                dp[i][j] = 1 + min({dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]});
+            }
+        }
+    }
+    return dp[m][n];
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int minDistance(String a, String b) {
     int[][] dp = new int[a.length() + 1][b.length() + 1];
@@ -89,12 +106,9 @@
 <li><strong>&quot;e&quot; vs &quot;o&quot;.</strong> Different. Cheapest neighbour is 3 (replace), plus 1 = 4.</li>
 <li><strong>&quot;e&quot; vs &quot;s&quot;.</strong> Different. Cheapest neighbour is 2 (delete), plus 1 = 3.</li>
 <li><strong>Last cell.</strong> &quot;horse&quot; becomes &quot;ros&quot; in 3 edits.</li></ol>
-<p>Previous: <a href="/p/best-time-to-buy-and-sell-stock-with-transaction-fee">Best Time to Buy and Sell Stock with Transaction Fee</a>. Next: <a href="/p/counting-bits">Counting Bits</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/best-time-to-buy-and-sell-stock-with-transaction-fee">Best Time to Buy and Sell Stock with Transaction Fee</a>. Next: <a href="/dsa-visual/p/counting-bits">Counting Bits</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

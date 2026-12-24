@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Palindrome Partitioning (LeetCode 131) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Palindrome Partitioning, animated step by step with C++, Java and Python code. Split string s into substrings so that every piece is a palindrome. Return…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/palindrome-partitioning">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Palindrome Partitioning (LeetCode 131) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Palindrome Partitioning, animated step by step with C++, Java and Python code. Split string s into substrings so that every piece is a palindrome. Return…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/palindrome-partitioning">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Palindrome Partitioning (LeetCode 131)","description":"Palindrome Partitioning, animated step by step with C++, Java and Python code. Split string s into substrings so that every piece is a palindrome. Return…","url":"https://www.siddharthsaini.com/dsa-visual/p/palindrome-partitioning","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Palindrome Partitioning","item":"https://www.siddharthsaini.com/dsa-visual/p/palindrome-partitioning"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Palindrome Partitioning</h1>
+<p>LeetCode 131 · Medium · Step 7 : Recursion [PatternWise] · Time O(n · 2ⁿ) · Space O(n)</p>
+<p>Split string s into substrings so that every piece is a palindrome. Return all possible palindrome partitionings.</p>
+<p>Example: <code>s = &quot;aab&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>If start reaches the end of s, every piece was a palindrome — save path.</li><li>Try every slice starting at start and check whether it reads the same backwards.</li><li>Accept the palindrome slice, recurse from end, then pop to try longer cuts.</li></ol>
+<p><strong>Remember:</strong> From index start, try every ending index end. If s[start:end] is a palindrome, push it onto path and recursively partition from end onward.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    vector&lt;vector&lt;string&gt;&gt; partition(string s) {
+        vector&lt;vector&lt;string&gt;&gt; ans;
+        vector&lt;string&gt; path;
+        bt(0, s, path, ans);
+        return ans;
+    }
+private:
+    void bt(int start, const string&amp; s, vector&lt;string&gt;&amp; path, vector&lt;vector&lt;string&gt;&gt;&amp; ans) {
+        if (start == static_cast&lt;int&gt;(s.size())) {
+            ans.push_back(path);
+            return;
+        }
+        for (int end = start + 1; end &lt;= static_cast&lt;int&gt;(s.size()); end++) {
+            string part = s.substr(start, end - start);
+            if (isPal(part)) {
+                path.push_back(part);
+                bt(end, s, path, ans);
+                path.pop_back();
+            }
+        }
+    }
+    bool isPal(const string&amp; t) {
+        int l = 0, r = static_cast&lt;int&gt;(t.size()) - 1;
+        while (l &lt; r) if (t[l++] != t[r--]) return false;
+        return true;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public List&lt;List&lt;String&gt;&gt; partition(String s) {
+        List&lt;List&lt;String&gt;&gt; ans = new ArrayList&lt;&gt;();
+        List&lt;String&gt; path = new ArrayList&lt;&gt;();
+        bt(0, s, path, ans);
+        return ans;
+    }
+    void bt(int start, String s, List&lt;String&gt; path, List&lt;List&lt;String&gt;&gt; ans) {
+        if (start == s.length()) {
+            ans.add(new ArrayList&lt;&gt;(path));
+            return;
+        }
+        for (int end = start + 1; end &lt;= s.length(); end++) {
+            String part = s.substring(start, end);
+            if (isPal(part)) {
+                path.add(part);
+                bt(end, s, path, ans);
+                path.remove(path.size() - 1);
+            }
+        }
+    }
+    boolean isPal(String t) {
+        int l = 0, r = t.length() - 1;
+        while (l &lt; r) if (t.charAt(l++) != t.charAt(r--)) return false;
+        return true;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def partition(s):
+    ans = []
+    path = []
+    def bt(start):
+        if start == len(s):
+            ans.append(path[:])
+            return
+        for end in range(start + 1, len(s) + 1):
+            part = s[start:end]
+            if part == part[::-1]:
+                path.append(part)
+                bt(end)
+                path.pop()
+    bt(0)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Partition &quot;aab&quot;.</strong> Try every prefix slice from start; continue only if it is a palindrome.</li>
+<li><strong>Keep &quot;a&quot;.</strong> &quot;a&quot; is a palindrome. Recurse from index 1.</li>
+<li><strong>Keep &quot;a&quot;.</strong> &quot;a&quot; is a palindrome. Recurse from index 2.</li>
+<li><strong>Keep &quot;b&quot;.</strong> &quot;b&quot; is a palindrome. Recurse from index 3.</li>
+<li><strong>Saved &quot;a | a | b&quot;.</strong> Reached end of string. Append this partition.</li>
+<li><strong>Reject &quot;ab&quot;.</strong> &quot;ab&quot; is not a palindrome. Skip this cut.</li>
+<li><strong>Keep &quot;aa&quot;.</strong> &quot;aa&quot; is a palindrome. Recurse from index 2.</li>
+<li><strong>Keep &quot;b&quot;.</strong> &quot;b&quot; is a palindrome. Recurse from index 3.</li>
+<li><strong>Saved &quot;aa | b&quot;.</strong> Reached end of string. Append this partition.</li>
+<li><strong>Reject &quot;aab&quot;.</strong> &quot;aab&quot; is not a palindrome. Skip this cut.</li>
+<li><strong>All partitions found.</strong> Two valid palindrome partitions: [&quot;a&quot;,&quot;a&quot;,&quot;b&quot;] and [&quot;aa&quot;,&quot;b&quot;].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/subsets-ii">Subset Sum-II</a>. Next: <a href="/dsa-visual/p/word-search">Word Search</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

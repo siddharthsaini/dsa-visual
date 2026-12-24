@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Roman Number to Integer and vice versa (LeetCode 13) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Roman Number to Integer and vice versa, animated step by step with C++, Java and Python code. Convert a Roman numeral string (like &quot;MCMXCIV&quot;) into its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/roman-to-integer">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Roman Number to Integer and vice versa (LeetCode 13) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Roman Number to Integer and vice versa, animated step by step with C++, Java and Python code. Convert a Roman numeral string (like &quot;MCMXCIV&quot;) into its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/roman-to-integer">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Roman Number to Integer and vice versa (LeetCode 13)","description":"Roman Number to Integer and vice versa, animated step by step with C++, Java and Python code. Convert a Roman numeral string (like \"MCMXCIV\") into its…","url":"https://www.siddharthsaini.com/dsa-visual/p/roman-to-integer","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 5 : Strings [Basic and Medium]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Roman Number to Integer and vice versa","item":"https://www.siddharthsaini.com/dsa-visual/p/roman-to-integer"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 5 : Strings [Basic and Medium]</p>
+<h1>Roman Number to Integer and vice versa</h1>
+<p>LeetCode 13 · Easy · Step 5 : Strings [Basic and Medium] · Time O(n) · Space O(1)</p>
+<p>Convert a Roman numeral string (like <code>&quot;MCMXCIV&quot;</code>) into its integer value.</p>
+<p>Example: <code>s = &quot;MCMXCIV&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Store the value of each Roman letter and start total at 0.</li><li>If the next letter is worth more, this one is part of a subtractive pair (like IV or CM): subtract it.</li><li>Otherwise add it. At the end, total is the integer value.</li></ol>
+<p><strong>Remember:</strong> If a symbol is smaller than the symbol immediately to its right (like <code>I</code> before <code>V</code>, or <code>C</code> before <code>M</code>), subtract it; otherwise add it.</p>
+<h2>C++ solution</h2>
+<pre><code>int romanToInt(string s) {
+    unordered_map&lt;char, int&gt; val = {{'I', 1}, {'V', 5}, {'X', 10}, {'L', 50}, {'C', 100}, {'D', 500}, {'M', 1000}};
+    int total = 0;
+    for (size_t i = 0; i &lt; s.size(); i++) {
+        if (i + 1 &lt; s.size() &amp;&amp; val[s[i]] &lt; val[s[i + 1]]) {
+            total -= val[s[i]];
+        } else {
+            total += val[s[i]];
+        }
+    }
+    return total;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int romanToInt(String s) {
+    Map&lt;Character, Integer&gt; val = Map.of('I', 1, 'V', 5, 'X', 10, 'L', 50, 'C', 100, 'D', 500, 'M', 1000);
+    int total = 0;
+    for (int i = 0; i &lt; s.length(); i++) {
+        if (i + 1 &lt; s.length() &amp;&amp; val.get(s.charAt(i)) &lt; val.get(s.charAt(i + 1))) {
+            total -= val.get(s.charAt(i));
+        } else {
+            total += val.get(s.charAt(i));
+        }
+    }
+    return total;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def romanToInt(s):
+    val = {&quot;I&quot;: 1, &quot;V&quot;: 5, &quot;X&quot;: 10, &quot;L&quot;: 50, &quot;C&quot;: 100, &quot;D&quot;: 500, &quot;M&quot;: 1000}
+    total = 0
+    for i in range(len(s)):
+        if i + 1 &lt; len(s) and val[s[i]] &lt; val[s[i + 1]]:
+            total -= val[s[i]]
+        else:
+            total += val[s[i]]
+    return total</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Roman numeral.</strong> Whenever a symbol is smaller than the one to its right, subtract it. Otherwise add it.</li>
+<li><strong>+1000 (M).</strong> Add 1000 for &quot;M&quot;. Total = 1000.</li>
+<li><strong>−100 (C before M).</strong> C (100) &lt; M (1000), so subtract 100. Total = 900.</li>
+<li><strong>+1000 (M).</strong> Add 1000 for &quot;M&quot;. Total = 1900.</li>
+<li><strong>−10 (X before C).</strong> X (10) &lt; C (100), so subtract 10. Total = 1890.</li>
+<li><strong>+100 (C).</strong> Add 100 for &quot;C&quot;. Total = 1990.</li>
+<li><strong>−1 (I before V).</strong> I (1) &lt; V (5), so subtract 1. Total = 1989.</li>
+<li><strong>+5 (V).</strong> Add 5 for &quot;V&quot;. Total = 1994.</li>
+<li><strong>Converted!.</strong> &quot;MCMXCIV&quot; = 1994.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/maximum-nesting-depth-of-the-parentheses">Maximum Nesting Depth of Paranthesis</a>. Next: <a href="/dsa-visual/p/string-to-integer-atoi">Implement Atoi</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

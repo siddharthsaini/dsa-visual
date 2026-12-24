@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Sudoko Solver (LeetCode 37) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Sudoko Solver, animated step by step with C++, Java and Python code. Fill every empty &quot;.&quot; cell in a 9 × 9 Sudoku board so each row, column, and 3 × 3 box…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/sudoku-solver">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Sudoko Solver (LeetCode 37) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Sudoko Solver, animated step by step with C++, Java and Python code. Fill every empty &quot;.&quot; cell in a 9 × 9 Sudoku board so each row, column, and 3 × 3 box…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/sudoku-solver">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sudoko Solver (LeetCode 37)","description":"Sudoko Solver, animated step by step with C++, Java and Python code. Fill every empty \".\" cell in a 9 × 9 Sudoku board so each row, column, and 3 × 3 box…","url":"https://www.siddharthsaini.com/dsa-visual/p/sudoku-solver","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Sudoko Solver","item":"https://www.siddharthsaini.com/dsa-visual/p/sudoku-solver"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Sudoko Solver</h1>
+<p>LeetCode 37 · Hard · Step 7 : Recursion [PatternWise] · Time O(9^E) · Space O(E)</p>
+<p>Fill every empty &quot;.&quot; cell in a 9 × 9 Sudoku board so each row, column, and 3 × 3 box contains the digits 1–9 once.</p>
+<p>Example: <code>9×9 board with 5 empty cells (&quot;.&quot;)</code></p>
+<h2>The easy way</h2>
+<ol><li>Scan once to record empty cells and fill the used-digit sets for rows, columns, and 3×3 boxes.</li><li>At empty[idx], skip any digit 1–9 already present in its row, column, or box.</li><li>Place the digit, recurse; if that leads to a dead end, erase it and try the next digit.</li></ol>
+<p><strong>Remember:</strong> Collect the empty coordinates once and track used digits per row, column, and 3×3 box in sets. For each empty cell, try digits 1–9 that are free; recurse and undo if a later cell gets stuck.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    void solveSudoku(vector&lt;vector&lt;char&gt;&gt;&amp; board) {
+        array&lt;unordered_set&lt;char&gt;, 9&gt; rows;
+        array&lt;unordered_set&lt;char&gt;, 9&gt; cols;
+        array&lt;unordered_set&lt;char&gt;, 9&gt; boxes;
+        vector&lt;pair&lt;int, int&gt;&gt; empty;
+        for (int r = 0; r &lt; 9; r++) {
+            for (int c = 0; c &lt; 9; c++) {
+                if (board[r][c] == '.') empty.emplace_back(r, c);
+                else {
+                    char ch = board[r][c];
+                    rows[r].insert(ch);
+                    cols[c].insert(ch);
+                    boxes[(r / 3) * 3 + c / 3].insert(ch);
+                }
+            }
+        }
+        bt(0, board, empty, rows, cols, boxes);
+    }
+private:
+    bool bt(int idx, vector&lt;vector&lt;char&gt;&gt;&amp; board, vector&lt;pair&lt;int, int&gt;&gt;&amp; empty, array&lt;unordered_set&lt;char&gt;, 9&gt;&amp; rows, array&lt;unordered_set&lt;char&gt;, 9&gt;&amp; cols, array&lt;unordered_set&lt;char&gt;, 9&gt;&amp; boxes) {
+        if (idx == static_cast&lt;int&gt;(empty.size()))
+            return true;
+        auto [r, c] = empty[idx];
+        int b = (r / 3) * 3 + c / 3;
+        for (char d = '1'; d &lt;= '9'; d++) {
+            if (rows[r].count(d) || cols[c].count(d) || boxes[b].count(d))
+                continue;
+            board[r][c] = d;
+            rows[r].insert(d);
+            cols[c].insert(d);
+            boxes[b].insert(d);
+            if (bt(idx + 1, board, empty, rows, cols, boxes))
+                return true;
+            board[r][c] = '.';
+            rows[r].erase(d);
+            cols[c].erase(d);
+            boxes[b].erase(d);
+        }
+        return false;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public char[][] solveSudoku(char[][] board) {
+        Set&lt;Character&gt;[] rows = new HashSet[9];
+        Set&lt;Character&gt;[] cols = new HashSet[9];
+        Set&lt;Character&gt;[] boxes = new HashSet[9];
+        for (int i = 0; i &lt; 9; i++) { rows[i] = new HashSet&lt;&gt;(); cols[i] = new HashSet&lt;&gt;(); boxes[i] = new HashSet&lt;&gt;(); }
+        List&lt;int[]&gt; empty = new ArrayList&lt;&gt;();
+        for (int r = 0; r &lt; 9; r++) {
+            for (int c = 0; c &lt; 9; c++) {
+                if (board[r][c] == '.') empty.add(new int[]{r, c});
+                else {
+                    char ch = board[r][c];
+                    rows[r].add(ch);
+                    cols[c].add(ch);
+                    boxes[(r / 3) * 3 + c / 3].add(ch);
+                }
+            }
+        }
+        bt(0, board, empty, rows, cols, boxes);
+        return board;
+    }
+    boolean bt(int idx, char[][] board, List&lt;int[]&gt; empty, Set&lt;Character&gt;[] rows, Set&lt;Character&gt;[] cols, Set&lt;Character&gt;[] boxes) {
+        if (idx == empty.size())
+            return true;
+        int r = empty.get(idx)[0], c = empty.get(idx)[1];
+        int b = (r / 3) * 3 + c / 3;
+        for (char d = '1'; d &lt;= '9'; d++) {
+            if (rows[r].contains(d) || cols[c].contains(d) || boxes[b].contains(d))
+                continue;
+            board[r][c] = d;
+            rows[r].add(d);
+            cols[c].add(d);
+            boxes[b].add(d);
+            if (bt(idx + 1, board, empty, rows, cols, boxes))
+                return true;
+            board[r][c] = '.';
+            rows[r].remove(d);
+            cols[c].remove(d);
+            boxes[b].remove(d);
+        }
+        return false;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def solveSudoku(board):
+    rows = [set() for _ in range(9)]
+    cols = [set() for _ in range(9)]
+    boxes = [set() for _ in range(9)]
+    empty = []
+    for r in range(9):
+        for c in range(9):
+            if board[r][c] == &quot;.&quot;:
+                empty.append((r, c))
+            else:
+                ch = board[r][c]
+                rows[r].add(ch)
+                cols[c].add(ch)
+                boxes[(r // 3) * 3 + c // 3].add(ch)
+    def bt(idx):
+        if idx == len(empty):
+            return True
+        r, c = empty[idx]
+        b = (r // 3) * 3 + c // 3
+        for d in &quot;123456789&quot;:
+            if d in rows[r] or d in cols[c] or d in boxes[b]:
+                continue
+            board[r][c] = d
+            rows[r].add(d)
+            cols[c].add(d)
+            boxes[b].add(d)
+            if bt(idx + 1):
+                return True
+            board[r][c] = &quot;.&quot;
+            rows[r].remove(d)
+            cols[c].remove(d)
+            boxes[b].remove(d)
+        return False
+    bt(0)
+    return board</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>5 empty cells to fill.</strong> Each &quot;.&quot; needs a digit free in its row, column, and 3×3 box.</li>
+<li><strong>Place 1 at (0, 7).</strong> Only &quot;1&quot; fits row 0, col 7, and box 2.</li>
+<li><strong>Dead-end guess at (6, 0).</strong> Trying &quot;3&quot; at (6, 0), &quot;9&quot; at (6, 4), and &quot;7&quot; at (7, 2) leaves NO legal digit for (8, 0)!</li>
+<li><strong>Backtrack and erase.</strong> Reset dead-end guesses back to &quot;.&quot; and try the next candidate at (6, 0).</li>
+<li><strong>Sudoku solved!.</strong> Trying &quot;9&quot; at (6, 0) fills (6, 4)=3, (7, 2)=7, (8, 0)=3 cleanly → return True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/word-break">Word Break</a>. Next: <a href="/dsa-visual/p/expression-add-operators">Expression Add Operators</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

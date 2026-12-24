@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Distinct Subsequences (LeetCode 115) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Distinct Subsequences, animated step by step with C++, Java and Python code. Count the number of distinct subsequences of s that equal t.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/distinct-subsequences">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Distinct Subsequences (LeetCode 115) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Distinct Subsequences, animated step by step with C++, Java and Python code. Count the number of distinct subsequences of s that equal t.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/distinct-subsequences">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Distinct Subsequences (LeetCode 115)","description":"Distinct Subsequences, animated step by step with C++, Java and Python code. Count the number of distinct subsequences of s that equal t.","url":"https://www.siddharthsaini.com/dsa-visual/p/distinct-subsequences","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Distinct Subsequences","item":"https://www.siddharthsaini.com/dsa-visual/p/distinct-subsequences"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Distinct Subsequences</h1>
+<p>LeetCode 115 · Hard · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(|t| · |s|) · Space O(|t| · |s|)</p>
+<p>Count the number of distinct subsequences of s that equal t.</p>
+<p>Example: <code>s = &quot;babgbag&quot;, t = &quot;bag&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Row 0 is all 1s because there is exactly one way to build an empty target string: delete everything.</li><li>Always carry over the count from skipping s[j − 1]. If letters match, also add the diagonal (using both letters).</li><li>Return dp[n][m], the count using both full strings.</li></ol>
+<p><strong>Remember:</strong> dp[i][j] counts ways to form t[:i] from s[:j]. An empty target is always formed in 1 way. You may always skip s[j − 1]; if it matches t[i − 1], also add dp[i − 1][j − 1].</p>
+<h2>C++ solution</h2>
+<pre><code>int numDistinct(string s, string t) {
+    int m = s.size(), n = t.size();
+    vector&lt;vector&lt;unsigned long long&gt;&gt; dp(n + 1, vector&lt;unsigned long long&gt;(m + 1, 0));
+    for (int j = 0; j &lt;= m; j++) {
+        dp[0][j] = 1;
+    }
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= m; j++) {
+            dp[i][j] = dp[i][j - 1];
+            if (t[i - 1] == s[j - 1]) {
+                dp[i][j] += dp[i - 1][j - 1];
+            }
+        }
+    }
+    return (int)dp[n][m];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int numDistinct(String s, String t) {
+    int m = s.length(), n = t.length();
+    int[][] dp = new int[n + 1][m + 1];
+    for (int j = 0; j &lt;= m; j++) {
+        dp[0][j] = 1;
+    }
+    for (int i = 1; i &lt;= n; i++) {
+        for (int j = 1; j &lt;= m; j++) {
+            dp[i][j] = dp[i][j - 1];
+            if (t.charAt(i - 1) == s.charAt(j - 1)) {
+                dp[i][j] += dp[i - 1][j - 1];
+            }
+        }
+    }
+    return dp[n][m];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def numDistinct(s, t):
+    m, n = len(s), len(t)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for j in range(m + 1):
+        dp[0][j] = 1
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            dp[i][j] = dp[i][j - 1]
+            if t[i - 1] == s[j - 1]:
+                dp[i][j] += dp[i - 1][j - 1]
+    return dp[n][m]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty target base case.</strong> Row 0 is all 1s: skipping every letter of s always gives ∅.</li>
+<li><strong>Match &quot;b&quot; at (1, 1).</strong> Skip (0) + match diagonal (1) = 1.</li>
+<li><strong>Match &quot;b&quot; at (1, 3).</strong> Skip (1) + match diagonal (1) = 2.</li>
+<li><strong>Match &quot;b&quot; at (1, 5).</strong> Skip (2) + match diagonal (1) = 3.</li>
+<li><strong>Finished target &quot;b&quot;.</strong> Row 1: [0, 1, 1, 2, 2, 3, 3, 3].</li>
+<li><strong>Match &quot;a&quot; at (2, 2).</strong> Skip (0) + match diagonal (1) = 1.</li>
+<li><strong>Match &quot;a&quot; at (2, 6).</strong> Skip (1) + match diagonal (3) = 4.</li>
+<li><strong>Finished target &quot;ba&quot;.</strong> Row 2: [0, 0, 1, 1, 1, 1, 4, 4].</li>
+<li><strong>Match &quot;g&quot; at (3, 4).</strong> Skip (0) + match diagonal (1) = 1.</li>
+<li><strong>Match &quot;g&quot; at (3, 7).</strong> Skip (1) + match diagonal (4) = 5.</li>
+<li><strong>Finished target &quot;bag&quot;.</strong> Row 3: [0, 0, 0, 0, 1, 1, 1, 5].</li>
+<li><strong>Distinct ways found.</strong> &quot;bag&quot; appears 5 times as a subsequence of &quot;babgbag&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/shortest-common-supersequence">Shortest Common Supersequence</a>. Next: <a href="/dsa-visual/p/wildcard-matching">Wildcard Matching</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

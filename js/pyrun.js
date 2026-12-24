@@ -30,7 +30,7 @@ export const listOf = (a) => a.reduceRight((next, val) => new Obj(null, { val, n
 export const treeOf = (a) => { const at = (i) => (a[i] == null ? null : new Obj(null, { val: a[i], left: at(2 * i + 1), right: at(2 * i + 2) })); return at(0); };
 
 // ---------- reading the program ----------
-const TOK = /\s*(?:(\d+)|("[^"]*")|([A-Za-z_]\w*)|(\*\*|\/\/=?|>>=?|<<|[<>=!+\-*/^&|%]=|[-+*/%&|^<>=()[\]{}:,.;]))/y;
+const TOK = /\s*(?:(\d+(?:\.\d+)?)|("[^"]*"|'[^']*')|([A-Za-z_]\w*)|(\*\*|\/\/=?|>>=?|<<=?|[<>=!+\-*/^&|%]=|[-+*/%&|^<>=()[\]{}:,.;]))/y;
 function lex(src) {
   const out = [], ind = [0]; let deep = 0;
   src.split('\n').forEach((text, i) => {
@@ -54,7 +54,7 @@ function lex(src) {
   return out;
 }
 
-const WORDS = new Set(['if', 'else', 'elif', 'for', 'in', 'not', 'and', 'or', 'is', 'lambda', 'return', 'while', 'def', 'class', 'break', 'nonlocal']);
+const WORDS = new Set(['if', 'else', 'elif', 'for', 'in', 'not', 'and', 'or', 'is', 'lambda', 'return', 'while', 'def', 'class', 'break', 'continue', 'nonlocal', 'pass']);
 const BIN = [['|'], ['^'], ['&'], ['<<', '>>'], ['+', '-'], ['*', '/', '//', '%']];
 export function parse(src) {
   const T = lex(src); let i = 0;
@@ -74,10 +74,12 @@ export function parse(src) {
     const line = T[i].line;
     if (eat('return')) return { t: 'return', line, e: kind('nl') || is(';') ? null : exprs() };
     if (eat('break')) return { t: 'break', line };
+    if (eat('continue')) return { t: 'continue', line };
+    if (eat('pass')) return { t: 'pass', line };
     if (eat('nonlocal')) return { t: 'nonlocal', line, name: id() };
     const e = exprs();
     if (is('=')) { const to = [e]; while (eat('=')) to.push(exprs()); return { t: 'assign', line, e: to.pop(), to }; }
-    if (kind('op') && /^(\+|-|\*|\/\/|\^|>>|&|\|)=$/.test(T[i].v)) { const op = T[i++].v.slice(0, -1); return { t: 'aug', line, to: e, op, e: exprs() }; }
+    if (kind('op') && /^(\+|-|\*|\/|\/\/|%|>>|<<|\^|&|\|)=$/.test(T[i].v)) { const op = T[i++].v.slice(0, -1); return { t: 'aug', line, to: e, op, e: exprs() }; }
     return { t: 'expr', line, e };
   }
   function stmt() {
@@ -140,7 +142,7 @@ export function parse(src) {
       } else if (eat('[')) {
         const part = () => (is(':') || is(']') ? null : exprs());
         const a = part();
-        if (eat(':')) { const b = part(); need(']'); e = { t: 'slice', e, a, b }; } else { need(']'); e = { t: 'sub', e, i: a }; }
+        if (eat(':')) { const b = part(); const st = eat(':') ? part() : null; need(']'); e = { t: 'slice', e, a, b, st }; } else { need(']'); e = { t: 'sub', e, i: a }; }
       } else return e;
     }
   }
@@ -197,11 +199,15 @@ const LIB = {
   max: pick(1), min: pick(-1), sum: (a) => iter(a).reduce((x, y) => x + Number(y), 0),
   enumerate: (a) => iter(a).map((x, i) => tup([i, x])), zip: (...l) => { l = l.map(iter); return l.length ? Array.from({ length: Math.min(...l.map((x) => x.length)) }, (_, i) => tup(l.map((x) => x[i]))) : []; },
   sorted, list: (a = []) => iter(a), tuple: (a) => tup(iter(a)), set: (a = []) => setOf(iter(a)), deque: (a = []) => Deque.from(iter(a)),
-  Counter: counter, defaultdict: (f) => new Coll('dict', f), dict: () => new Coll('dict'), str: (x) => String(x), int: Number, bool: truthy,
+  Counter: counter, defaultdict: (f) => new Coll('dict', f), dict: () => new Coll('dict'), str: (x) => String(x), int: (x = 0) => Math.trunc(Number(x)), float: Number, bool: truthy,
+  abs: Math.abs, ord: (c) => c.charCodeAt(0), chr: (n) => String.fromCharCode(n), pow: (a, b, m) => (m === undefined ? a ** b : (() => { let r = 1; a %= m; while (b > 0) { if (b & 1) r = (r * a) % m; a = (a * a) % m; b >>= 1; } return r; })()),
+  reversed: (a) => [...iter(a)].reverse(), any: (a) => iter(a).some(truthy), all: (a) => iter(a).every(truthy),
+  divmod: (a, b) => tup([Math.floor(a / b), ((a % b) + b) % b]), bin: (n) => '0b' + (n >>> 0).toString(2), round: (x, d = 0) => Math.round(x * 10 ** d) / 10 ** d,
   bisect_left: (a, x) => { let l = 0, h = a.length; while (l < h) { const m = (l + h) >> 1; if (a[m] < x) l = m + 1; else h = m; } return l; },
+  bisect_right: (a, x) => { let l = 0, h = a.length; while (l < h) { const m = (l + h) >> 1; if (a[m] <= x) l = m + 1; else h = m; } return l; },
 };
 
-const BREAK = {}, LIMIT = 2500;
+const BREAK = {}, CONT = {}, LIMIT = 5000;
 // has(line): is this line there? on(event): called after every statement. Events:
 // { t: 'assign'|'expr'|'test'|'loop'|'call'|'return'|'end', line, env, ... }, touched = the list cells it used.
 export function machine(src, { has = () => true, on = () => {}, lib = {} } = {}) {
@@ -246,16 +252,32 @@ export function machine(src, { has = () => true, on = () => {}, lib = {} } = {})
     }
   };
   function method(o, name, e) { // calls such as nums.sort()
-    if (typeof o === 'string') return { split: (by) => (by ? o.split(by) : o.trim().split(/\s+/)), join: (l) => iter(l).join(o), isdigit: () => /^\d+$/.test(o) }[name];
+    if (typeof o === 'string') return {
+      split: (by) => (by ? o.split(by) : o.trim() ? o.trim().split(/\s+/) : []),
+      join: (l) => iter(l).join(o), isdigit: () => /^\d+$/.test(o), isalpha: () => /^[A-Za-z]+$/.test(o),
+      isalnum: () => /^[A-Za-z0-9]+$/.test(o), isspace: () => /^\s+$/.test(o),
+      lower: () => o.toLowerCase(), upper: () => o.toUpperCase(), strip: () => o.trim(),
+      startswith: (p) => o.startsWith(p), endswith: (p) => o.endsWith(p),
+      replace: (a, b) => o.split(a).join(b), find: (x) => o.indexOf(x),
+    }[name];
     if (Array.isArray(o)) return {
       append: (x) => { o.push(x); touched.push({ o, i: o.length - 1, w: true }); return null; },
-      pop: () => { if (!o.length) throw new PyErr('empty', text(e)); return o.pop(); },
+      extend: (x) => { for (const v of iter(x)) o.push(v); return null; },
+      insert: (i, x) => { o.splice(i, 0, x); return null; },
+      pop: (i) => { if (!o.length) throw new PyErr('empty', text(e)); return i === undefined ? o.pop() : o.splice(i, 1)[0]; },
       popleft: () => { if (!o.length) throw new PyErr('empty', text(e)); return o.shift(); },
       sort: (kw) => { o.splice(0, o.length, ...sorted(o, kw)); return null; }, reverse: () => { o.reverse(); return null; },
       count: (x) => o.filter((y) => same(x, y)).length,
+      index: (x) => o.findIndex((y) => same(x, y)),
+      remove: (x) => { const j = o.findIndex((y) => same(x, y)); if (j >= 0) o.splice(j, 1); return null; },
+      copy: () => [...o], clear: () => { o.length = 0; return null; },
     }[name];
     if (o instanceof Coll) return {
-      add: (x) => { o.set(x, true); return null; }, remove: (x) => { o.del(x); return null; }, values: () => o.keys().map((k) => o.get(k)), items: () => o.keys().map((k) => tup([k, o.get(k)])),
+      add: (x) => { o.set(x, true); return null; }, remove: (x) => { o.del(x); return null; },
+      discard: (x) => { o.del(x); return null; },
+      get: (k, d = null) => (o.has(k) ? o.get(k) : d),
+      pop: (k, d = null) => { if (!o.has(k)) return d; const v = o.get(k); o.del(k); return v; },
+      keys: () => o.keys(), values: () => o.keys().map((k) => o.get(k)), items: () => o.keys().map((k) => tup([k, o.get(k)])),
       setdefault: (k, v) => { if (!o.has(k)) o.set(k, v); return o.get(k); },
     }[name];
     const f = o.cls?.def[name];
@@ -291,7 +313,12 @@ export function machine(src, { has = () => true, on = () => {}, lib = {} } = {})
         if (typeof o === 'number') throw new PyErr('type', 'open');
         const j = at(o, i, e.e); touched.push({ o, i: j, name: e.e.t === 'name' ? e.e.v : '' }); return o[j];
       }
-      case 'slice': { const o = ev(env, e.e), s = o.slice(e.a ? ev(env, e.a) : 0, e.b ? ev(env, e.b) : undefined); return typeof o === 'string' ? s : Array.from(s); }
+      case 'slice': {
+        const o = ev(env, e.e), st = e.st ? ev(env, e.st) : 1;
+        if (st === -1 && e.a == null && e.b == null) return typeof o === 'string' ? [...o].reverse().join('') : [...o].reverse();
+        const s = o.slice(e.a ? ev(env, e.a) : 0, e.b ? ev(env, e.b) : undefined);
+        return typeof o === 'string' ? (st < 0 ? [...s].reverse().join('') : s) : (st < 0 ? Array.from(s).reverse() : Array.from(s));
+      }
       case 'call': {
         const f = ev(env, e.f), args = items(env, e.args), kw = Object.fromEntries(Object.entries(e.kw).map(([k, v]) => [k, ev(env, v)]));
         if (typeof f !== 'function') throw new PyErr('type', 'call');
@@ -329,6 +356,8 @@ export function machine(src, { has = () => true, on = () => {}, lib = {} } = {})
       case 'expr': ev(env, s.e); say({ t: 'expr' }); return null;
       case 'return': return { v: s.e ? ev(env, s.e) : null, line: s.line };
       case 'break': return BREAK;
+      case 'continue': return CONT;
+      case 'pass': return null;
       case 'nonlocal': (env.non ||= new Set()).add(s.name); return null;
       case 'def': env.v[s.name] = makeDef(env, s); return null;
       case 'class': {
@@ -348,7 +377,7 @@ export function machine(src, { has = () => true, on = () => {}, lib = {} } = {})
         for (;;) {
           const yes = truthy(ev(env, s.test)); say({ t: 'loop', yes }); tick();
           if (!yes) return null;
-          const r = run(env, s.body); if (r === BREAK) return null; if (r) return r;
+          const r = run(env, s.body); if (r === BREAK) return null; if (r === CONT) continue; if (r) return r;
         }
       case 'for': {
         const over = ev(env, s.e), l = iter(over), src = walked(s.e), it = src && { ...src, i: 0 };
@@ -356,7 +385,7 @@ export function machine(src, { has = () => true, on = () => {}, lib = {} } = {})
         try {
           for (let i = 0; i < l.length; i++) {
             tick(); assign(env, s.to, l[i]); if (it) it.i = i + it.off; say({ t: 'for', to: [s.to] });
-            const r = run(env, s.body); if (r === BREAK) return null; if (r) return r;
+            const r = run(env, s.body); if (r === BREAK) return null; if (r === CONT) continue; if (r) return r;
           }
         } finally { if (it) delete env.iters[it.name]; }
         return null;

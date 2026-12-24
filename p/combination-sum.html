@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Combination Sum (LeetCode 39) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Combination Sum, animated step by step with C++, Java and Python code. Given distinct positive integers and a target, return all unique combinations that…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/combination-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Combination Sum (LeetCode 39) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Combination Sum, animated step by step with C++, Java and Python code. Given distinct positive integers and a target, return all unique combinations that…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/combination-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Combination Sum (LeetCode 39)","description":"Combination Sum, animated step by step with C++, Java and Python code. Given distinct positive integers and a target, return all unique combinations that…","url":"https://www.siddharthsaini.com/dsa-visual/p/combination-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Combination Sum","item":"https://www.siddharthsaini.com/dsa-visual/p/combination-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Combination Sum</h1>
+<p>LeetCode 39 · Medium · Step 7 : Recursion [PatternWise] · Time O(N^(T/M)) · Space O(T/M)</p>
+<p>Given distinct positive integers and a target, return all unique combinations that sum to target. Each number may be reused unlimited times.</p>
+<p>Example: <code>candidates = [2, 3, 6, 7], target = 7</code></p>
+<h2>The easy way</h2>
+<ol><li>If remaining sum hits 0, save a copy of path as a valid combination.</li><li>If remaining sum drops below 0, stop exploring this branch.</li><li>Try every candidate from start onward; pass i so the same number can be reused.</li></ol>
+<p><strong>Remember:</strong> Loop from index start to the end. Because numbers may be reused, recurse with i (not i + 1). Passing start ensures combinations stay in non-decreasing index order so no duplicates appear.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    vector&lt;vector&lt;int&gt;&gt; combinationSum(vector&lt;int&gt;&amp; candidates, int target) {
+        vector&lt;vector&lt;int&gt;&gt; ans;
+        vector&lt;int&gt; path;
+        bt(0, target, candidates, path, ans);
+        return ans;
+    }
+private:
+    void bt(int start, int remain, vector&lt;int&gt;&amp; c, vector&lt;int&gt;&amp; path, vector&lt;vector&lt;int&gt;&gt;&amp; ans) {
+        if (remain == 0) {
+            ans.push_back(path);
+            return;
+        }
+        if (remain &lt; 0)
+            return;
+        for (int i = start; i &lt; static_cast&lt;int&gt;(c.size()); i++) {
+            path.push_back(c[i]);
+            bt(i, remain - c[i], c, path, ans);
+            path.pop_back();
+        }
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public List&lt;List&lt;Integer&gt;&gt; combinationSum(int[] candidates, int target) {
+        List&lt;List&lt;Integer&gt;&gt; ans = new ArrayList&lt;&gt;();
+        List&lt;Integer&gt; path = new ArrayList&lt;&gt;();
+        bt(0, target, candidates, path, ans);
+        return ans;
+    }
+    void bt(int start, int remain, int[] c, List&lt;Integer&gt; path, List&lt;List&lt;Integer&gt;&gt; ans) {
+        if (remain == 0) {
+            ans.add(new ArrayList&lt;&gt;(path));
+            return;
+        }
+        if (remain &lt; 0)
+            return;
+        for (int i = start; i &lt; c.length; i++) {
+            path.add(c[i]);
+            bt(i, remain - c[i], c, path, ans);
+            path.pop();
+        }
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def combinationSum(candidates, target):
+    ans = []
+    path = []
+    def bt(start, remain):
+        if remain == 0:
+            ans.append(path[:])
+            return
+        if remain &lt; 0:
+            return
+        for i in range(start, len(candidates)):
+            path.append(candidates[i])
+            bt(i, remain - candidates[i])
+            path.pop()
+    bt(0, target)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Goal: sum to 7.</strong> Pick from [2, 3, 6, 7] with reuse allowed.</li>
+<li><strong>Try 2.</strong> Add 2 → remain = 5.</li>
+<li><strong>Try 2.</strong> Add 2 → remain = 3.</li>
+<li><strong>Try 2.</strong> Add 2 → remain = 1.</li>
+<li><strong>Try 2.</strong> Add 2 → remain = -1.</li>
+<li><strong>Overshoot (-1).</strong> [2, 2, 2, 2] exceeds 7. Backtrack.</li>
+<li><strong>Try 3.</strong> Add 3 → remain = -2.</li>
+<li><strong>Overshoot (-2).</strong> [2, 2, 2, 3] exceeds 7. Backtrack.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = -5.</li>
+<li><strong>Overshoot (-5).</strong> [2, 2, 2, 6] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = -6.</li>
+<li><strong>Overshoot (-6).</strong> [2, 2, 2, 7] exceeds 7. Backtrack.</li>
+<li><strong>Try 3.</strong> Add 3 → remain = 0.</li>
+<li><strong>Hit target: [2, 2, 3].</strong> remain = 0. Save this combination and backtrack.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = -3.</li>
+<li><strong>Overshoot (-3).</strong> [2, 2, 6] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = -4.</li>
+<li><strong>Overshoot (-4).</strong> [2, 2, 7] exceeds 7. Backtrack.</li>
+<li><strong>Try 3.</strong> Add 3 → remain = 2.</li>
+<li><strong>Try 3.</strong> Add 3 → remain = -1.</li>
+<li><strong>Overshoot (-1).</strong> [2, 3, 3] exceeds 7. Backtrack.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = -4.</li>
+<li><strong>Overshoot (-4).</strong> [2, 3, 6] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = -5.</li>
+<li><strong>Overshoot (-5).</strong> [2, 3, 7] exceeds 7. Backtrack.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = -1.</li>
+<li><strong>Overshoot (-1).</strong> [2, 6] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = -2.</li>
+<li><strong>Overshoot (-2).</strong> [2, 7] exceeds 7. Backtrack.</li>
+<li><strong>Try 3.</strong> Add 3 → remain = 4.</li>
+<li><strong>Try 3.</strong> Add 3 → remain = 1.</li>
+<li><strong>Try 3.</strong> Add 3 → remain = -2.</li>
+<li><strong>Overshoot (-2).</strong> [3, 3, 3] exceeds 7. Backtrack.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = -5.</li>
+<li><strong>Overshoot (-5).</strong> [3, 3, 6] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = -6.</li>
+<li><strong>Overshoot (-6).</strong> [3, 3, 7] exceeds 7. Backtrack.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = -2.</li>
+<li><strong>Overshoot (-2).</strong> [3, 6] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = -3.</li>
+<li><strong>Overshoot (-3).</strong> [3, 7] exceeds 7. Backtrack.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = 1.</li>
+<li><strong>Try 6.</strong> Add 6 → remain = -5.</li>
+<li><strong>Overshoot (-5).</strong> [6, 6] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = -6.</li>
+<li><strong>Overshoot (-6).</strong> [6, 7] exceeds 7. Backtrack.</li>
+<li><strong>Try 7.</strong> Add 7 → remain = 0.</li>
+<li><strong>Hit target: [7].</strong> remain = 0. Save this combination and backtrack.</li>
+<li><strong>Search finished.</strong> Found both unique combinations: [2, 2, 3] and [7].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/distinct-subsequences-ii">Learn All Patterns of Subsequences (Theory)</a>. Next: <a href="/dsa-visual/p/combination-sum-ii">Combination Sum-II</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

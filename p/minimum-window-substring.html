@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum Window Substring (LeetCode 76) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Minimum Window Substring, animated step by step with C++, Java and Python code. Find the shortest substring of s that contains every character of t…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-window-substring">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Minimum Window Substring (LeetCode 76) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Minimum Window Substring, animated step by step with C++, Java and Python code. Find the shortest substring of s that contains every character of t…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-window-substring">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Window Substring (LeetCode 76)","description":"Minimum Window Substring, animated step by step with C++, Java and Python code. Find the shortest substring of s that contains every character of t…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-window-substring","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 10 : Sliding Window & Two Pointer Combined Problems","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum Window Substring","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-window-substring"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 10 : Sliding Window &amp; Two Pointer Combined Problems</p>
+<h1>Minimum Window Substring</h1>
+<p>LeetCode 76 · Hard · Step 10 : Sliding Window &amp; Two Pointer Combined Problems · Time O(|s| + |t|) · Space O(|s| + |t|)</p>
+<p>Find the shortest substring of s that contains every character of t (including duplicates). Return &quot;&quot; if none exists.</p>
+<p>Example: <code>s = &quot;ADOBECODEBANC&quot;, t = &quot;ABC&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Build a need map from t and track how many unique letters are satisfied (formed).</li><li>Grow r. When a needed letter reaches its exact required count, increment formed.</li><li>While formed == goal, record a shorter window and shrink l until a letter falls short.</li><li>Return the shortest saved window, or &quot;&quot; if none was found.</li></ol>
+<p><strong>Remember:</strong> Count required letters in need. Expand r until every distinct letter meets its target (formed == goal), then greedily shrink l to tighten the window.</p>
+<h2>C++ solution</h2>
+<pre><code>string minWindow(string s, string t) {
+    if (t.empty()) return &quot;&quot;;
+    unordered_map&lt;char, int&gt; need, have;
+    for (char c : t) need[c]++;
+    int formed = 0, goal = need.size(), l = 0;
+    int bestLen = INT_MAX, bestL = 0, bestR = 0;
+    for (int r = 0; r &lt; (int)s.size(); r++) {
+        char c = s[r];
+        have[c]++;
+        if (need.count(c) &amp;&amp; have[c] == need[c])
+            formed++;
+        while (formed == goal) {
+            if (r - l + 1 &lt; bestLen) {
+                bestLen = r - l + 1; bestL = l; bestR = r;
+            }
+            char d = s[l];
+            have[d]--;
+            if (need.count(d) &amp;&amp; have[d] &lt; need[d])
+                formed--;
+            l++;
+        }
+    }
+    if (bestLen == INT_MAX) return &quot;&quot;;
+    return s.substr(bestL, bestR - bestL + 1);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public String minWindow(String s, String t) {
+    if (t.isEmpty()) return &quot;&quot;;
+    Map&lt;Character, Integer&gt; need = new HashMap&lt;&gt;(), have = new HashMap&lt;&gt;();
+    for (char c : t.toCharArray()) need.put(c, need.getOrDefault(c, 0) + 1);
+    int formed = 0, goal = need.size(), l = 0;
+    int[] best = {Integer.MAX_VALUE, 0, 0};
+    for (int r = 0; r &lt; s.length(); r++) {
+        char c = s.charAt(r);
+        have.put(c, have.getOrDefault(c, 0) + 1);
+        if (need.containsKey(c) &amp;&amp; have.get(c).equals(need.get(c))) formed++;
+        while (formed == goal) {
+            if (r - l + 1 &lt; best[0]) best = new int[]{r - l + 1, l, r};
+            char d = s.charAt(l);
+            have.put(d, have.get(d) - 1);
+            if (need.containsKey(d) &amp;&amp; have.get(d) &lt; need.get(d)) formed--;
+            l++;
+        }
+    }
+    return best[0] == Integer.MAX_VALUE ? &quot;&quot; : s.substring(best[1], best[2] + 1);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minWindow(s, t):
+    if not t:
+        return &quot;&quot;
+    need = Counter(t)
+    have = {}
+    formed = 0
+    goal = len(need)
+    l = 0
+    best = [inf, 0, 0]
+    for r in range(len(s)):
+        c = s[r]
+        have[c] = have.get(c, 0) + 1
+        if c in need and have[c] == need[c]:
+            formed += 1
+        while formed == goal:
+            if r - l + 1 &lt; best[0]:
+                best = [r - l + 1, l, r]
+            d = s[l]
+            have[d] -= 1
+            if d in need and have[d] &lt; need[d]:
+                formed -= 1
+            l += 1
+    if best[0] == inf:
+        return &quot;&quot;
+    return s[best[1]:best[2] + 1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Need map.</strong> Want window containing all of &quot;ABC&quot;.</li>
+<li><strong>Add &quot;A&quot;.</strong> Window [0..0] has 1/3 required letters.</li>
+<li><strong>Add &quot;D&quot;.</strong> Window [0..1] has 1/3 required letters.</li>
+<li><strong>Add &quot;O&quot;.</strong> Window [0..2] has 1/3 required letters.</li>
+<li><strong>Add &quot;B&quot;.</strong> Window [0..3] has 2/3 required letters.</li>
+<li><strong>Add &quot;E&quot;.</strong> Window [0..4] has 2/3 required letters.</li>
+<li><strong>Valid — shrink.</strong> [0..5] = &quot;ADOBEC&quot; (len 6). Best = &quot;ADOBEC&quot;. Drop &quot;A&quot;.</li>
+<li><strong>Add &quot;O&quot;.</strong> Window [1..6] has 2/3 required letters.</li>
+<li><strong>Add &quot;D&quot;.</strong> Window [1..7] has 2/3 required letters.</li>
+<li><strong>Add &quot;E&quot;.</strong> Window [1..8] has 2/3 required letters.</li>
+<li><strong>Add &quot;B&quot;.</strong> Window [1..9] has 2/3 required letters.</li>
+<li><strong>Valid — shrink.</strong> [1..10] = &quot;DOBECODEBA&quot; (len 10). Best = &quot;ADOBEC&quot;. Drop &quot;D&quot;.</li>
+<li><strong>Valid — shrink.</strong> [2..10] = &quot;OBECODEBA&quot; (len 9). Best = &quot;ADOBEC&quot;. Drop &quot;O&quot;.</li>
+<li><strong>Valid — shrink.</strong> [3..10] = &quot;BECODEBA&quot; (len 8). Best = &quot;ADOBEC&quot;. Drop &quot;B&quot;.</li>
+<li><strong>Valid — shrink.</strong> [4..10] = &quot;ECODEBA&quot; (len 7). Best = &quot;ADOBEC&quot;. Drop &quot;E&quot;.</li>
+<li><strong>Valid — shrink.</strong> [5..10] = &quot;CODEBA&quot; (len 6). Best = &quot;ADOBEC&quot;. Drop &quot;C&quot;.</li>
+<li><strong>Add &quot;N&quot;.</strong> Window [6..11] has 2/3 required letters.</li>
+<li><strong>Valid — shrink.</strong> [6..12] = &quot;ODEBANC&quot; (len 7). Best = &quot;ADOBEC&quot;. Drop &quot;O&quot;.</li>
+<li><strong>Valid — shrink.</strong> [7..12] = &quot;DEBANC&quot; (len 6). Best = &quot;ADOBEC&quot;. Drop &quot;D&quot;.</li>
+<li><strong>Valid — shrink.</strong> [8..12] = &quot;EBANC&quot; (len 5). Best = &quot;EBANC&quot;. Drop &quot;E&quot;.</li>
+<li><strong>Valid — shrink.</strong> [9..12] = &quot;BANC&quot; (len 4). Best = &quot;BANC&quot;. Drop &quot;B&quot;.</li>
+<li><strong>Done.</strong> Minimum window substring is &quot;BANC&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/longest-substring-with-at-most-k-distinct-characters">Longest Substring with At Most K Distinct Characters</a>. Next: <a href="/dsa-visual/p/minimum-window-subsequence">Minimum Window Subsequence</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

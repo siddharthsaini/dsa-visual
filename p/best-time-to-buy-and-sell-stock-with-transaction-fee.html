@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Best Time to Buy and Sell Stock with Transaction Fee, animated step by step with Java and Python code. Buy and sell a stock as many times as you like…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee">
+  <meta name="description" content="Best Time to Buy and Sell Stock with Transaction Fee, animated step by step with C++, Java and Python code. Buy and sell a stock as many times as you like…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-transaction-fee">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Best Time to Buy and Sell Stock with Transaction Fee, animated step by step with Java and Python code. Buy and sell a stock as many times as you like…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Best Time to Buy and Sell Stock with Transaction Fee, animated step by step with C++, Java and Python code. Buy and sell a stock as many times as you like…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-transaction-fee">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)","description":"Best Time to Buy and Sell Stock with Transaction Fee, animated step by step with Java and Python code. Buy and sell a stock as many times as you like…","url":"https://www.leet-visual.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Best Time to Buy and Sell Stock with Transaction Fee","item":"https://www.leet-visual.app/p/best-time-to-buy-and-sell-stock-with-transaction-fee"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Best Time to Buy and Sell Stock with Transaction Fee (LeetCode 714)","description":"Best Time to Buy and Sell Stock with Transaction Fee, animated step by step with C++, Java and Python code. Buy and sell a stock as many times as you like…","url":"https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-transaction-fee","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Best Time to Buy and Sell Stock with Transaction Fee","item":"https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-with-transaction-fee"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / DP · Multidimensional</p>
+<p><a href="/dsa-visual/">All problems</a> / DP · Multidimensional</p>
 <h1>Best Time to Buy and Sell Stock with Transaction Fee</h1>
 <p>LeetCode 714 · Medium · DP · Multidimensional · Time O(n) · Space O(1)</p>
 <p>Buy and sell a stock as many times as you like, holding at most one share, and paying a fee on every sale. What is the best profit?</p>
@@ -42,6 +42,15 @@
 <h2>The easy way</h2>
 <ol><li>Every day you either hold a share or you do not. Track the best money for both.</li><li>Sell today if that beats what you have.</li><li>Buy today if that beats holding on.</li><li>Finish without a share.</li></ol>
 <p><strong>Remember:</strong> Each day you are in one of two states: holding a share or not. Track the best profit for both, and let each state update from the other.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxProfit(vector&lt;int&gt;&amp; prices, int fee) {
+    int cash = 0, hold = -prices[0];
+    for (int i = 1; i &lt; (int)prices.size(); i++) {
+        cash = max(cash, hold + prices[i] - fee);
+        hold = max(hold, cash - prices[i]);
+    }
+    return cash;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int maxProfit(int[] prices, int fee) {
     int cash = 0, hold = -prices[0];
@@ -66,12 +75,9 @@
 <li><strong>Day 4, price 4.</strong> Sell: -1 + 4 − 2 = 1, not better than 5. Buy: 5 − 4 = 1, better than -1.</li>
 <li><strong>Day 5, price 9.</strong> Sell: 1 + 9 − 2 = 8, better than 5. Buy: 8 − 9 = -1, not better than 1.</li>
 <li><strong>End without a share.</strong> Finish in the cash state: profit 8. That is buy at 1, sell at 8, buy at 4, sell at 9, minus two fees.</li></ol>
-<p>Previous: <a href="/p/longest-common-subsequence">Longest Common Subsequence</a>. Next: <a href="/p/edit-distance">Edit Distance</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/longest-common-subsequence">Longest Common Subsequence</a>. Next: <a href="/dsa-visual/p/edit-distance">Edit Distance</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

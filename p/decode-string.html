@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Decode String (LeetCode 394) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Decode String, animated step by step with Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/decode-string">
+  <meta name="description" content="Decode String, animated step by step with C++, Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/decode-string">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Decode String (LeetCode 394) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Decode String, animated step by step with Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/decode-string">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Decode String, animated step by step with C++, Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/decode-string">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Decode String (LeetCode 394)","description":"Decode String, animated step by step with Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…","url":"https://www.leet-visual.app/p/decode-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Decode String","item":"https://www.leet-visual.app/p/decode-string"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Decode String (LeetCode 394)","description":"Decode String, animated step by step with C++, Java and Python code. In the pattern k[text], the text inside the brackets repeats k times. Brackets can be…","url":"https://www.siddharthsaini.com/dsa-visual/p/decode-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Stack","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Decode String","item":"https://www.siddharthsaini.com/dsa-visual/p/decode-string"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Stack</p>
+<p><a href="/dsa-visual/">All problems</a> / Stack</p>
 <h1>Decode String</h1>
 <p>LeetCode 394 · Medium · Stack · Time O(output) · Space O(output)</p>
 <p>In the pattern k[text], the text inside the brackets repeats k times. Brackets can be nested. Expand the whole string.</p>
@@ -42,6 +42,22 @@
 <h2>The easy way</h2>
 <ol><li>Read the number: that is how many times to repeat.</li><li>At &quot;[&quot; put your current text aside and start fresh.</li><li>At &quot;]&quot; repeat what you just built and stick it onto the text you put aside.</li></ol>
 <p><strong>Remember:</strong> An opening bracket means &quot;pause what I was building&quot;. Push it on a stack, build the inner part, then pop and attach on the closing bracket.</p>
+<h2>C++ solution</h2>
+<pre><code>string decodeString(string s) {
+    stack&lt;pair&lt;string, int&gt;&gt; st;
+    string cur; int k = 0;
+    for (char ch : s) {
+        if (isdigit(ch)) k = k * 10 + (ch - '0');
+        else if (ch == '[') {
+            st.push({cur, k}); cur.clear(); k = 0;
+        } else if (ch == ']') {
+            auto [prev, n] = st.top(); st.pop();
+            string rep; for (int i = 0; i &lt; n; i++) rep += cur;
+            cur = prev + rep;
+        } else cur += ch;
+    }
+    return cur;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public String decodeString(String s) {
     Stack&lt;String&gt; texts = new Stack&lt;&gt;();
@@ -82,12 +98,9 @@
 <li><strong>Close bracket.</strong> Pop the saved work. Repeat &quot;c&quot; 2 times and attach it after &quot;a&quot;.</li>
 <li><strong>Close bracket.</strong> Pop the saved work. Repeat &quot;acc&quot; 3 times and attach it after &quot;&quot;.</li>
 <li><strong>Fully expanded.</strong> Result: &quot;accaccacc&quot;.</li></ol>
-<p>Previous: <a href="/p/asteroid-collision">Asteroid Collision</a>. Next: <a href="/p/number-of-recent-calls">Number of Recent Calls</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/asteroid-collision">Asteroid Collision</a>. Next: <a href="/dsa-visual/p/number-of-recent-calls">Number of Recent Calls</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>House Robber (LeetCode 213) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="House Robber, animated step by step with C++, Java and Python code. Houses are arranged in a circle so the first and last are neighbors. Robbing two…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/house-robber-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="House Robber (LeetCode 213) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="House Robber, animated step by step with C++, Java and Python code. Houses are arranged in a circle so the first and last are neighbors. Robbing two…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/house-robber-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"House Robber (LeetCode 213)","description":"House Robber, animated step by step with C++, Java and Python code. Houses are arranged in a circle so the first and last are neighbors. Robbing two…","url":"https://www.siddharthsaini.com/dsa-visual/p/house-robber-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"House Robber","item":"https://www.siddharthsaini.com/dsa-visual/p/house-robber-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>House Robber</h1>
+<p>LeetCode 213 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n) · Space O(1)</p>
+<p>Houses are arranged in a circle so the first and last are neighbors. Robbing two adjacent houses triggers the alarm. What is the maximum cash you can take?</p>
+<p>Example: <code>nums = [2, 7, 9, 3, 1]</code></p>
+<h2>The easy way</h2>
+<ol><li>If there is only one house, rob it right away.</li><li>Write a helper that solves the straight-line House Robber problem with prev and cur.</li><li>Run it without the last house and without the first house, then return the better total.</li></ol>
+<p><strong>Remember:</strong> Because house 0 and house n − 1 cannot both be robbed, solve linear House Robber twice: once skipping the last house and once skipping the first. Take the larger haul.</p>
+<h2>C++ solution</h2>
+<pre><code>int rob(vector&lt;int&gt;&amp; nums) {
+    if (nums.size() == 1) {
+        return nums[0];
+    }
+    auto linear = [&amp;](int l, int r) {
+        int prev = 0, cur = 0;
+        for (int i = l; i &lt; r; i++) {
+            int next = max(cur, prev + nums[i]);
+            prev = cur;
+            cur = next;
+        }
+        return cur;
+    };
+    return max(linear(0, (int)nums.size() - 1), linear(1, (int)nums.size()));
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int rob(int[] nums) {
+    if (nums.length == 1) {
+        return nums[0];
+    }
+    return Math.max(linear(nums, 0, nums.length - 1), linear(nums, 1, nums.length));
+}
+int linear(int[] nums, int l, int r) {
+    int prev = 0, cur = 0;
+    for (int i = l; i &lt; r; i++) {
+        int next = Math.max(cur, prev + nums[i]);
+        prev = cur;
+        cur = next;
+    }
+    return cur;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def rob(nums):
+    if len(nums) == 1:
+        return nums[0]
+    def linear(arr):
+        prev, cur = 0, 0
+        for x in arr:
+            prev, cur = cur, max(cur, prev + x)
+        return cur
+    return max(linear(nums[:-1]), linear(nums[1:]))</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Houses in a circle.</strong> House 0 and house 4 are neighbors, so we cannot rob both. We will run two linear passes.</li>
+<li><strong>Pass 1: skip last.</strong> Skip house 4 (dimmed) and scan houses 0 to 3.</li>
+<li><strong>House 0 ($2).</strong> Take: 0 + 2 = 2. Skip: 0. Take it.</li>
+<li><strong>House 1 ($7).</strong> Take: 0 + 7 = 7. Skip: 2. Take it.</li>
+<li><strong>House 2 ($9).</strong> Take: 2 + 9 = 11. Skip: 7. Take it.</li>
+<li><strong>House 3 ($3).</strong> Take: 7 + 3 = 10. Skip: 11. Skip it.</li>
+<li><strong>Pass 2: skip first.</strong> Skip house 0 (dimmed) and scan houses 1 to 4.</li>
+<li><strong>House 1 ($7).</strong> Take: 0 + 7 = 7. Skip: 0. Take it.</li>
+<li><strong>House 2 ($9).</strong> Take: 0 + 9 = 9. Skip: 7. Take it.</li>
+<li><strong>House 3 ($3).</strong> Take: 7 + 3 = 10. Skip: 9. Take it.</li>
+<li><strong>House 4 ($1).</strong> Take: 9 + 1 = 10. Skip: 10. Skip it.</li>
+<li><strong>Pick the bigger haul.</strong> Skip last: 11. Skip first: 10. Best circular haul is 11.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/climbing-stairs">Climbing Stars</a>. Next: <a href="/dsa-visual/p/unique-paths-ii">Grid Unique Paths 2</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

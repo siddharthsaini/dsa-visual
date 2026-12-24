@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Equal Row and Column Pairs (LeetCode 2352) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Equal Row and Column Pairs, animated step by step with Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers in…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/equal-row-and-column-pairs">
+  <meta name="description" content="Equal Row and Column Pairs, animated step by step with C++, Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/equal-row-and-column-pairs">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Equal Row and Column Pairs (LeetCode 2352) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Equal Row and Column Pairs, animated step by step with Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers in…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/equal-row-and-column-pairs">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Equal Row and Column Pairs, animated step by step with C++, Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/equal-row-and-column-pairs">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Equal Row and Column Pairs (LeetCode 2352)","description":"Equal Row and Column Pairs, animated step by step with Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers in…","url":"https://www.leet-visual.app/p/equal-row-and-column-pairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Hash Map / Set","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Equal Row and Column Pairs","item":"https://www.leet-visual.app/p/equal-row-and-column-pairs"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Equal Row and Column Pairs (LeetCode 2352)","description":"Equal Row and Column Pairs, animated step by step with C++, Java and Python code. Count the (row, column) pairs of a square grid that hold the same numbers…","url":"https://www.siddharthsaini.com/dsa-visual/p/equal-row-and-column-pairs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Hash Map / Set","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Equal Row and Column Pairs","item":"https://www.siddharthsaini.com/dsa-visual/p/equal-row-and-column-pairs"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Hash Map / Set</p>
+<p><a href="/dsa-visual/">All problems</a> / Hash Map / Set</p>
 <h1>Equal Row and Column Pairs</h1>
 <p>LeetCode 2352 · Medium · Hash Map / Set · Time O(n²) · Space O(n²)</p>
 <p>Count the (row, column) pairs of a square grid that hold the same numbers in the same order.</p>
@@ -42,6 +42,19 @@
 <h2>The easy way</h2>
 <ol><li>Save every row in a lookup table.</li><li>Read each column top to bottom and look it up in the table.</li><li>Add up the matches.</li></ol>
 <p><strong>Remember:</strong> Store every row in a map as a whole tuple. Then each column is one lookup.</p>
+<h2>C++ solution</h2>
+<pre><code>int equalPairs(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+    int n = grid.size();
+    map&lt;vector&lt;int&gt;, int&gt; rows;
+    for (const auto&amp; r : grid) rows[r]++;
+    int ans = 0;
+    for (int c = 0; c &lt; n; c++) {
+        vector&lt;int&gt; col(n);
+        for (int r = 0; r &lt; n; r++) col[r] = grid[r][c];
+        ans += rows[col];
+    }
+    return ans;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int equalPairs(int[][] grid) {
     int n = grid.length;
@@ -74,12 +87,9 @@
 <li><strong>Look up column 1.</strong> Column 1 reads (2,7,7). A row with that exact key exists.</li>
 <li><strong>Look up column 2.</strong> Column 2 reads (1,6,7). No row matches.</li>
 <li><strong>Pairs counted.</strong> 1 matching pair.</li></ol>
-<p>Previous: <a href="/p/determine-if-two-strings-are-close">Determine if Two Strings Are Close</a>. Next: <a href="/p/removing-stars-from-a-string">Removing Stars From a String</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/determine-if-two-strings-are-close">Determine if Two Strings Are Close</a>. Next: <a href="/dsa-visual/p/removing-stars-from-a-string">Removing Stars From a String</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

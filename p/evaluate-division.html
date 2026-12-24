@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Evaluate Division (LeetCode 399) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Evaluate Division, animated step by step with Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/evaluate-division">
+  <meta name="description" content="Evaluate Division, animated step by step with C++, Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/evaluate-division">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Evaluate Division (LeetCode 399) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Evaluate Division, animated step by step with Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/evaluate-division">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Evaluate Division, animated step by step with C++, Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/evaluate-division">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Evaluate Division (LeetCode 399)","description":"Evaluate Division, animated step by step with Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the…","url":"https://www.leet-visual.app/p/evaluate-division","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Evaluate Division","item":"https://www.leet-visual.app/p/evaluate-division"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Evaluate Division (LeetCode 399)","description":"Evaluate Division, animated step by step with C++, Java and Python code. You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if…","url":"https://www.siddharthsaini.com/dsa-visual/p/evaluate-division","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Graphs · DFS","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Evaluate Division","item":"https://www.siddharthsaini.com/dsa-visual/p/evaluate-division"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Graphs · DFS</p>
+<p><a href="/dsa-visual/">All problems</a> / Graphs · DFS</p>
 <h1>Evaluate Division</h1>
 <p>LeetCode 399 · Medium · Graphs · DFS · Time O(Q · (V + E)) · Space O(V + E)</p>
 <p>You are told some ratios such as a / b = 2. Answer other ratio questions, or −1 if the answer cannot be worked out.</p>
@@ -42,6 +42,37 @@
 <h2>The easy way</h2>
 <ol><li>a / b = 2 becomes a road from a to b worth 2, and back worth ½.</li><li>To answer a / c, start at a.</li><li>Walk to c and multiply the numbers on the roads you take.</li><li>Do this for each question. No road means −1.</li></ol>
 <p><strong>Remember:</strong> Treat each variable as a node and each ratio as a weighted edge (with its inverse going back). A ratio between two variables is the product of the weights along a path.</p>
+<h2>C++ solution</h2>
+<pre><code>unordered_map&lt;string, unordered_map&lt;string, double&gt;&gt; g;
+
+vector&lt;double&gt; calcEquation(vector&lt;vector&lt;string&gt;&gt;&amp; equations,
+                            vector&lt;double&gt;&amp; values,
+                            vector&lt;vector&lt;string&gt;&gt;&amp; queries) {
+    for (int i = 0; i &lt; values.size(); i++) {
+        string a = equations[i][0], b = equations[i][1];
+        g[a][b] = values[i];
+        g[b][a] = 1.0 / values[i];
+    }
+    vector&lt;double&gt; ans;
+    for (auto&amp; q : queries) {
+        unordered_set&lt;string&gt; seen;
+        ans.push_back(dfs(q[0], q[1], seen));
+    }
+    return ans;
+}
+
+double dfs(const string&amp; u, const string&amp; target, unordered_set&lt;string&gt;&amp; seen) {
+    if (!g.count(u)) return -1.0;
+    if (u == target) return 1.0;
+    seen.insert(u);
+    for (auto&amp; [v, w] : g[u]) {
+        if (!seen.count(v)) {
+            double r = dfs(v, target, seen);
+            if (r != -1.0) return w * r;
+        }
+    }
+    return -1.0;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>private Map&lt;String, Map&lt;String, Double&gt;&gt; g = new HashMap&lt;&gt;();
 
@@ -96,12 +127,9 @@ private double dfs(String u, String target, Set&lt;String&gt; seen) {
 <li><strong>Query c / a.</strong> The same path walked backwards uses the inverse weights: ⅓ × ½ ≈ 0.1667.</li>
 <li><strong>Query a / x.</strong> x never appeared in any equation, so it is not in the graph. The answer is −1.</li>
 <li><strong>All answers.</strong> Each query is one graph search.</li></ol>
-<p>Previous: <a href="/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero">Reorder Routes to Make All Paths Lead to the City Zero</a>. Next: <a href="/p/nearest-exit-from-entrance-in-maze">Nearest Exit from Entrance in Maze</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/reorder-routes-to-make-all-paths-lead-to-the-city-zero">Reorder Routes to Make All Paths Lead to the City Zero</a>. Next: <a href="/dsa-visual/p/nearest-exit-from-entrance-in-maze">Nearest Exit from Entrance in Maze</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

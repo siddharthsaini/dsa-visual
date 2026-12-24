@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find the highest/lowest frequency element (LeetCode 1838) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Find the highest/lowest frequency element, animated step by step with C++, Java and Python code. With at most k single-unit increments (+1), find the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/frequency-of-the-most-frequent-element">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Find the highest/lowest frequency element (LeetCode 1838) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Find the highest/lowest frequency element, animated step by step with C++, Java and Python code. With at most k single-unit increments (+1), find the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/frequency-of-the-most-frequent-element">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the highest/lowest frequency element (LeetCode 1838)","description":"Find the highest/lowest frequency element, animated step by step with C++, Java and Python code. With at most k single-unit increments (+1), find the…","url":"https://www.siddharthsaini.com/dsa-visual/p/frequency-of-the-most-frequent-element","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find the highest/lowest frequency element","item":"https://www.siddharthsaini.com/dsa-visual/p/frequency-of-the-most-frequent-element"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>Find the highest/lowest frequency element</h1>
+<p>LeetCode 1838 · Medium · Step 1 : Learn the basics · Time O(n log n) · Space O(1)</p>
+<p>With at most <code>k</code> single-unit increments (+1), find the largest number of elements you can make equal to the same value.</p>
+<p>Example: <code>nums = [3, 1, 8, 4], k = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Sort first so values closest to any target sit right to its left.</li><li>Expand the right edge <code>r</code> and add <code>nums[r]</code> to the window sum <code>total</code>.</li><li>Raising the whole window to <code>nums[r]</code> costs <code>nums[r] * width - total</code>. While that exceeds <code>k</code>, drop <code>nums[l]</code> from the left.</li><li>Track the widest valid window seen.</li></ol>
+<p><strong>Remember:</strong> Sort the array so equal targets sit beside the values closest to them. Slide a window <code>[l, r]</code>: raising all of them to <code>nums[r]</code> costs <code>nums[r] × size − windowSum</code>. Shrink <code>l</code> while the cost exceeds <code>k</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxFrequency(vector&lt;int&gt;&amp; nums, int k) {
+    sort(nums.begin(), nums.end());
+    int l = 0, best = 1;
+    long long total = 0;
+    for (int r = 0; r &lt; (int)nums.size(); r++) {
+        total += nums[r];
+        while ((long long)nums[r] * (r - l + 1) - total &gt; k) {
+            total -= nums[l];
+            l++;
+        }
+        best = max(best, r - l + 1);
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int maxFrequency(int[] nums, int k) {
+    Arrays.sort(nums);
+    int l = 0, best = 1;
+    long total = 0;
+    for (int r = 0; r &lt; nums.length; r++) {
+        total += nums[r];
+        while ((long) nums[r] * (r - l + 1) - total &gt; k) {
+            total -= nums[l];
+            l++;
+        }
+        best = Math.max(best, r - l + 1);
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxFrequency(nums, k):
+    nums.sort()
+    l = 0
+    total = 0
+    best = 1
+    for r in range(len(nums)):
+        total += nums[r]
+        while nums[r] * (r - l + 1) - total &gt; k:
+            total -= nums[l]
+            l += 1
+        best = max(best, r - l + 1)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Unsorted input.</strong> We have <code>k = 5</code> increments to spend making as many bars equal as possible.</li>
+<li><strong>Sort ascending.</strong> Sorting lines up the closest smaller bars right beside each target bar.</li>
+<li><strong>Extend to r = 0.</strong> Target is <code>1</code>. Raising [1] costs <code>1×1 − 1 = 0</code>.</li>
+<li><strong>Window valid (size 1).</strong> Cost <code>0 &lt;= 5</code>. Best frequency is now <code>1</code>.</li>
+<li><strong>Extend to r = 1.</strong> Target is <code>3</code>. Raising [1, 3] costs <code>3×2 − 4 = 2</code>.</li>
+<li><strong>Window valid (size 2).</strong> Cost <code>2 &lt;= 5</code>. Best frequency is now <code>2</code>.</li>
+<li><strong>Extend to r = 2.</strong> Target is <code>4</code>. Raising [1, 3, 4] costs <code>4×3 − 8 = 4</code>.</li>
+<li><strong>Window valid (size 3).</strong> Cost <code>4 &lt;= 5</code>. Best frequency is now <code>3</code>.</li>
+<li><strong>Extend to r = 3.</strong> Target is <code>8</code>. Raising [1, 3, 4, 8] costs <code>8×4 − 16 = 16</code>.</li>
+<li><strong>Shrink left edge.</strong> Too expensive! Drop left bar. Window [3, 4, 8] now costs <code>9</code>.</li>
+<li><strong>Shrink left edge.</strong> Too expensive! Drop left bar. Window [4, 8] now costs <code>4</code>.</li>
+<li><strong>Window valid (size 2).</strong> Cost <code>4 &lt;= 5</code>. Best frequency is now <code>3</code>.</li>
+<li><strong>Answer found.</strong> The maximum frequency we can reach with <code>k = 5</code> increments is <code>3</code> (turn [1, 3, 4] into [4, 4, 4]).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/fibonacci-number">Fibonacci Number</a>. Next: <a href="/dsa-visual/p/power-of-two">Check if a number is power of 2 or not</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

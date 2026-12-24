@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Recover BST / Correct BST with two nodes swapped (LeetCode 99) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Recover BST / Correct BST with two nodes swapped, animated step by step with C++, Java and Python code. Two nodes in a BST were swapped by mistake. Restore…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/recover-binary-search-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Recover BST / Correct BST with two nodes swapped (LeetCode 99) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Recover BST / Correct BST with two nodes swapped, animated step by step with C++, Java and Python code. Two nodes in a BST were swapped by mistake. Restore…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/recover-binary-search-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Recover BST / Correct BST with two nodes swapped (LeetCode 99)","description":"Recover BST / Correct BST with two nodes swapped, animated step by step with C++, Java and Python code. Two nodes in a BST were swapped by mistake. Restore…","url":"https://www.siddharthsaini.com/dsa-visual/p/recover-binary-search-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Recover BST / Correct BST with two nodes swapped","item":"https://www.siddharthsaini.com/dsa-visual/p/recover-binary-search-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Recover BST / Correct BST with two nodes swapped</h1>
+<p>LeetCode 99 · Medium · Step 14 : Binary Search Trees [Concept and Problems] · Time O(n) · Space O(height)</p>
+<p>Two nodes in a BST were swapped by mistake. Restore the tree by swapping their values back without changing its structure.</p>
+<p>Example: <code>root = [3, 1, 4, null, null, 2]</code></p>
+<h2>The easy way</h2>
+<ol><li>Track the previous node in inorder (prev) and the two misplaced nodes (first, second).</li><li>Walk the left subtree first so nodes arrive in sorted order.</li><li>Drop found (prev &gt; node)? Lock in first on the first drop, update second every time, then move prev.</li><li>After the walk, swap the values of first and second.</li></ol>
+<p><strong>Remember:</strong> An inorder walk should always increase. Every drop (prev.val &gt; node.val) exposes a mistake: save first = prev on the FIRST drop, and always update second = node.</p>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* recoverTree(TreeNode* root) {
+    TreeNode *first = nullptr, *second = nullptr, *prev = nullptr;
+    dfs(root, first, second, prev);
+    swap(first-&gt;val, second-&gt;val);
+    return root;
+}
+void dfs(TreeNode* node, TreeNode*&amp; first, TreeNode*&amp; second, TreeNode*&amp; prev) {
+    if (!node) return;
+    dfs(node-&gt;left, first, second, prev);
+    if (prev &amp;&amp; prev-&gt;val &gt; node-&gt;val) {
+        if (!first) first = prev;
+        second = node;
+    }
+    prev = node;
+    dfs(node-&gt;right, first, second, prev);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>private TreeNode first = null, second = null, prev = null;
+public TreeNode recoverTree(TreeNode root) {
+    dfs(root);
+    int tmp = first.val; first.val = second.val; second.val = tmp;
+    return root;
+}
+private void dfs(TreeNode node) {
+    if (node == null) return;
+    dfs(node.left);
+    if (prev != null &amp;&amp; prev.val &gt; node.val) {
+        if (first == null) first = prev;
+        second = node;
+    }
+    prev = node;
+    dfs(node.right);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def recoverTree(root):
+    first = None
+    second = None
+    prev = None
+    def dfs(node):
+        nonlocal first
+        nonlocal second
+        nonlocal prev
+        if not node: return
+        dfs(node.left)
+        if prev and prev.val &gt; node.val:
+            if not first: first = prev
+            second = node
+        prev = node
+        dfs(node.right)
+    dfs(root)
+    first.val, second.val = second.val, first.val
+    return root</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start inorder walk.</strong> Inorder should increase: here it produces 1, 3, 2, 4 — not sorted!</li>
+<li><strong>Visit 1, then 3.</strong> 1 sets prev = 1. Next 3 &gt; 1 is fine, so set prev = 3.</li>
+<li><strong>Drop at 2 (3 &gt; 2)!.</strong> prev (3) &gt; node (2)! Lock in first = 3 and set second = 2.</li>
+<li><strong>Visit 4.</strong> 4 &gt; 2 is fine. Traversal finishes with first = 3 and second = 2.</li>
+<li><strong>Swap 3 and 2.</strong> Swap first.val and second.val. Inorder is now 1, 2, 3, 4 — valid BST!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/two-sum-iv-input-is-a-bst">Two Sum In BST / Check if there exists a pair with Sum K</a>. Next: <a href="/dsa-visual/p/number-of-connected-components-in-an-undirected-graph">Connected Components / Logic Explanation</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

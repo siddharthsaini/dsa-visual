@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Cycle Detection in Directed Graph (DFS) (LeetCode 210) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Cycle Detection in Directed Graph (DFS), animated step by step with C++, Java and Python code. Each pair [a, b] means you must take course b before course…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/course-schedule-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Cycle Detection in Directed Graph (DFS) (LeetCode 210) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Cycle Detection in Directed Graph (DFS), animated step by step with C++, Java and Python code. Each pair [a, b] means you must take course b before course…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/course-schedule-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Cycle Detection in Directed Graph (DFS) (LeetCode 210)","description":"Cycle Detection in Directed Graph (DFS), animated step by step with C++, Java and Python code. Each pair [a, b] means you must take course b before course…","url":"https://www.siddharthsaini.com/dsa-visual/p/course-schedule-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Cycle Detection in Directed Graph (DFS)","item":"https://www.siddharthsaini.com/dsa-visual/p/course-schedule-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Cycle Detection in Directed Graph (DFS)</h1>
+<p>LeetCode 210 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V + E)</p>
+<p>Each pair [a, b] means you must take course b before course a. Return a valid course order, or [] if a cycle makes it impossible.</p>
+<p>Example: <code>n = 4, prerequisites = [[0,2],[3,0],[1,3],[1,0]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Draw directed edges b → a meaning prerequisite b must come before course a.</li><li>Mark nodes 1 while on the recursion stack. Reaching a state-1 node means a cycle exists.</li><li>After all dependents finish, mark u as 2 (done) and append it to order (post-order).</li><li>Reverse the post-order list so every prerequisite appears before its dependents.</li></ol>
+<p><strong>Remember:</strong> 3-color DFS: 0 = unvisited, 1 = on current path, 2 = finished. Seeing a neighbor in state 1 means a directed cycle! Append nodes on exit and reverse for topological order.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; findOrder(int numCourses, vector&lt;vector&lt;int&gt;&gt;&amp; prerequisites) {
+    vector&lt;vector&lt;int&gt;&gt; g(numCourses);
+    for (auto&amp; p : prerequisites) g[p[1]].push_back(p[0]);
+    vector&lt;int&gt; state(numCourses, 0), order;
+    for (int i = 0; i &lt; numCourses; i++) {
+        if (state[i] == 0 &amp;&amp; !dfs(i, g, state, order))
+            return {};
+    }
+    reverse(order.begin(), order.end());
+    return order;
+}
+bool dfs(int u, const vector&lt;vector&lt;int&gt;&gt;&amp; g, vector&lt;int&gt;&amp; state, vector&lt;int&gt;&amp; order) {
+    state[u] = 1;
+    for (int v : g[u]) {
+        if (state[v] == 1) return false;
+        if (state[v] == 0 &amp;&amp; !dfs(v, g, state, order)) return false;
+    }
+    state[u] = 2;
+    order.push_back(u);
+    return true;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] findOrder(int numCourses, int[][] prerequisites) {
+    List&lt;List&lt;Integer&gt;&gt; g = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++) g.add(new ArrayList&lt;&gt;());
+    for (int[] p : prerequisites) g.get(p[1]).add(p[0]);
+    int[] state = new int[numCourses];
+    List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; numCourses; i++) {
+        if (state[i] == 0 &amp;&amp; !dfs(i, g, state, order))
+            return new int[0];
+    }
+    Collections.reverse(order);
+    return order.stream().mapToInt(Integer::intValue).toArray();
+}
+boolean dfs(int u, List&lt;List&lt;Integer&gt;&gt; g, int[] state, List&lt;Integer&gt; order) {
+    state[u] = 1;
+    for (int v : g.get(u)) {
+        if (state[v] == 1) return false;
+        if (state[v] == 0 &amp;&amp; !dfs(v, g, state, order)) return false;
+    }
+    state[u] = 2;
+    order.add(u);
+    return true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findOrder(numCourses, prerequisites):
+    g = [[] for _ in range(numCourses)]
+    for a, b in prerequisites:
+        g[b].append(a)
+    state = [0] * numCourses
+    order = []
+    def dfs(u):
+        state[u] = 1
+        for v in g[u]:
+            if state[v] == 1:
+                return False
+            if state[v] == 0 and not dfs(v):
+                return False
+        state[u] = 2
+        order.append(u)
+        return True
+    for i in range(numCourses):
+        if state[i] == 0 and not dfs(i):
+            return []
+    return order[::-1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Directed edges b → a.</strong> Unique valid order: 2 must come first, then 0, then 3, then 1.</li>
+<li><strong>DFS(0): visiting.</strong> state[0] = 1 (on stack). Follow edge 0 → 3.</li>
+<li><strong>DFS(3): visiting.</strong> state[3] = 1. Follow edge 3 → 1.</li>
+<li><strong>DFS(1): finish.</strong> No outgoing edges. Mark 1 done (state 2), append 1.</li>
+<li><strong>Back to 3: finish.</strong> All neighbors of 3 finished. Append 3.</li>
+<li><strong>Edge 0 → 1 is safe.</strong> state[1] == 2 (already finished, NOT a cycle!).</li>
+<li><strong>Finish 0.</strong> Append 0. Next unvisited node is 2.</li>
+<li><strong>Finish 2.</strong> Neighbor 0 is already state 2. Append 2.</li>
+<li><strong>Reverse post-order.</strong> order[::-1] = [2, 0, 3, 1].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/is-graph-bipartite">Bipartite Graph (DFS)</a>. Next: <a href="/dsa-visual/p/course-schedule">Course Schedule - I</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

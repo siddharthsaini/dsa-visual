@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Reverse LL in group of given size K (LeetCode 25) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Reverse LL in group of given size K, animated step by step with C++, Java and Python code. Reverse nodes of a linked list k at a time. Leave any leftover…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/reverse-nodes-in-k-group">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Reverse LL in group of given size K (LeetCode 25) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Reverse LL in group of given size K, animated step by step with C++, Java and Python code. Reverse nodes of a linked list k at a time. Leave any leftover…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/reverse-nodes-in-k-group">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reverse LL in group of given size K (LeetCode 25)","description":"Reverse LL in group of given size K, animated step by step with C++, Java and Python code. Reverse nodes of a linked list k at a time. Leave any leftover…","url":"https://www.siddharthsaini.com/dsa-visual/p/reverse-nodes-in-k-group","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Reverse LL in group of given size K","item":"https://www.siddharthsaini.com/dsa-visual/p/reverse-nodes-in-k-group"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Reverse LL in group of given size K</h1>
+<p>LeetCode 25 · Hard · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(1)</p>
+<p>Reverse nodes of a linked list k at a time. Leave any leftover group smaller than k in its original order.</p>
+<p>Example: <code>head = 1 → 2 → 3 → 4 → 5, k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Walk k steps ahead from group_prev to find the k-th node; if fewer than k remain, we are done.</li><li>Reverse the group starting with prev = group_next so the reversed tail automatically connects to the rest of the list.</li><li>Reconnect group_prev to the new group head (kth) and move group_prev to the group’s new tail.</li></ol>
+<p><strong>Remember:</strong> Check if k nodes remain starting from group_prev. If yes, reverse those k nodes right onto group_next, reconnect group_prev, and slide group_prev to the group’s new tail.</p>
+<h2>C++ solution</h2>
+<pre><code>ListNode* reverseKGroup(ListNode* head, int k) {
+    ListNode dummy(0, head);
+    ListNode* groupPrev = &amp;dummy;
+    while (true) {
+        ListNode* kth = groupPrev;
+        for (int i = 0; i &lt; k; i++) {
+            kth = kth-&gt;next;
+            if (!kth)
+                return dummy.next;
+        }
+        ListNode* groupNext = kth-&gt;next;
+        ListNode* prev = groupNext;
+        ListNode* cur = groupPrev-&gt;next;
+        while (cur != groupNext) {
+            ListNode* nxt = cur-&gt;next;
+            cur-&gt;next = prev;
+            prev = cur;
+            cur = nxt;
+        }
+        ListNode* tmp = groupPrev-&gt;next;
+        groupPrev-&gt;next = kth;
+        groupPrev = tmp;
+    }
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public ListNode reverseKGroup(ListNode head, int k) {
+    ListNode dummy = new ListNode(0, head);
+    ListNode groupPrev = dummy;
+    while (true) {
+        ListNode kth = groupPrev;
+        for (int i = 0; i &lt; k; i++) {
+            kth = kth.next;
+            if (kth == null)
+                return dummy.next;
+        }
+        ListNode groupNext = kth.next;
+        ListNode prev = groupNext;
+        ListNode cur = groupPrev.next;
+        while (cur != groupNext) {
+            ListNode nxt = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = nxt;
+        }
+        ListNode tmp = groupPrev.next;
+        groupPrev.next = kth;
+        groupPrev = tmp;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def reverseKGroup(head, k):
+    dummy = ListNode(0, head)
+    group_prev = dummy
+    while True:
+        kth = group_prev
+        for _ in range(k):
+            kth = kth.next
+            if not kth:
+                return dummy.next
+        group_next = kth.next
+        prev = group_next
+        cur = group_prev.next
+        while cur is not group_next:
+            nxt = cur.next
+            cur.next = prev
+            prev = cur
+            cur = nxt
+        tmp = group_prev.next
+        group_prev.next = kth
+        group_prev = tmp</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with dummy.</strong> We reverse in groups of <code>k = 2</code>. <code>group_prev</code> starts at dummy <code>D</code>.</li>
+<li><strong>Find group 1: [1, 2].</strong> <code>kth</code> lands on <code>2</code>, <code>group_next</code> is <code>3</code>.</li>
+<li><strong>Reverse [1, 2] onto 3.</strong> <code>1</code> points to <code>3</code>, <code>2</code> points to <code>1</code>.</li>
+<li><strong>Attach &amp; move group_prev.</strong> <code>D → 2 → 1 → 3</code>. Move <code>group_prev</code> to <code>1</code>.</li>
+<li><strong>Find group 2: [3, 4].</strong> <code>kth</code> lands on <code>4</code>, <code>group_next</code> is <code>5</code>.</li>
+<li><strong>Reverse [3, 4] onto 5.</strong> <code>3</code> points to <code>5</code>, <code>4</code> points to <code>3</code>. Move <code>group_prev</code> to <code>3</code>.</li>
+<li><strong>Leftover &lt; k.</strong> Only node <code>5</code> remains (<code>&lt; 2</code>). Return <code>dummy.next</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/add-two-numbers">Add 2 numbers in LL</a>. Next: <a href="/dsa-visual/p/rotate-list">Rotate a LL</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

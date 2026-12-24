@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Making a Large Island (LeetCode 827) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Making a Large Island, animated step by step with C++, Java and Python code. You may flip at most one 0 to 1 in an n × n binary grid. Return the size of the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/making-a-large-island">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Making a Large Island (LeetCode 827) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Making a Large Island, animated step by step with C++, Java and Python code. You may flip at most one 0 to 1 in an n × n binary grid. Return the size of the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/making-a-large-island">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Making a Large Island (LeetCode 827)","description":"Making a Large Island, animated step by step with C++, Java and Python code. You may flip at most one 0 to 1 in an n × n binary grid. Return the size of the…","url":"https://www.siddharthsaini.com/dsa-visual/p/making-a-large-island","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Making a Large Island","item":"https://www.siddharthsaini.com/dsa-visual/p/making-a-large-island"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Making a Large Island</h1>
+<p>LeetCode 827 · Hard · Step 15 : Graphs [Concepts &amp; Problems] · Time O(n²) · Space O(n²)</p>
+<p>You may flip at most one 0 to 1 in an n × n binary grid. Return the size of the largest 4-connected island you can form.</p>
+<p>Example: <code>grid = [[1,1,0],[1,0,1],[0,1,1]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Paint every island with its own ID (2, 3, …) via DFS and save its size in size[id].</li><li>Seed best with the largest existing island in case there are no zeros to flip.</li><li>For each 0, collect the distinct island IDs touching its 4 sides into a set.</li><li>Add 1 for the flipped cell plus the sizes of those unique islands. Keep the maximum.</li></ol>
+<p><strong>Remember:</strong> Label each existing island with a unique ID (starting at 2) and store its area in a map. Then test every 0 cell by summing 1 plus the areas of its unique neighboring island IDs.</p>
+<h2>C++ solution</h2>
+<pre><code>int largestIsland(vector&lt;vector&lt;int&gt;&gt;&amp; grid) {
+    int n = grid.size();
+    unordered_map&lt;int, int&gt; size;
+    int cid = 2;
+    for (int r = 0; r &lt; n; r++) {
+        for (int c = 0; c &lt; n; c++) {
+            if (grid[r][c] == 1) {
+                size[cid] = dfs(grid, r, c, cid);
+                cid++;
+            }
+        }
+    }
+    int best = 0;
+    for (auto&amp; [_, v] : size) best = max(best, v);
+    int dirs[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+    for (int r = 0; r &lt; n; r++) {
+        for (int c = 0; c &lt; n; c++) {
+            if (grid[r][c] == 0) {
+                unordered_set&lt;int&gt; seen;
+                for (auto&amp; d : dirs) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; grid[nr][nc] &gt; 1)
+                        seen.insert(grid[nr][nc]);
+                }
+                int area = 1;
+                for (int id : seen) area += size[id];
+                best = max(best, area);
+            }
+        }
+    }
+    return best;
+}
+int dfs(vector&lt;vector&lt;int&gt;&gt;&amp; grid, int r, int c, int cid) {
+    int n = grid.size();
+    if (r &lt; 0 || r &gt;= n || c &lt; 0 || c &gt;= n || grid[r][c] != 1) return 0;
+    grid[r][c] = cid;
+    return 1 + dfs(grid, r + 1, c, cid) + dfs(grid, r - 1, c, cid) + dfs(grid, r, c + 1, cid) + dfs(grid, r, c - 1, cid);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int largestIsland(int[][] grid) {
+    int n = grid.length;
+    Map&lt;Integer, Integer&gt; size = new HashMap&lt;&gt;();
+    int cid = 2;
+    for (int r = 0; r &lt; n; r++) {
+        for (int c = 0; c &lt; n; c++) {
+            if (grid[r][c] == 1) {
+                size.put(cid, dfs(grid, r, c, cid));
+                cid++;
+            }
+        }
+    }
+    int best = 0;
+    for (int v : size.values()) best = Math.max(best, v);
+    int[][] dirs = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+    for (int r = 0; r &lt; n; r++) {
+        for (int c = 0; c &lt; n; c++) {
+            if (grid[r][c] == 0) {
+                Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+                for (int[] d : dirs) {
+                    int nr = r + d[0], nc = c + d[1];
+                    if (nr &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; grid[nr][nc] &gt; 1)
+                        seen.add(grid[nr][nc]);
+                }
+                int area = 1;
+                for (int id : seen) area += size.get(id);
+                best = Math.max(best, area);
+            }
+        }
+    }
+    return best;
+}
+private int dfs(int[][] grid, int r, int c, int cid) {
+    int n = grid.length;
+    if (r &lt; 0 || r &gt;= n || c &lt; 0 || c &gt;= n || grid[r][c] != 1) return 0;
+    grid[r][c] = cid;
+    return 1 + dfs(grid, r + 1, c, cid) + dfs(grid, r - 1, c, cid) + dfs(grid, r, c + 1, cid) + dfs(grid, r, c - 1, cid);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def largestIsland(grid):
+    n = len(grid)
+    size = {}
+    def dfs(r, c, cid):
+        if r &lt; 0 or r &gt;= n or c &lt; 0 or c &gt;= n or grid[r][c] != 1:
+            return 0
+        grid[r][c] = cid
+        return 1 + dfs(r + 1, c, cid) + dfs(r - 1, c, cid) + dfs(r, c + 1, cid) + dfs(r, c - 1, cid)
+    cid = 2
+    for r in range(n):
+        for c in range(n):
+            if grid[r][c] == 1:
+                size[cid] = dfs(r, c, cid)
+                cid += 1
+    best = max(size.values()) if size else 0
+    for r in range(n):
+        for c in range(n):
+            if grid[r][c] == 0:
+                seen = set()
+                for dr, dc in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
+                    nr, nc = r + dr, c + dc
+                    if 0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n and grid[nr][nc] &gt; 1:
+                        seen.add(grid[nr][nc])
+                best = max(best, 1 + sum([size[i] for i in seen]))
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initial binary grid.</strong> Two separate islands of size 3. Flipping one 0 might bridge them.</li>
+<li><strong>Label island 2.</strong> DFS paints island 2 and records area 3.</li>
+<li><strong>Label island 3.</strong> DFS paints island 3 and records area 3.</li>
+<li><strong>Try flipping (0,2).</strong> Unique neighbors: {2, 3}. Area = 1 + 6 = 7.</li>
+<li><strong>Try flipping (1,1).</strong> Unique neighbors: {3, 2}. Area = 1 + 6 = 7.</li>
+<li><strong>Try flipping (2,0).</strong> Unique neighbors: {3, 2}. Area = 1 + 6 = 7.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/number-of-islands-ii">Number of island II</a>. Next: <a href="/dsa-visual/p/swim-in-rising-water">Swim in rising water</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

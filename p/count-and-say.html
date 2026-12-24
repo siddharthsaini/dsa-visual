@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count and say (LeetCode 38) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Count and say, animated step by step with C++, Java and Python code. Term 1 is &quot;1&quot;. Each next term describes the previous term by run-length encoding (read…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-and-say">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Count and say (LeetCode 38) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Count and say, animated step by step with C++, Java and Python code. Term 1 is &quot;1&quot;. Each next term describes the previous term by run-length encoding (read…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-and-say">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count and say (LeetCode 38)","description":"Count and say, animated step by step with C++, Java and Python code. Term 1 is \"1\". Each next term describes the previous term by run-length encoding (read…","url":"https://www.siddharthsaini.com/dsa-visual/p/count-and-say","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 18 : Strings","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count and say","item":"https://www.siddharthsaini.com/dsa-visual/p/count-and-say"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 18 : Strings</p>
+<h1>Count and say</h1>
+<p>LeetCode 38 · Medium · Step 18 : Strings · Time O(total output) · Space O(output)</p>
+<p>Term 1 is <code>&quot;1&quot;</code>. Each next term describes the previous term by run-length encoding (read aloud: <code>&quot;11&quot;</code> → <code>&quot;21&quot;</code>, <code>&quot;21&quot;</code> → <code>&quot;1211&quot;</code>). Return term <code>n</code>.</p>
+<p>Example: <code>n = 4</code></p>
+<h2>The easy way</h2>
+<ol><li>Begin at term 1: &quot;1&quot;.</li><li>For each group of matching digits, push j right until the digit changes.</li><li>Write the run length (j − i), then the digit, and jump i to j.</li><li>Replace s with the new string and repeat n − 1 times.</li></ol>
+<p><strong>Remember:</strong> Repeat <code>n − 1</code> times: group consecutive equal digits with a pointer <code>j</code>, emit <code>count</code> then <code>digit</code>, and jump <code>i</code> straight to <code>j</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>string countAndSay(int n) {
+    string s = &quot;1&quot;;
+    for (int step = 0; step &lt; n - 1; step++) {
+        string out;
+        size_t i = 0;
+        while (i &lt; s.size()) {
+            size_t j = i;
+            while (j &lt; s.size() &amp;&amp; s[j] == s[i]) {
+                j++;
+            }
+            out += to_string(j - i);
+            out += s[i];
+            i = j;
+        }
+        s = out;
+    }
+    return s;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public String countAndSay(int n) {
+    String s = &quot;1&quot;;
+    for (int step = 0; step &lt; n - 1; step++) {
+        StringBuilder out = new StringBuilder();
+        int i = 0;
+        while (i &lt; s.length()) {
+            int j = i;
+            while (j &lt; s.length() &amp;&amp; s.charAt(j) == s.charAt(i)) {
+                j++;
+            }
+            out.append(j - i);
+            out.append(s.charAt(i));
+            i = j;
+        }
+        s = out.toString();
+    }
+    return s;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countAndSay(n):
+    s = &quot;1&quot;
+    for _ in range(n - 1):
+        out = []
+        i = 0
+        while i &lt; len(s):
+            j = i
+            while j &lt; len(s) and s[j] == s[i]:
+                j += 1
+            out.append(str(j - i))
+            out.append(s[i])
+            i = j
+        s = &quot;&quot;.join(out)
+    return s</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Term 1.</strong> Start with <code>&quot;1&quot;</code>. We transform it <code>n − 1 = 3</code> times.</li>
+<li><strong>Say &quot;1&quot;.</strong> 1 × &quot;1&quot; → append &quot;11&quot;.</li>
+<li><strong>Term 2 ready.</strong> Term 2 = &quot;11&quot;.</li>
+<li><strong>Say &quot;11&quot;.</strong> 2 × &quot;1&quot; → append &quot;21&quot;.</li>
+<li><strong>Term 3 ready.</strong> Term 3 = &quot;21&quot;.</li>
+<li><strong>Say &quot;2&quot;.</strong> 1 × &quot;2&quot; → append &quot;12&quot;.</li>
+<li><strong>Say &quot;1&quot;.</strong> 1 × &quot;1&quot; → append &quot;11&quot;.</li>
+<li><strong>Term 4 ready.</strong> Term 4 = &quot;1211&quot;.</li>
+<li><strong>Done!.</strong> The 4th term is &quot;1211&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/minimum-add-to-make-parentheses-valid">Minimum number of bracket reversals needed to make an expression balanced</a>. Next: <a href="/dsa-visual/p/find-the-index-of-the-first-occurrence-in-a-string">Hashing In Strings / Theory</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count Number of Substrings (LeetCode 992) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Count Number of Substrings, animated step by step with C++, Java and Python code. Count how many contiguous subarrays of nums contain **exactly** k distinct…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/subarrays-with-k-different-integers">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Count Number of Substrings (LeetCode 992) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Count Number of Substrings, animated step by step with C++, Java and Python code. Count how many contiguous subarrays of nums contain **exactly** k distinct…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/subarrays-with-k-different-integers">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count Number of Substrings (LeetCode 992)","description":"Count Number of Substrings, animated step by step with C++, Java and Python code. Count how many contiguous subarrays of nums contain **exactly** k distinct…","url":"https://www.siddharthsaini.com/dsa-visual/p/subarrays-with-k-different-integers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 5 : Strings [Basic and Medium]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count Number of Substrings","item":"https://www.siddharthsaini.com/dsa-visual/p/subarrays-with-k-different-integers"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 5 : Strings [Basic and Medium]</p>
+<h1>Count Number of Substrings</h1>
+<p>LeetCode 992 · Hard · Step 5 : Strings [Basic and Medium] · Time O(n) · Space O(k)</p>
+<p>Count how many contiguous subarrays of <code>nums</code> contain **exactly** <code>k</code> distinct integers.</p>
+<p>Example: <code>nums = [1, 2, 1, 2, 3], k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Rewrite &quot;exactly k distinct&quot; as &quot;at most k distinct&quot; minus &quot;at most k − 1 distinct&quot;.</li><li>Slide r right to grow the window. If too many distinct values appear, shrink l until it is valid again.</li><li>Every subarray ending at r and starting anywhere from l to r is valid: add r − l + 1.</li><li>Subtract the two counts to isolate subarrays with exactly k distinct values.</li></ol>
+<p><strong>Remember:</strong> Sliding windows cannot count &quot;exact k&quot; directly, because shrinking may skip valid subarrays. Instead compute <code>atMost(k) − atMost(k − 1)</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>int subarraysWithKDistinct(vector&lt;int&gt;&amp; nums, int k) {
+    auto atMost = [&amp;](int lim) {
+        unordered_map&lt;int, int&gt; cnt;
+        int l = 0, ans = 0;
+        for (int r = 0; r &lt; (int)nums.size(); r++) {
+            cnt[nums[r]]++;
+            while ((int)cnt.size() &gt; lim) {
+                cnt[nums[l]]--;
+                if (cnt[nums[l]] == 0) cnt.erase(nums[l]);
+                l++;
+            }
+            ans += r - l + 1;
+        }
+        return ans;
+    };
+    return atMost(k) - atMost(k - 1);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int subarraysWithKDistinct(int[] nums, int k) {
+    return atMost(nums, k) - atMost(nums, k - 1);
+}
+
+private int atMost(int[] nums, int lim) {
+    Map&lt;Integer, Integer&gt; cnt = new HashMap&lt;&gt;();
+    int l = 0, ans = 0;
+    for (int r = 0; r &lt; nums.length; r++) {
+        cnt.put(nums[r], cnt.getOrDefault(nums[r], 0) + 1);
+        while (cnt.size() &gt; lim) {
+            cnt.put(nums[l], cnt.get(nums[l]) - 1);
+            if (cnt.get(nums[l]) == 0) cnt.remove(nums[l]);
+            l++;
+        }
+        ans += r - l + 1;
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def subarraysWithKDistinct(nums, k):
+    def atMost(lim):
+        cnt = {}
+        l = 0
+        ans = 0
+        for r in range(len(nums)):
+            cnt[nums[r]] = cnt.get(nums[r], 0) + 1
+            while len(cnt) &gt; lim:
+                cnt[nums[l]] -= 1
+                if cnt[nums[l]] == 0:
+                    cnt.pop(nums[l])
+                l += 1
+            ans += r - l + 1
+        return ans
+    return atMost(k) - atMost(k - 1)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Exact k via subtraction.</strong> Notice this classic problem operates on an integer array. Compute <code>atMost(2) − atMost(1)</code> with two sliding windows.</li>
+<li><strong>atMost(2): r=0.</strong> Valid window [0..0] has 1 distinct value. Add 1 → <code>ans = 1</code>.</li>
+<li><strong>atMost(2): r=1.</strong> Valid window [0..1] has 2 distinct values. Add 2 → <code>ans = 3</code>.</li>
+<li><strong>atMost(2): r=2.</strong> Valid window [0..2] has 2 distinct values. Add 3 → <code>ans = 6</code>.</li>
+<li><strong>atMost(2): r=3.</strong> Valid window [0..3] has 2 distinct values. Add 4 → <code>ans = 10</code>.</li>
+<li><strong>atMost(2): r=4.</strong> Valid window [3..4] has 2 distinct values. Add 2 → <code>ans = 12</code>.</li>
+<li><strong>atMost(1): r=0.</strong> Valid window [0..0] has 1 distinct value. Add 1 → <code>ans = 1</code>.</li>
+<li><strong>atMost(1): r=1.</strong> Valid window [1..1] has 1 distinct value. Add 1 → <code>ans = 2</code>.</li>
+<li><strong>atMost(1): r=2.</strong> Valid window [2..2] has 1 distinct value. Add 1 → <code>ans = 3</code>.</li>
+<li><strong>atMost(1): r=3.</strong> Valid window [3..3] has 1 distinct value. Add 1 → <code>ans = 4</code>.</li>
+<li><strong>atMost(1): r=4.</strong> Valid window [4..4] has 1 distinct value. Add 1 → <code>ans = 5</code>.</li>
+<li><strong>Subtract: 12 − 5 = 7.</strong> There are 12 subarrays with ≤ 2 distinct and 5 with ≤ 1 distinct, leaving **7** with exactly 2 distinct.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/string-to-integer-atoi">Implement Atoi</a>. Next: <a href="/dsa-visual/p/longest-palindromic-substring">Longest Palindromic Substring[Do it without DP]</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

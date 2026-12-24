@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Counting Bits (LeetCode 338) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Counting Bits, animated step by step with Java and Python code. For every number from 0 to n, count the 1s in its binary form.">
-  <link rel="canonical" href="https://www.leet-visual.app/p/counting-bits">
+  <meta name="description" content="Counting Bits, animated step by step with C++, Java and Python code. For every number from 0 to n, count the 1s in its binary form.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/counting-bits">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Counting Bits (LeetCode 338) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Counting Bits, animated step by step with Java and Python code. For every number from 0 to n, count the 1s in its binary form.">
-  <meta property="og:url" content="https://www.leet-visual.app/p/counting-bits">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Counting Bits, animated step by step with C++, Java and Python code. For every number from 0 to n, count the 1s in its binary form.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/counting-bits">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Counting Bits (LeetCode 338)","description":"Counting Bits, animated step by step with Java and Python code. For every number from 0 to n, count the 1s in its binary form.","url":"https://www.leet-visual.app/p/counting-bits","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Bit Manipulation","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Counting Bits","item":"https://www.leet-visual.app/p/counting-bits"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Counting Bits (LeetCode 338)","description":"Counting Bits, animated step by step with C++, Java and Python code. For every number from 0 to n, count the 1s in its binary form.","url":"https://www.siddharthsaini.com/dsa-visual/p/counting-bits","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Bit Manipulation","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Counting Bits","item":"https://www.siddharthsaini.com/dsa-visual/p/counting-bits"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Bit Manipulation</p>
+<p><a href="/dsa-visual/">All problems</a> / Bit Manipulation</p>
 <h1>Counting Bits</h1>
 <p>LeetCode 338 · Easy · Bit Manipulation · Time O(n) · Space O(n)</p>
 <p>For every number from 0 to n, count the 1s in its binary form.</p>
@@ -42,6 +42,14 @@
 <h2>The easy way</h2>
 <ol><li>Zero has no 1s. Start from there.</li><li>Cut off the last bit: that smaller number is already solved. Add the bit you cut.</li><li>Each number takes one quick step.</li></ol>
 <p><strong>Remember:</strong> Dropping the last bit of i gives i &gt;&gt; 1, a smaller number we already solved. Add back the bit we dropped.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; countBits(int n) {
+    vector&lt;int&gt; ans(n + 1, 0);
+    for (int i = 1; i &lt;= n; i++) {
+        ans[i] = ans[i &gt;&gt; 1] + (i &amp; 1);
+    }
+    return ans;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int[] countBits(int n) {
     int[] ans = new int[n + 1];
@@ -65,12 +73,9 @@
 <li><strong>i = 5.</strong> 101 without its last bit is 010 (that is 2), which has 1. The last bit is 1. Total 2.</li>
 <li><strong>i = 6.</strong> 110 without its last bit is 011 (that is 3), which has 2. The last bit is 0. Total 2.</li>
 <li><strong>Table complete.</strong> Each entry took one lookup and one addition.</li></ol>
-<p>Previous: <a href="/p/edit-distance">Edit Distance</a>. Next: <a href="/p/single-number">Single Number</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/edit-distance">Edit Distance</a>. Next: <a href="/dsa-visual/p/single-number">Single Number</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Vertical Order Traversal of Binary Tree (LeetCode 987) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Vertical Order Traversal of Binary Tree, animated step by step with C++, Java and Python code. Group nodes by column from left to right. Within each column…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/vertical-order-traversal-of-a-binary-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Vertical Order Traversal of Binary Tree (LeetCode 987) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Vertical Order Traversal of Binary Tree, animated step by step with C++, Java and Python code. Group nodes by column from left to right. Within each column…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/vertical-order-traversal-of-a-binary-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Vertical Order Traversal of Binary Tree (LeetCode 987)","description":"Vertical Order Traversal of Binary Tree, animated step by step with C++, Java and Python code. Group nodes by column from left to right. Within each column…","url":"https://www.siddharthsaini.com/dsa-visual/p/vertical-order-traversal-of-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Vertical Order Traversal of Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/vertical-order-traversal-of-a-binary-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Vertical Order Traversal of Binary Tree</h1>
+<p>LeetCode 987 · Hard · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n log n) · Space O(n)</p>
+<p>Group nodes by column from left to right. Within each column, order by row (top to bottom) and break ties by value.</p>
+<p>Example: <code>root = [3, 9, 20, null, null, 15, 7]</code></p>
+<h2>The easy way</h2>
+<ol><li>Walk the tree and stamp each node with (column, row, value).</li><li>Going left subtracts 1 from column; going right adds 1. Both add 1 to row.</li><li>Sort all stamps so columns, then rows, then equal-spot values are ordered.</li><li>Group values sharing the same column.</li></ol>
+<p><strong>Remember:</strong> Tag every node with (col, row, val), sort the tuples naturally, and group consecutive entries with the same column.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; verticalTraversal(TreeNode* root) {
+    vector&lt;tuple&lt;int, int, int&gt;&gt; nodes;
+    dfs(root, 0, 0, nodes);
+    sort(nodes.begin(), nodes.end());
+    map&lt;int, vector&lt;int&gt;&gt; cols;
+    for (auto [c, r, v] : nodes) {
+        cols[c].push_back(v);
+    }
+    vector&lt;vector&lt;int&gt;&gt; ans;
+    for (auto&amp; [c, vals] : cols) ans.push_back(move(vals));
+    return ans;
+}
+void dfs(TreeNode* node, int r, int c, vector&lt;tuple&lt;int, int, int&gt;&gt;&amp; nodes) {
+    if (!node) return;
+    nodes.push_back({c, r, node-&gt;val});
+    dfs(node-&gt;left, r + 1, c - 1, nodes);
+    dfs(node-&gt;right, r + 1, c + 1, nodes);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;List&lt;Integer&gt;&gt; verticalTraversal(TreeNode root) {
+    List&lt;int[]&gt; nodes = new ArrayList&lt;&gt;();
+    dfs(root, 0, 0, nodes);
+    nodes.sort((a, b) -&gt; a[0] != b[0] ? a[0] - b[0] : a[1] != b[1] ? a[1] - b[1] : a[2] - b[2]);
+    Map&lt;Integer, List&lt;Integer&gt;&gt; cols = new TreeMap&lt;&gt;();
+    for (int[] t : nodes) {
+        cols.computeIfAbsent(t[0], k -&gt; new ArrayList&lt;&gt;()).add(t[2]);
+    }
+    return new ArrayList&lt;&gt;(cols.values());
+}
+private void dfs(TreeNode node, int r, int c, List&lt;int[]&gt; nodes) {
+    if (node == null) return;
+    nodes.add(new int[]{c, r, node.val});
+    dfs(node.left, r + 1, c - 1, nodes);
+    dfs(node.right, r + 1, c + 1, nodes);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def verticalTraversal(root):
+    nodes = []
+    def dfs(node, r, c):
+        if not node: return
+        nodes.append((c, r, node.val))
+        dfs(node.left, r + 1, c - 1)
+        dfs(node.right, r + 1, c + 1)
+    dfs(root, 0, 0)
+    nodes.sort()
+    cols = defaultdict(list)
+    for c, r, v in nodes:
+        cols[c].append(v)
+    return list(cols.values())</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Assign (col, row).</strong> Root is (0, 0). Left: c-1, r+1. Right: c+1, r+1.</li>
+<li><strong>Collect tuples.</strong> Gathered all (c, r, val) tuples.</li>
+<li><strong>Sort tuples.</strong> Order by col, then row, then value.</li>
+<li><strong>Group by column.</strong> Bucket values into vertical columns.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/boundary-of-binary-tree">Boundary Traversal of Binary Tree</a>. Next: <a href="/dsa-visual/p/symmetric-tree">Symmetric Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

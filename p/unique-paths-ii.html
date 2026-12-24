@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Grid Unique Paths 2 (LeetCode 63) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Grid Unique Paths 2, animated step by step with C++, Java and Python code. A robot moves only right or down from top-left to bottom-right, but some cells…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/unique-paths-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Grid Unique Paths 2 (LeetCode 63) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Grid Unique Paths 2, animated step by step with C++, Java and Python code. A robot moves only right or down from top-left to bottom-right, but some cells…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/unique-paths-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Grid Unique Paths 2 (LeetCode 63)","description":"Grid Unique Paths 2, animated step by step with C++, Java and Python code. A robot moves only right or down from top-left to bottom-right, but some cells…","url":"https://www.siddharthsaini.com/dsa-visual/p/unique-paths-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Grid Unique Paths 2","item":"https://www.siddharthsaini.com/dsa-visual/p/unique-paths-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Grid Unique Paths 2</h1>
+<p>LeetCode 63 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(R · C) · Space O(R · C)</p>
+<p>A robot moves only right or down from top-left to bottom-right, but some cells are blocked (1). How many unique paths exist?</p>
+<p>Example: <code>g = [[0, 0, 0], [0, 1, 0], [0, 0, 0]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Build an R × C table filled with zeros.</li><li>Skip any obstacle cell (leaving its count at 0), and put 1 in the open starting corner.</li><li>Every other open cell adds the ways from above and from the left. Return the bottom-right corner.</li></ol>
+<p><strong>Remember:</strong> Blocked cells have 0 paths. For any open cell, add the paths from above and from the left.</p>
+<h2>C++ solution</h2>
+<pre><code>int uniquePathsWithObstacles(vector&lt;vector&lt;int&gt;&gt;&amp; g) {
+    int R = g.size(), C = g[0].size();
+    vector&lt;vector&lt;int&gt;&gt; dp(R, vector&lt;int&gt;(C, 0));
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (g[r][c] == 1) {
+                continue;
+            }
+            if (r == 0 &amp;&amp; c == 0) {
+                dp[r][c] = 1;
+            } else {
+                int up = r &gt; 0 ? dp[r - 1][c] : 0;
+                int left = c &gt; 0 ? dp[r][c - 1] : 0;
+                dp[r][c] = up + left;
+            }
+        }
+    }
+    return dp[R - 1][C - 1];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int uniquePathsWithObstacles(int[][] g) {
+    int R = g.length, C = g[0].length;
+    int[][] dp = new int[R][C];
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (g[r][c] == 1) {
+                continue;
+            }
+            if (r == 0 &amp;&amp; c == 0) {
+                dp[r][c] = 1;
+            } else {
+                int up = r &gt; 0 ? dp[r - 1][c] : 0;
+                int left = c &gt; 0 ? dp[r][c - 1] : 0;
+                dp[r][c] = up + left;
+            }
+        }
+    }
+    return dp[R - 1][C - 1];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def uniquePathsWithObstacles(g):
+    R, C = len(g), len(g[0])
+    dp = [[0] * C for _ in range(R)]
+    for r in range(R):
+        for c in range(C):
+            if g[r][c] == 1:
+                continue
+            if r == 0 and c == 0:
+                dp[r][c] = 1
+            else:
+                up = dp[r - 1][c] if r &gt; 0 else 0
+                left = dp[r][c - 1] if c &gt; 0 else 0
+                dp[r][c] = up + left
+    return dp[R - 1][C - 1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Garden maze.</strong> Hedges mark blocked cells. The robot moves only right or down.</li>
+<li><strong>Start (0, 0).</strong> Open starting cell gets 1 way.</li>
+<li><strong>Cell (0, 1).</strong> Above: 0. Left: 1. Total ways: 1.</li>
+<li><strong>Cell (0, 2).</strong> Above: 0. Left: 1. Total ways: 1.</li>
+<li><strong>Cell (1, 0).</strong> Above: 1. Left: 0. Total ways: 1.</li>
+<li><strong>(1, 1) is blocked.</strong> Obstacle cell: 0 ways pass through here.</li>
+<li><strong>Cell (1, 2).</strong> Above: 1. Left: 0. Total ways: 1.</li>
+<li><strong>Cell (2, 0).</strong> Above: 1. Left: 0. Total ways: 1.</li>
+<li><strong>Cell (2, 1).</strong> Above: 0. Left: 1. Total ways: 1.</li>
+<li><strong>Cell (2, 2).</strong> Above: 1. Left: 1. Total ways: 2.</li>
+<li><strong>Bottom-right reached.</strong> There are 2 unique paths around the hedge.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/house-robber-ii">House Robber</a>. Next: <a href="/dsa-visual/p/minimum-path-sum">Minimum path sum in Grid</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

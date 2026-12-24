@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Surrounded Regions (dfs) (LeetCode 130) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Surrounded Regions (dfs), animated step by step with C++, Java and Python code. Flip every &quot;O&quot; region that is completely surrounded by &quot;X&quot; into &quot;X&quot;. Any &quot;O&quot;…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/surrounded-regions">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Surrounded Regions (dfs) (LeetCode 130) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Surrounded Regions (dfs), animated step by step with C++, Java and Python code. Flip every &quot;O&quot; region that is completely surrounded by &quot;X&quot; into &quot;X&quot;. Any &quot;O&quot;…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/surrounded-regions">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Surrounded Regions (dfs) (LeetCode 130)","description":"Surrounded Regions (dfs), animated step by step with C++, Java and Python code. Flip every \"O\" region that is completely surrounded by \"X\" into \"X\". Any \"O\"…","url":"https://www.siddharthsaini.com/dsa-visual/p/surrounded-regions","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Surrounded Regions (dfs)","item":"https://www.siddharthsaini.com/dsa-visual/p/surrounded-regions"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Surrounded Regions (dfs)</h1>
+<p>LeetCode 130 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(R × C) · Space O(R × C)</p>
+<p>Flip every &quot;O&quot; region that is completely surrounded by &quot;X&quot; into &quot;X&quot;. Any &quot;O&quot; connected to the border stays &quot;O&quot;.</p>
+<p>Example: <code>board = 4×4 grid with O pocket and border O</code></p>
+<h2>The easy way</h2>
+<ol><li>DFS marks any reachable &quot;O&quot; with a temporary symbol &quot;T&quot; meaning safe.</li><li>Start that DFS from every cell on the four borders of the board.</li><li>Now scan the grid: leftover &quot;O&quot;s are trapped so turn them into &quot;X&quot;; &quot;T&quot;s were safe so turn them back into &quot;O&quot;.</li><li>Return the updated board.</li></ol>
+<p><strong>Remember:</strong> Invert the problem: instead of testing whether a region is trapped, DFS from every border &quot;O&quot; and mark it safe (&quot;T&quot;). Then flip remaining &quot;O&quot; to &quot;X&quot; and restore &quot;T&quot; to &quot;O&quot;.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;char&gt;&gt; solve(vector&lt;vector&lt;char&gt;&gt;&amp; board) {
+    int R = board.size(), C = board[0].size();
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (r == 0 || r == R - 1 || c == 0 || c == C - 1)
+                dfs(board, r, c, R, C);
+        }
+    }
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (board[r][c] == 'O') board[r][c] = 'X';
+            else if (board[r][c] == 'T') board[r][c] = 'O';
+        }
+    }
+    return board;
+}
+void dfs(vector&lt;vector&lt;char&gt;&gt;&amp; board, int r, int c, int R, int C) {
+    if (r &lt; 0 || r &gt;= R || c &lt; 0 || c &gt;= C || board[r][c] != 'O') return;
+    board[r][c] = 'T';
+    dfs(board, r + 1, c, R, C); dfs(board, r - 1, c, R, C);
+    dfs(board, r, c + 1, R, C); dfs(board, r, c - 1, R, C);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>char[][] solve(char[][] board) {
+    int R = board.length, C = board[0].length;
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (r == 0 || r == R - 1 || c == 0 || c == C - 1)
+                dfs(board, r, c, R, C);
+        }
+    }
+    for (int r = 0; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            if (board[r][c] == 'O') board[r][c] = 'X';
+            else if (board[r][c] == 'T') board[r][c] = 'O';
+        }
+    }
+    return board;
+}
+void dfs(char[][] board, int r, int c, int R, int C) {
+    if (r &lt; 0 || r &gt;= R || c &lt; 0 || c &gt;= C || board[r][c] != 'O') return;
+    board[r][c] = 'T';
+    dfs(board, r + 1, c, R, C); dfs(board, r - 1, c, R, C);
+    dfs(board, r, c + 1, R, C); dfs(board, r, c - 1, R, C);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def solve(board):
+    R, C = len(board), len(board[0])
+    def dfs(r, c):
+        if r &lt; 0 or r &gt;= R or c &lt; 0 or c &gt;= C or board[r][c] != &quot;O&quot;:
+            return
+        board[r][c] = &quot;T&quot;
+        dfs(r + 1, c); dfs(r - 1, c); dfs(r, c + 1); dfs(r, c - 1)
+    for r in range(R):
+        for c in range(C):
+            if r in (0, R - 1) or c in (0, C - 1):
+                dfs(r, c)
+    for r in range(R):
+        for c in range(C):
+            if board[r][c] == &quot;O&quot;:
+                board[r][c] = &quot;X&quot;
+            elif board[r][c] == &quot;T&quot;:
+                board[r][c] = &quot;O&quot;
+    return board</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initial board.</strong> The center pocket of Os is surrounded by Xs. Cell (3, 1) touches the border.</li>
+<li><strong>Mark (3, 1) safe.</strong> Connected to the border, so temporarily change O to T.</li>
+<li><strong>Capture trapped Os.</strong> Every remaining O could not reach the border, so flip it to X.</li>
+<li><strong>Restore safe Ts.</strong> Turn safe Ts back to O. Only the surrounded pocket was captured.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/01-matrix">0/1 Matrix (Bfs Problem)</a>. Next: <a href="/dsa-visual/p/number-of-enclaves">Number of Enclaves [flood fill implementation - multisource]</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

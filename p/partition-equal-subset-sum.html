@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Partition Equal Subset Sum (LeetCode 416) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Partition Equal Subset Sum, animated step by step with C++, Java and Python code. Can you split nums into two subsets whose sums are equal?">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/partition-equal-subset-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Partition Equal Subset Sum (LeetCode 416) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Partition Equal Subset Sum, animated step by step with C++, Java and Python code. Can you split nums into two subsets whose sums are equal?">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/partition-equal-subset-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Partition Equal Subset Sum (LeetCode 416)","description":"Partition Equal Subset Sum, animated step by step with C++, Java and Python code. Can you split nums into two subsets whose sums are equal?","url":"https://www.siddharthsaini.com/dsa-visual/p/partition-equal-subset-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Partition Equal Subset Sum","item":"https://www.siddharthsaini.com/dsa-visual/p/partition-equal-subset-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Partition Equal Subset Sum</h1>
+<p>LeetCode 416 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n · target) · Space O(target)</p>
+<p>Can you split nums into two subsets whose sums are equal?</p>
+<p>Example: <code>nums = [1, 5, 11, 5]</code></p>
+<h2>The easy way</h2>
+<ol><li>An odd total can never split into two equal integers, so return False immediately.</li><li>Create a reachable array for sums 0 through total // 2, with sum 0 reachable by picking nothing.</li><li>For each number, walk sums backwards so each item is used at most once, marking s reachable if s − x already was.</li></ol>
+<p><strong>Remember:</strong> If the total sum is odd, splitting evenly is impossible. Otherwise check whether any subset adds up to total // 2 using 1D 0/1 knapsack DP updated backwards.</p>
+<h2>C++ solution</h2>
+<pre><code>bool canPartition(vector&lt;int&gt;&amp; nums) {
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    if (total % 2 == 1) {
+        return false;
+    }
+    int target = total / 2;
+    vector&lt;bool&gt; dp(target + 1, false);
+    dp[0] = true;
+    for (int x : nums) {
+        for (int s = target; s &gt;= x; s--) {
+            if (dp[s - x]) {
+                dp[s] = true;
+            }
+        }
+    }
+    return dp[target];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean canPartition(int[] nums) {
+    int total = 0;
+    for (int x : nums) total += x;
+    if (total % 2 == 1) {
+        return false;
+    }
+    int target = total / 2;
+    boolean[] dp = new boolean[target + 1];
+    dp[0] = true;
+    for (int x : nums) {
+        for (int s = target; s &gt;= x; s--) {
+            if (dp[s - x]) {
+                dp[s] = true;
+            }
+        }
+    }
+    return dp[target];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def canPartition(nums):
+    total = sum(nums)
+    if total % 2 == 1:
+        return False
+    target = total // 2
+    dp = [False] * (target + 1)
+    dp[0] = True
+    for x in nums:
+        for s in range(target, x - 1, -1):
+            if dp[s - x]:
+                dp[s] = True
+    return dp[target]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Target is 11.</strong> Total is 22 (even), so we just need a subset summing to 11. Only 0 is reachable yet.</li>
+<li><strong>Process 1.</strong> Scan backwards: 1 unlocks sum 1.</li>
+<li><strong>Process 5.</strong> Scan backwards: 5 unlocks sums 5, 6.</li>
+<li><strong>Process 11.</strong> Scan backwards: 11 unlocks sum 11.</li>
+<li><strong>Process 5.</strong> Scan backwards: 5 unlocks sum 10.</li>
+<li><strong>Equal split found.</strong> <code>dp[11]</code> is True, so [1, 5, 5] and [11] partition equally.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/minimum-falling-path-sum">Minimum/Maximum Falling Path Sum</a>. Next: <a href="/dsa-visual/p/partition-array-into-two-arrays-to-minimize-sum-difference">Partition Set Into 2 Subsets With Min Absolute Sum Diff</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

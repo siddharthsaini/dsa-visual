@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Check if two trees are identical or not (LeetCode 100) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Check if two trees are identical or not, animated step by step with C++, Java and Python code. Return true if two binary trees have the exact same shape and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/same-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Check if two trees are identical or not (LeetCode 100) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Check if two trees are identical or not, animated step by step with C++, Java and Python code. Return true if two binary trees have the exact same shape and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/same-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Check if two trees are identical or not (LeetCode 100)","description":"Check if two trees are identical or not, animated step by step with C++, Java and Python code. Return true if two binary trees have the exact same shape and…","url":"https://www.siddharthsaini.com/dsa-visual/p/same-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Check if two trees are identical or not","item":"https://www.siddharthsaini.com/dsa-visual/p/same-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Check if two trees are identical or not</h1>
+<p>LeetCode 100 · Easy · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(height)</p>
+<p>Return true if two binary trees have the exact same shape and matching node values.</p>
+<p>Example: <code>p = [1, 2, 3], q = [1, 2, 3]</code></p>
+<h2>The easy way</h2>
+<ol><li>Two empty spots match.</li><li>If only one is empty, or their numbers differ, they are not identical.</li><li>Otherwise both left sides and both right sides must match.</li></ol>
+<p><strong>Remember:</strong> Walk both trees together. Both empty matches, one empty or mismatched values fail, otherwise both left and right must match.</p>
+<h2>C++ solution</h2>
+<pre><code>bool isSameTree(TreeNode* p, TreeNode* q) {
+    if (!p &amp;&amp; !q) return true;
+    if (!p || !q || p-&gt;val != q-&gt;val) return false;
+    return isSameTree(p-&gt;left, q-&gt;left) &amp;&amp; isSameTree(p-&gt;right, q-&gt;right);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public boolean isSameTree(TreeNode p, TreeNode q) {
+    if (p == null &amp;&amp; q == null) return true;
+    if (p == null || q == null || p.val != q.val) return false;
+    return isSameTree(p.left, q.left) &amp;&amp; isSameTree(p.right, q.right);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isSameTree(p, q):
+    if not p and not q: return True
+    if not p or not q or p.val != q.val: return False
+    return isSameTree(p.left, q.left) and isSameTree(p.right, q.right)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Compare in lockstep.</strong> Walk p and q together, checking shape and value at each step.</li>
+<li><strong>Compare 1 and 1.</strong> Values match. Recurse into left and right pairs.</li>
+<li><strong>Compare 2 and 2.</strong> Values match. Recurse into left and right pairs.</li>
+<li><strong>Compare 3 and 3.</strong> Values match. Recurse into left and right pairs.</li>
+<li><strong>Identical.</strong> Both trees match everywhere: true.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/binary-tree-maximum-path-sum">Maximum path sum</a>. Next: <a href="/dsa-visual/p/binary-tree-zigzag-level-order-traversal">Zig Zag Traversal of Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

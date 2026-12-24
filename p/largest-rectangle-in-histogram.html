@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Largest rectangle in a histogram (LeetCode 84) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Largest rectangle in a histogram, animated step by step with C++, Java and Python code. Given bar heights of width 1, find the area of the largest rectangle…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/largest-rectangle-in-histogram">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Largest rectangle in a histogram (LeetCode 84) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Largest rectangle in a histogram, animated step by step with C++, Java and Python code. Given bar heights of width 1, find the area of the largest rectangle…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/largest-rectangle-in-histogram">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Largest rectangle in a histogram (LeetCode 84)","description":"Largest rectangle in a histogram, animated step by step with C++, Java and Python code. Given bar heights of width 1, find the area of the largest rectangle…","url":"https://www.siddharthsaini.com/dsa-visual/p/largest-rectangle-in-histogram","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Largest rectangle in a histogram","item":"https://www.siddharthsaini.com/dsa-visual/p/largest-rectangle-in-histogram"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Largest rectangle in a histogram</h1>
+<p>LeetCode 84 · Hard · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(n)</p>
+<p>Given bar heights of width 1, find the area of the largest rectangle inside the histogram.</p>
+<p>Example: <code>heights = [2, 1, 5, 6, 2, 3]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep an increasing stack of bar indices still waiting for a shorter bar to their right.</li><li>Append a sentinel height 0 at i = n so every remaining bar gets closed and measured.</li><li>When popping height h, its width stretches from just after the new top to just before i.</li></ol>
+<p><strong>Remember:</strong> Keep a monotonic increasing stack of bar indices. When a shorter bar arrives, the popped bar’s rectangle stretches between its previous smaller index on the stack and the current index i.</p>
+<h2>C++ solution</h2>
+<pre><code>int largestRectangleArea(vector&lt;int&gt;&amp; heights) {
+    stack&lt;int&gt; st;
+    int best = 0;
+    int n = heights.size();
+    for (int i = 0; i &lt;= n; i++) {
+        int cur = i &lt; n ? heights[i] : 0;
+        while (!st.empty() &amp;&amp; heights[st.top()] &gt; cur) {
+            int h = heights[st.top()]; st.pop();
+            int w = st.empty() ? i : i - st.top() - 1;
+            best = max(best, h * w);
+        }
+        st.push(i);
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int largestRectangleArea(int[] heights) {
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+    int best = 0;
+    int n = heights.length;
+    for (int i = 0; i &lt;= n; i++) {
+        int cur = i &lt; n ? heights[i] : 0;
+        while (!st.isEmpty() &amp;&amp; heights[st.peek()] &gt; cur) {
+            int h = heights[st.pop()];
+            int w = st.isEmpty() ? i : i - st.peek() - 1;
+            best = Math.max(best, h * w);
+        }
+        st.push(i);
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def largestRectangleArea(heights):
+    st = []
+    best = 0
+    n = len(heights)
+    for i in range(n + 1):
+        cur = heights[i] if i &lt; n else 0
+        while st and heights[st[-1]] &gt; cur:
+            h = heights[st.pop()]
+            w = i if not st else i - st[-1] - 1
+            best = max(best, h * w)
+        st.append(i)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Increasing stack of bar indices. Sentinel height 0 at i = 6 flushes the rest.</li>
+<li><strong>Push idx 0 (h=2).</strong> This bar waits to see how far right it can stretch.</li>
+<li><strong>Pop bar 0 (h=2).</strong> Spans [0..0] (w=1) -&gt; area 2×1 = 2. best = 2.</li>
+<li><strong>Push idx 1 (h=1).</strong> This bar waits to see how far right it can stretch.</li>
+<li><strong>Push idx 2 (h=5).</strong> This bar waits to see how far right it can stretch.</li>
+<li><strong>Push idx 3 (h=6).</strong> This bar waits to see how far right it can stretch.</li>
+<li><strong>Pop bar 3 (h=6).</strong> Spans [3..3] (w=1) -&gt; area 6×1 = 6. best = 6.</li>
+<li><strong>Pop bar 2 (h=5).</strong> Spans [2..3] (w=2) -&gt; area 5×2 = 10. best = 10.</li>
+<li><strong>Push idx 4 (h=2).</strong> This bar waits to see how far right it can stretch.</li>
+<li><strong>Push idx 5 (h=3).</strong> This bar waits to see how far right it can stretch.</li>
+<li><strong>Pop bar 5 (h=3).</strong> Spans [5..5] (w=1) -&gt; area 3×1 = 3. best = 10.</li>
+<li><strong>Pop bar 4 (h=2).</strong> Spans [2..5] (w=4) -&gt; area 2×4 = 8. best = 10.</li>
+<li><strong>Pop bar 1 (h=1).</strong> Spans [0..5] (w=6) -&gt; area 1×6 = 6. best = 10.</li>
+<li><strong>Largest rectangle: 10.</strong> Bars 2 and 3 give height 5 × width 2 = 10.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/remove-k-digits">Remove k Digits</a>. Next: <a href="/dsa-visual/p/maximal-rectangle">Maximal Rectangles</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

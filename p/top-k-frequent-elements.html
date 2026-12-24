@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>K most frequent elements (LeetCode 347) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="K most frequent elements, animated step by step with C++, Java and Python code. Given an integer array nums and an integer k, return the k most frequent…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/top-k-frequent-elements">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="K most frequent elements (LeetCode 347) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="K most frequent elements, animated step by step with C++, Java and Python code. Given an integer array nums and an integer k, return the k most frequent…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/top-k-frequent-elements">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"K most frequent elements (LeetCode 347)","description":"K most frequent elements, animated step by step with C++, Java and Python code. Given an integer array nums and an integer k, return the k most frequent…","url":"https://www.siddharthsaini.com/dsa-visual/p/top-k-frequent-elements","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"K most frequent elements","item":"https://www.siddharthsaini.com/dsa-visual/p/top-k-frequent-elements"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>K most frequent elements</h1>
+<p>LeetCode 347 · Medium · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(n log k) · Space O(n)</p>
+<p>Given an integer array nums and an integer k, return the k most frequent elements.</p>
+<p>Example: <code>nums = [1, 1, 1, 2, 2, 3], k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Count how many times each number appears in nums.</li><li>Push (frequency, number) into a min-heap and evict the lowest frequency whenever the heap grows past k.</li><li>Only the k most frequent numbers survive inside the heap.</li></ol>
+<p><strong>Remember:</strong> Count frequencies in a map, then push (freq, num) pairs into a min-heap of size k. Whenever size exceeds k, pop the least frequent element.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; topKFrequent(vector&lt;int&gt;&amp; nums, int k) {
+    unordered_map&lt;int, int&gt; count;
+    for (int x : nums) count[x]++;
+    using P = pair&lt;int, int&gt;;
+    priority_queue&lt;P, vector&lt;P&gt;, greater&lt;P&gt;&gt; heap;
+    for (auto&amp; [num, freq] : count) {
+        heap.push({freq, num});
+        if ((int)heap.size() &gt; k) {
+            heap.pop();
+        }
+    }
+    vector&lt;int&gt; ans;
+    while (!heap.empty()) { ans.push_back(heap.top().second); heap.pop(); }
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] topKFrequent(int[] nums, int k) {
+    Map&lt;Integer, Integer&gt; count = new HashMap&lt;&gt;();
+    for (int x : nums) count.put(x, count.getOrDefault(x, 0) + 1);
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; a[0] - b[0]);
+    for (var e : count.entrySet()) {
+        heap.add(new int[]{e.getValue(), e.getKey()});
+        if (heap.size() &gt; k) {
+            heap.poll();
+        }
+    }
+    int[] ans = new int[k];
+    for (int i = 0; i &lt; k; i++) ans[i] = heap.poll()[1];
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def topKFrequent(nums, k):
+    count = Counter(nums)
+    heap = []
+    for num, freq in count.items():
+        heappush(heap, (freq, num))
+        if len(heap) &gt; k:
+            heappop(heap)
+    return [num for freq, num in heap]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Count frequencies.</strong> 1 appears 3 times, 2 appears 2 times, 3 appears 1 time.</li>
+<li><strong>Push (f=3:1).</strong> Heap has 1 ≤ 2 entries.</li>
+<li><strong>Push (f=2:2).</strong> Heap has 2 ≤ 2 entries.</li>
+<li><strong>Push (f=1:3), pop (f=1:3).</strong> Heap exceeded size 2, so pop the rarest entry (f=1:3).</li>
+<li><strong>Return survivors.</strong> The 2 most frequent elements are [2, 1].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-median-from-data-stream">Find Median from Data Stream</a>. Next: <a href="/dsa-visual/p/maximum-xor-of-two-numbers-in-an-array">Maximum XOR of two numbers in an array</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

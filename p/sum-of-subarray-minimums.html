@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Sum of subarray minimum (LeetCode 907) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Sum of subarray minimum, animated step by step with C++, Java and Python code. Return the sum of min(b) over every contiguous subarray b of nums, modulo 10⁹…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/sum-of-subarray-minimums">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Sum of subarray minimum (LeetCode 907) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Sum of subarray minimum, animated step by step with C++, Java and Python code. Return the sum of min(b) over every contiguous subarray b of nums, modulo 10⁹…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/sum-of-subarray-minimums">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sum of subarray minimum (LeetCode 907)","description":"Sum of subarray minimum, animated step by step with C++, Java and Python code. Return the sum of min(b) over every contiguous subarray b of nums, modulo 10⁹…","url":"https://www.siddharthsaini.com/dsa-visual/p/sum-of-subarray-minimums","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Sum of subarray minimum","item":"https://www.siddharthsaini.com/dsa-visual/p/sum-of-subarray-minimums"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Sum of subarray minimum</h1>
+<p>LeetCode 907 · Medium · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(n)</p>
+<p>Return the sum of min(b) over every contiguous subarray b of nums, modulo 10⁹ + 7.</p>
+<p>Example: <code>nums = [3, 1, 2, 4]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep an increasing stack of indices so each value sees its previous smaller on its left.</li><li>Add a sentinel -1 at i = n. When cur &lt;= stack top, pop mid — i is its next smaller-or-equal index.</li><li>mid is the min for left × right subarrays. Sum nums[mid] × left × right mod 10⁹ + 7.</li></ol>
+<p><strong>Remember:</strong> Instead of checking all O(n²) subarrays, use a monotonic increasing stack to count for each nums[mid] how many subarrays have it as their minimum: left × right.</p>
+<h2>C++ solution</h2>
+<pre><code>int sumSubarrayMins(vector&lt;int&gt;&amp; nums) {
+    constexpr long long MOD = 1'000'000'007LL;
+    stack&lt;int&gt; st;
+    long long ans = 0;
+    int n = nums.size();
+    for (int i = 0; i &lt;= n; i++) {
+        int cur = i &lt; n ? nums[i] : -1;
+        while (!st.empty() &amp;&amp; nums[st.top()] &gt;= cur) {
+            int mid = st.top(); st.pop();
+            long long left = mid - (st.empty() ? -1 : st.top());
+            long long right = i - mid;
+            ans = (ans + nums[mid] * left * right) % MOD;
+        }
+        st.push(i);
+    }
+    return static_cast&lt;int&gt;(ans);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int sumSubarrayMins(int[] nums) {
+    int MOD = 1000000007;
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+    long ans = 0;
+    int n = nums.length;
+    for (int i = 0; i &lt;= n; i++) {
+        int cur = i &lt; n ? nums[i] : -1;
+        while (!st.isEmpty() &amp;&amp; nums[st.peek()] &gt;= cur) {
+            int mid = st.pop();
+            long left = mid - (st.isEmpty() ? -1 : st.peek());
+            long right = i - mid;
+            ans = (ans + nums[mid] * left * right) % MOD;
+        }
+        st.push(i);
+    }
+    return (int) ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def sumSubarrayMins(nums):
+    MOD = 1000000007
+    st = []
+    ans = 0
+    n = len(nums)
+    for i in range(n + 1):
+        cur = nums[i] if i &lt; n else -1
+        while st and nums[st[-1]] &gt;= cur:
+            mid = st.pop()
+            left = mid - (st[-1] if st else -1)
+            right = i - mid
+            ans = (ans + nums[mid] * left * right) % MOD
+        st.append(i)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Each element contributes val × left × right when popped by a smaller value (or sentinel -1).</li>
+<li><strong>Push idx 0 (3).</strong> Stack stays increasing: indices waiting for a smaller value.</li>
+<li><strong>Pop mid=0 (3).</strong> left=1, right=1 -&gt; +3×1×1 = +3. Total=3.</li>
+<li><strong>Push idx 1 (1).</strong> Stack stays increasing: indices waiting for a smaller value.</li>
+<li><strong>Push idx 2 (2).</strong> Stack stays increasing: indices waiting for a smaller value.</li>
+<li><strong>Push idx 3 (4).</strong> Stack stays increasing: indices waiting for a smaller value.</li>
+<li><strong>Pop mid=3 (4).</strong> left=1, right=1 -&gt; +4×1×1 = +4. Total=7.</li>
+<li><strong>Pop mid=2 (2).</strong> left=1, right=2 -&gt; +2×1×2 = +4. Total=11.</li>
+<li><strong>Pop mid=1 (1).</strong> left=2, right=3 -&gt; +1×2×3 = +6. Total=17.</li>
+<li><strong>Total sum: 17.</strong> Every one of the 10 subarrays contributed its minimum once.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/trapping-rain-water">Trapping Rainwater</a>. Next: <a href="/dsa-visual/p/sum-of-subarray-ranges">Sum of subarray ranges</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Target Sum (LeetCode 494) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Target Sum, animated step by step with C++, Java and Python code. Assign + or − in front of every integer in nums. How many ways make the expression equal…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/target-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Target Sum (LeetCode 494) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Target Sum, animated step by step with C++, Java and Python code. Assign + or − in front of every integer in nums. How many ways make the expression equal…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/target-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Target Sum (LeetCode 494)","description":"Target Sum, animated step by step with C++, Java and Python code. Assign + or − in front of every integer in nums. How many ways make the expression equal…","url":"https://www.siddharthsaini.com/dsa-visual/p/target-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Target Sum","item":"https://www.siddharthsaini.com/dsa-visual/p/target-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Target Sum</h1>
+<p>LeetCode 494 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n · need) · Space O(need)</p>
+<p>Assign + or − in front of every integer in nums. How many ways make the expression equal target?</p>
+<p>Example: <code>nums = [1, 1, 1, 1, 1], target = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>If target is impossible (too large or wrong parity), return 0 right away.</li><li>Compute need = (total + target) // 2 and seed dp[0] = 1 (one way to make sum 0).</li><li>Count subsets summing to need with backwards 0/1 knapsack updates.</li></ol>
+<p><strong>Remember:</strong> Split numbers into a + group (P) and a − group (N). Since P − N = target and P + N = total, we simply count subsets that sum to need = (total + target) // 2.</p>
+<h2>C++ solution</h2>
+<pre><code>int findTargetSumWays(vector&lt;int&gt;&amp; nums, int target) {
+    int total = accumulate(nums.begin(), nums.end(), 0);
+    if (abs(target) &gt; total || (total + target) % 2 == 1) {
+        return 0;
+    }
+    int need = (total + target) / 2;
+    vector&lt;int&gt; dp(need + 1, 0);
+    dp[0] = 1;
+    for (int x : nums) {
+        for (int s = need; s &gt;= x; s--) {
+            dp[s] += dp[s - x];
+        }
+    }
+    return dp[need];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int findTargetSumWays(int[] nums, int target) {
+    int total = 0;
+    for (int x : nums) total += x;
+    if (Math.abs(target) &gt; total || (total + target) % 2 == 1) {
+        return 0;
+    }
+    int need = (total + target) / 2;
+    int[] dp = new int[need + 1];
+    dp[0] = 1;
+    for (int x : nums) {
+        for (int s = need; s &gt;= x; s--) {
+            dp[s] += dp[s - x];
+        }
+    }
+    return dp[need];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findTargetSumWays(nums, target):
+    total = sum(nums)
+    if abs(target) &gt; total or (total + target) % 2 == 1:
+        return 0
+    need = (total + target) // 2
+    dp = [0] * (need + 1)
+    dp[0] = 1
+    for x in nums:
+        for s in range(need, x - 1, -1):
+            dp[s] += dp[s - x]
+    return dp[need]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Reduce to subset sum.</strong> total = 5, target = 3 → <code>need = (5 + 3) / 2 = 4</code>. Count ways to pick a sum of 4.</li>
+<li><strong>Include item 0 (1).</strong> Add counts from s − 1 walking backwards: [1, 1, 0, 0, 0].</li>
+<li><strong>Include item 1 (1).</strong> Add counts from s − 1 walking backwards: [1, 2, 1, 0, 0].</li>
+<li><strong>Include item 2 (1).</strong> Add counts from s − 1 walking backwards: [1, 3, 3, 1, 0].</li>
+<li><strong>Include item 3 (1).</strong> Add counts from s − 1 walking backwards: [1, 4, 6, 4, 1].</li>
+<li><strong>Include item 4 (1).</strong> Add counts from s − 1 walking backwards: [1, 5, 10, 10, 5].</li>
+<li><strong>Five assignments.</strong> Choose which one of the five 1s gets the minus sign: 5 ways.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/coin-change">Minimum Coins</a>. Next: <a href="/dsa-visual/p/coin-change-ii">Coin Change 2</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Path Sum III (LeetCode 437) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/path-sum-iii">
+  <meta name="description" content="Path Sum III, animated step by step with C++, Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/path-sum-iii">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Path Sum III (LeetCode 437) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/path-sum-iii">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Path Sum III, animated step by step with C++, Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/path-sum-iii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Path Sum III (LeetCode 437)","description":"Path Sum III, animated step by step with Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at any…","url":"https://www.leet-visual.app/p/path-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Path Sum III","item":"https://www.leet-visual.app/p/path-sum-iii"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Path Sum III (LeetCode 437)","description":"Path Sum III, animated step by step with C++, Java and Python code. Count the downward paths whose values add up to the target. A path can start and end at…","url":"https://www.siddharthsaini.com/dsa-visual/p/path-sum-iii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · DFS","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Path Sum III","item":"https://www.siddharthsaini.com/dsa-visual/p/path-sum-iii"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Binary Tree · DFS</p>
+<p><a href="/dsa-visual/">All problems</a> / Binary Tree · DFS</p>
 <h1>Path Sum III</h1>
 <p>LeetCode 437 · Medium · Binary Tree · DFS · Time O(n) · Space O(height)</p>
 <p>Count the downward paths whose values add up to the target. A path can start and end at any node.</p>
@@ -42,6 +42,23 @@
 <h2>The easy way</h2>
 <ol><li>Keep a running total from the top down to here.</li><li>Did we have the total (now − target) earlier? Then the piece in between adds up to target.</li><li>Save this total for the nodes below. Remove it when going back up.</li></ol>
 <p><strong>Remember:</strong> Keep the running sum from the root. If an earlier point on this path had sum (current − target), the stretch between there and here adds up to the target.</p>
+<h2>C++ solution</h2>
+<pre><code>unordered_map&lt;long long, int&gt; seen;
+
+int pathSum(TreeNode* root, int target) {
+    seen[0] = 1;
+    return dfs(root, 0LL, target);
+}
+
+int dfs(TreeNode* node, long long cur, int target) {
+    if (!node) return 0;
+    cur += node-&gt;val;
+    int ans = seen.count(cur - target) ? seen[cur - target] : 0;
+    seen[cur]++;
+    ans += dfs(node-&gt;left, cur, target) + dfs(node-&gt;right, cur, target);
+    seen[cur]--;
+    return ans;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>private Map&lt;Long, Integer&gt; seen = new HashMap&lt;&gt;();
 
@@ -83,12 +100,9 @@ private int dfs(TreeNode node, long cur, int target) {
 <li><strong>Node -3.</strong> Running sum is 7. Look for 7 − 8 = -1 in <code>seen</code>. Not there.</li>
 <li><strong>Node 11.</strong> Running sum is 18. Look for 18 − 8 = 10 in <code>seen</code>. It is there, so a path ending here adds to 8.</li>
 <li><strong>Paths counted.</strong> 3 paths add up to 8. On the way back up, each sum was removed from <code>seen</code> so it never leaked into another branch.</li></ol>
-<p>Previous: <a href="/p/count-good-nodes-in-binary-tree">Count Good Nodes in Binary Tree</a>. Next: <a href="/p/longest-zigzag-path-in-a-binary-tree">Longest ZigZag Path in a Binary Tree</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/count-good-nodes-in-binary-tree">Count Good Nodes in Binary Tree</a>. Next: <a href="/dsa-visual/p/longest-zigzag-path-in-a-binary-tree">Longest ZigZag Path in a Binary Tree</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

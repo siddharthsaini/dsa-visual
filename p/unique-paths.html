@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Unique Paths (LeetCode 62) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Unique Paths, animated step by step with Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many different…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/unique-paths">
+  <meta name="description" content="Unique Paths, animated step by step with C++, Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/unique-paths">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Unique Paths (LeetCode 62) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Unique Paths, animated step by step with Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many different…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/unique-paths">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Unique Paths, animated step by step with C++, Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/unique-paths">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Unique Paths (LeetCode 62)","description":"Unique Paths, animated step by step with Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many different…","url":"https://www.leet-visual.app/p/unique-paths","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Unique Paths","item":"https://www.leet-visual.app/p/unique-paths"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Unique Paths (LeetCode 62)","description":"Unique Paths, animated step by step with C++, Java and Python code. A robot starts in the top-left of a grid and can only move right or down. How many…","url":"https://www.siddharthsaini.com/dsa-visual/p/unique-paths","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Unique Paths","item":"https://www.siddharthsaini.com/dsa-visual/p/unique-paths"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / DP · Multidimensional</p>
+<p><a href="/dsa-visual/">All problems</a> / DP · Multidimensional</p>
 <h1>Unique Paths</h1>
 <p>LeetCode 62 · Medium · DP · Multidimensional · Time O(m · n) · Space O(m · n)</p>
 <p>A robot starts in the top-left of a grid and can only move right or down. How many different routes reach the bottom-right?</p>
@@ -42,6 +42,16 @@
 <h2>The easy way</h2>
 <ol><li>Along the top and the left edge there is only one way.</li><li>Every other cell = ways from above + ways from the left.</li><li>The bottom-right corner is the answer.</li></ol>
 <p><strong>Remember:</strong> Every cell is entered from above or from the left, so its route count is the sum of those two cells.</p>
+<h2>C++ solution</h2>
+<pre><code>int uniquePaths(int m, int n) {
+    vector&lt;vector&lt;int&gt;&gt; dp(m, vector&lt;int&gt;(n, 1));
+    for (int r = 1; r &lt; m; r++) {
+        for (int c = 1; c &lt; n; c++) {
+            dp[r][c] = dp[r - 1][c] + dp[r][c - 1];
+        }
+    }
+    return dp[m - 1][n - 1];
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int uniquePaths(int m, int n) {
     int[][] dp = new int[m][n];
@@ -71,12 +81,9 @@
 <li><strong>Cell (2, 3).</strong> From above: 4. From the left: 6. Together 10.</li>
 <li><strong>Cell (2, 4).</strong> From above: 5. From the left: 10. Together 15.</li>
 <li><strong>Bottom-right corner.</strong> There are 15 routes.</li></ol>
-<p>Previous: <a href="/p/domino-and-tromino-tiling">Domino and Tromino Tiling</a>. Next: <a href="/p/longest-common-subsequence">Longest Common Subsequence</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/domino-and-tromino-tiling">Domino and Tromino Tiling</a>. Next: <a href="/dsa-visual/p/longest-common-subsequence">Longest Common Subsequence</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

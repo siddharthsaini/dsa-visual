@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count Good numbers (LeetCode 1922) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Count Good numbers, animated step by step with C++, Java and Python code. A digit string of length n is good if digits at even indices are even (0,2,4,6,8)…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-good-numbers">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Count Good numbers (LeetCode 1922) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Count Good numbers, animated step by step with C++, Java and Python code. A digit string of length n is good if digits at even indices are even (0,2,4,6,8)…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-good-numbers">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count Good numbers (LeetCode 1922)","description":"Count Good numbers, animated step by step with C++, Java and Python code. A digit string of length n is good if digits at even indices are even (0,2,4,6,8)…","url":"https://www.siddharthsaini.com/dsa-visual/p/count-good-numbers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count Good numbers","item":"https://www.siddharthsaini.com/dsa-visual/p/count-good-numbers"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Count Good numbers</h1>
+<p>LeetCode 1922 · Medium · Step 7 : Recursion [PatternWise] · Time O(log n) · Space O(log n)</p>
+<p>A digit string of length n is good if digits at even indices are even (0,2,4,6,8) and digits at odd indices are prime (2,3,5,7). Count good strings modulo 10⁹ + 7.</p>
+<p>Example: <code>n = 4</code></p>
+<h2>The easy way</h2>
+<ol><li>Fix the modulus MOD = 10⁹ + 7 so large counts never overflow.</li><li>Write recursive binary exponentiation modulo MOD.</li><li>Count even and odd positions, then multiply 5^even by 4^odd modulo MOD.</li></ol>
+<p><strong>Remember:</strong> Every even index has 5 choices and every odd index has 4 choices. There are (n + 1) // 2 even positions and n // 2 odd positions, so the answer is 5^even × 4^odd mod (10⁹ + 7) using fast exponentiation.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+    static constexpr long long MOD = 1'000'000'007LL;
+public:
+    int countGoodNumbers(long long n) {
+        long long even = (n + 1) / 2;
+        long long odd = n / 2;
+        return static_cast&lt;int&gt;((power(5, even) * power(4, odd)) % MOD);
+    }
+private:
+    long long power(long long a, long long k) {
+        if (k == 0)
+            return 1;
+        long long half = power(a, k / 2);
+        long long res = (half * half) % MOD;
+        if (k % 2 == 1)
+            res = (res * a) % MOD;
+        return res;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    static final long MOD = 1_000_000_007L;
+    public int countGoodNumbers(long n) {
+        long even = (n + 1) / 2;
+        long odd = n / 2;
+        return (int) ((power(5, even) * power(4, odd)) % MOD);
+    }
+    long power(long a, long k) {
+        if (k == 0)
+            return 1;
+        long half = power(a, k / 2);
+        long res = (half * half) % MOD;
+        if (k % 2 == 1)
+            res = (res * a) % MOD;
+        return res;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countGoodNumbers(n):
+    MOD = 1000000007
+    def power(a, k):
+        if k == 0:
+            return 1
+        half = power(a, k // 2)
+        res = (half * half) % MOD
+        if k % 2 == 1:
+            res = (res * a) % MOD
+        return res
+    even = (n + 1) // 2
+    odd = n // 2
+    return (power(5, even) * power(4, odd)) % MOD</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Choices per position.</strong> Indices 0 and 2 are even (5 choices: 0,2,4,6,8). Indices 1 and 3 are odd (4 choices: 2,3,5,7).</li>
+<li><strong>Count even positions.</strong> Compute 5^2 via power(5, 2): power(5, 1) = 5, then 5 × 5 = 25.</li>
+<li><strong>Count odd positions.</strong> Compute 4^2 via power(4, 2): power(4, 1) = 4, then 4 × 4 = 16.</li>
+<li><strong>Multiply modulo MOD.</strong> (25 × 16) % (10⁹ + 7) = 400 good strings of length 4.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/powx-n">Pow(x, n)</a>. Next: <a href="/dsa-visual/p/generate-parentheses">Generate Paranthesis</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

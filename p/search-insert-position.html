@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Search Insert Position (LeetCode 35) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Search Insert Position, animated step by step with C++, Java and Python code. Given a sorted array of distinct integers and a target, return its index if…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/search-insert-position">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Search Insert Position (LeetCode 35) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Search Insert Position, animated step by step with C++, Java and Python code. Given a sorted array of distinct integers and a target, return its index if…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/search-insert-position">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Search Insert Position (LeetCode 35)","description":"Search Insert Position, animated step by step with C++, Java and Python code. Given a sorted array of distinct integers and a target, return its index if…","url":"https://www.siddharthsaini.com/dsa-visual/p/search-insert-position","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Search Insert Position","item":"https://www.siddharthsaini.com/dsa-visual/p/search-insert-position"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Search Insert Position</h1>
+<p>LeetCode 35 · Easy · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log n) · Space O(1)</p>
+<p>Given a sorted array of distinct integers and a target, return its index if found, or the index where it would be inserted in order.</p>
+<p>Example: <code>nums = [1, 3, 5, 6], target = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Search candidate insert positions from <code>0</code> up to <code>len(nums)</code> (just past the end).</li><li>If <code>nums[mid] &lt; target</code>, the insert spot must lie strictly right of <code>mid</code>.</li><li>Otherwise <code>mid</code> could still be the insert spot, so pull <code>hi</code> down to <code>mid</code>.</li><li>When <code>lo == hi</code>, that single index is the first value &gt;= <code>target</code>.</li></ol>
+<p><strong>Remember:</strong> Find the first index whose value is greater than or equal to target (lower bound). Setting <code>hi = len(nums)</code> lets the answer be at the very end too.</p>
+<h2>C++ solution</h2>
+<pre><code>int searchInsert(const vector&lt;int&gt;&amp; nums, int target) {
+    int lo = 0, hi = nums.size();
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &lt; target)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    return lo;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int searchInsert(int[] nums, int target) {
+    int lo = 0, hi = nums.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &lt; target)
+            lo = mid + 1;
+        else
+            hi = mid;
+    }
+    return lo;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def searchInsert(nums, target):
+    lo, hi = 0, len(nums)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if nums[mid] &lt; target:
+            lo = mid + 1
+        else:
+            hi = mid
+    return lo</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Candidate slots 0..4.</strong> Insert 2 at the first index where nums[i] &gt;= 2. Notice hi = 4 allows appending at the end.</li>
+<li><strong>nums[2] = 5 &gt;= 2.</strong> Valid spot, or maybe earlier. Keep mid by setting hi = 2.</li>
+<li><strong>nums[1] = 3 &gt;= 2.</strong> Valid spot, or maybe earlier. Keep mid by setting hi = 1.</li>
+<li><strong>nums[0] = 1 &lt; 2.</strong> Too small. Discard 0..0 and move lo to 1.</li>
+<li><strong>Insert at index 1.</strong> lo == hi == 1. Placing 2 before 3 keeps the array sorted.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/binary-search">Binary Search to find X in sorted array</a>. Next: <a href="/dsa-visual/p/find-first-and-last-position-of-element-in-sorted-array">Find the first or last occurrence of a given number in a sorted array</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

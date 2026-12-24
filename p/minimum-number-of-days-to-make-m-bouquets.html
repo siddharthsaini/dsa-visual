@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum days to make M bouquets (LeetCode 1482) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Minimum days to make M bouquets, animated step by step with C++, Java and Python code. Each flower i blooms on bloomDay[i]. Return the earliest day when you…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-days-to-make-m-bouquets">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Minimum days to make M bouquets (LeetCode 1482) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Minimum days to make M bouquets, animated step by step with C++, Java and Python code. Each flower i blooms on bloomDay[i]. Return the earliest day when you…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-days-to-make-m-bouquets">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum days to make M bouquets (LeetCode 1482)","description":"Minimum days to make M bouquets, animated step by step with C++, Java and Python code. Each flower i blooms on bloomDay[i]. Return the earliest day when you…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-days-to-make-m-bouquets","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum days to make M bouquets","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-number-of-days-to-make-m-bouquets"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Minimum days to make M bouquets</h1>
+<p>LeetCode 1482 · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(n log max) · Space O(1)</p>
+<p>Each flower i blooms on <code>bloomDay[i]</code>. Return the earliest day when you can pick <code>m</code> bouquets of <code>k</code> adjacent bloomed flowers, or -1 if impossible.</p>
+<p>Example: <code>bloomDay = [1, 10, 2, 9, 3, 8, 4], m = 2, k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>If we need more flowers (<code>m * k</code>) than exist in the garden, return -1 immediately.</li><li>Binary search the candidate day <code>mid</code> between the earliest and latest bloom.</li><li>Walk the row counting consecutive bloomed flowers; every <code>k</code> in a row completes one bouquet and resets <code>run</code>.</li><li>If we made at least <code>m</code> bouquets, try an earlier day (<code>hi = mid</code>); otherwise wait longer (<code>lo = mid + 1</code>).</li></ol>
+<p><strong>Remember:</strong> More days only cause more flowers to bloom, never fewer. Binary search the day between <code>min(bloomDay)</code> and <code>max(bloomDay)</code> and greedily count adjacent bouquets.</p>
+<h2>C++ solution</h2>
+<pre><code>int minDays(const vector&lt;int&gt;&amp; bloomDay, int m, int k) {
+    if (1LL * m * k &gt; (long long)bloomDay.size())
+        return -1;
+    auto [loIt, hiIt] = minmax_element(bloomDay.begin(), bloomDay.end());
+    int lo = *loIt, hi = *hiIt;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int bouquets = 0, run = 0;
+        for (int d : bloomDay) {
+            if (d &lt;= mid) {
+                run++;
+                if (run == k) {
+                    bouquets++;
+                    run = 0;
+                }
+            } else {
+                run = 0;
+            }
+        }
+        if (bouquets &gt;= m)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int minDays(int[] bloomDay, int m, int k) {
+    if ((long) m * k &gt; bloomDay.length)
+        return -1;
+    int lo = bloomDay[0], hi = bloomDay[0];
+    for (int d : bloomDay) {
+        lo = Math.min(lo, d);
+        hi = Math.max(hi, d);
+    }
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int bouquets = 0, run = 0;
+        for (int d : bloomDay) {
+            if (d &lt;= mid) {
+                run++;
+                if (run == k) {
+                    bouquets++;
+                    run = 0;
+                }
+            } else {
+                run = 0;
+            }
+        }
+        if (bouquets &gt;= m)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minDays(bloomDay, m, k):
+    if m * k &gt; len(bloomDay):
+        return -1
+    lo, hi = min(bloomDay), max(bloomDay)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        bouquets = 0
+        run = 0
+        for d in bloomDay:
+            if d &lt;= mid:
+                run += 1
+                if run == k:
+                    bouquets += 1
+                    run = 0
+            else:
+                run = 0
+        if bouquets &gt;= m:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>The garden.</strong> Need m = 2 bouquets of k = 2 adjacent flowers. Search day between 1 and 10.</li>
+<li><strong>Day 5: 0 bouquets.</strong> Only 0 &lt; 2. Too early! Wait longer: set lo = 6.</li>
+<li><strong>Day 8: 1 bouquet.</strong> Only 1 &lt; 2. Too early! Wait longer: set lo = 9.</li>
+<li><strong>Day 9: 2 bouquets.</strong> Enough (2 &gt;= 2)! Try earlier by setting hi = 9.</li>
+<li><strong>Earliest day: 9.</strong> On day 9, the garden blooms into 2 adjacent bouquets of size 2.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/single-element-in-a-sorted-array">Single element in a Sorted Array</a>. Next: <a href="/dsa-visual/p/find-the-smallest-divisor-given-a-threshold">Find the smallest Divisor</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

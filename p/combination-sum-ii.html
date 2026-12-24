@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Combination Sum-II (LeetCode 40) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Combination Sum-II, animated step by step with C++, Java and Python code. Given candidates (possibly containing duplicates) and a target, find all unique…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/combination-sum-ii">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Combination Sum-II (LeetCode 40) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Combination Sum-II, animated step by step with C++, Java and Python code. Given candidates (possibly containing duplicates) and a target, find all unique…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/combination-sum-ii">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Combination Sum-II (LeetCode 40)","description":"Combination Sum-II, animated step by step with C++, Java and Python code. Given candidates (possibly containing duplicates) and a target, find all unique…","url":"https://www.siddharthsaini.com/dsa-visual/p/combination-sum-ii","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Combination Sum-II","item":"https://www.siddharthsaini.com/dsa-visual/p/combination-sum-ii"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Combination Sum-II</h1>
+<p>LeetCode 40 · Medium · Step 7 : Recursion [PatternWise] · Time O(2ⁿ) · Space O(n)</p>
+<p>Given candidates (possibly containing duplicates) and a target, find all unique combinations summing to target where each element is used at most once.</p>
+<p>Example: <code>candidates = [2, 1, 5, 1, 6], target = 7</code></p>
+<h2>The easy way</h2>
+<ol><li>Sort candidates so equal numbers sit side by side.</li><li>Skip duplicate choices at the same level (i &gt; start), and break once values exceed remain.</li><li>Pick candidates[i], recurse from i + 1 (no reuse), then pop to backtrack.</li></ol>
+<p><strong>Remember:</strong> Sort first so duplicates sit next to each other. At the same recursion depth (i &gt; start), skip duplicate values to prevent identical combinations. Break early when candidates[i] &gt; remain.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    vector&lt;vector&lt;int&gt;&gt; combinationSum2(vector&lt;int&gt;&amp; candidates, int target) {
+        sort(candidates.begin(), candidates.end());
+        vector&lt;vector&lt;int&gt;&gt; ans;
+        vector&lt;int&gt; path;
+        bt(0, target, candidates, path, ans);
+        return ans;
+    }
+private:
+    void bt(int start, int remain, vector&lt;int&gt;&amp; c, vector&lt;int&gt;&amp; path, vector&lt;vector&lt;int&gt;&gt;&amp; ans) {
+        if (remain == 0) {
+            ans.push_back(path);
+            return;
+        }
+        for (int i = start; i &lt; static_cast&lt;int&gt;(c.size()); i++) {
+            if (i &gt; start &amp;&amp; c[i] == c[i - 1])
+                continue;
+            if (c[i] &gt; remain)
+                break;
+            path.push_back(c[i]);
+            bt(i + 1, remain - c[i], c, path, ans);
+            path.pop_back();
+        }
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public List&lt;List&lt;Integer&gt;&gt; combinationSum2(int[] candidates, int target) {
+        Arrays.sort(candidates);
+        List&lt;List&lt;Integer&gt;&gt; ans = new ArrayList&lt;&gt;();
+        List&lt;Integer&gt; path = new ArrayList&lt;&gt;();
+        bt(0, target, candidates, path, ans);
+        return ans;
+    }
+    void bt(int start, int remain, int[] c, List&lt;Integer&gt; path, List&lt;List&lt;Integer&gt;&gt; ans) {
+        if (remain == 0) {
+            ans.add(new ArrayList&lt;&gt;(path));
+            return;
+        }
+        for (int i = start; i &lt; c.length; i++) {
+            if (i &gt; start &amp;&amp; c[i] == c[i - 1])
+                continue;
+            if (c[i] &gt; remain)
+                break;
+            path.add(c[i]);
+            bt(i + 1, remain - c[i], c, path, ans);
+            path.remove(path.size() - 1);
+        }
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def combinationSum2(candidates, target):
+    candidates.sort()
+    ans = []
+    path = []
+    def bt(start, remain):
+        if remain == 0:
+            ans.append(path[:])
+            return
+        for i in range(start, len(candidates)):
+            if i &gt; start and candidates[i] == candidates[i - 1]:
+                continue
+            if candidates[i] &gt; remain:
+                break
+            path.append(candidates[i])
+            bt(i + 1, remain - candidates[i])
+            path.pop()
+    bt(0, target)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Unsorted input.</strong> We need unique subsets summing to 7 using each element at most once.</li>
+<li><strong>Sort candidates.</strong> Now equal numbers sit together: [1, 1, 2, 5, 6].</li>
+<li><strong>Pick 1.</strong> Recurse from index 1 with remain = 6.</li>
+<li><strong>Pick 1.</strong> Recurse from index 2 with remain = 5.</li>
+<li><strong>Pick 2.</strong> Recurse from index 3 with remain = 3.</li>
+<li><strong>Prune from 5.</strong> 5 &gt; remain (3). Break out of this level.</li>
+<li><strong>Pick 5.</strong> Recurse from index 4 with remain = 0.</li>
+<li><strong>Found [1, 1, 5].</strong> remain = 0. Record this unique combination.</li>
+<li><strong>Prune from 6.</strong> 6 &gt; remain (5). Break out of this level.</li>
+<li><strong>Pick 2.</strong> Recurse from index 3 with remain = 4.</li>
+<li><strong>Prune from 5.</strong> 5 &gt; remain (4). Break out of this level.</li>
+<li><strong>Pick 5.</strong> Recurse from index 4 with remain = 1.</li>
+<li><strong>Prune from 6.</strong> 6 &gt; remain (1). Break out of this level.</li>
+<li><strong>Pick 6.</strong> Recurse from index 5 with remain = 0.</li>
+<li><strong>Found [1, 6].</strong> remain = 0. Record this unique combination.</li>
+<li><strong>Skip duplicate 1.</strong> i = 1 &gt; start = 0 and c[1] == c[0]. Skipping avoids a duplicate combination.</li>
+<li><strong>Pick 2.</strong> Recurse from index 3 with remain = 5.</li>
+<li><strong>Pick 5.</strong> Recurse from index 4 with remain = 0.</li>
+<li><strong>Found [2, 5].</strong> remain = 0. Record this unique combination.</li>
+<li><strong>Prune from 6.</strong> 6 &gt; remain (5). Break out of this level.</li>
+<li><strong>Pick 5.</strong> Recurse from index 4 with remain = 2.</li>
+<li><strong>Prune from 6.</strong> 6 &gt; remain (2). Break out of this level.</li>
+<li><strong>Pick 6.</strong> Recurse from index 5 with remain = 1.</li>
+<li><strong>Done.</strong> 3 unique combinations found: [1, 1, 5], [1, 6], [2, 5].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/combination-sum">Combination Sum</a>. Next: <a href="/dsa-visual/p/subsets-ii">Subset Sum-II</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

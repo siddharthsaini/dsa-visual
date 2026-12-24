@@ -1,8 +1,7 @@
 // The "Build the code" page (/p/<slug>#build): tap the mixed-up lines in the right order.
 // After every line, the code so far really runs in the scene.
-import { BUILD } from './build.js';
+import { buildOf, cppLines, cppTrapOf, esc, fmt, href, javaLines } from './catalog.js';
 import { goalOf, isGoal, runBuild, show } from './build-run.js';
-import { esc, fmt, javaLines } from './catalog.js';
 import { codeBuilt } from './visits.js';
 
 const games = new Map(); // slug -> { k: lines placed, order, misses, hints, hint, say }
@@ -12,7 +11,7 @@ const of = (l) => [l[0]].flat(); // the Python line numbers of one mixed-up line
 
 let now = null; // what is on screen: { app, p, b, g, lang, langs, play }
 export function buildPage(app, p, lang, langs, play) {
-  const b = BUILD[p.n], entering = !now || now.p !== p || !app.querySelector('.build');
+  const b = buildOf(p.n), entering = !now || now.p !== p || !app.querySelector('.build');
   if (!games.has(p.slug)) games.set(p.slug, fresh(b));
   now = { app, p, b, g: games.get(p.slug), lang, langs, play };
   draw();
@@ -21,12 +20,17 @@ export function buildPage(app, p, lang, langs, play) {
 
 // The solution, row by row. at: which mixed-up line a row belongs to (-1: already filled in).
 function source() {
-  const rows = now.lang === 'python' ? now.p.code.split('\n').map((text, i) => ({ text, tags: [i + 1], at: -1 })) : javaLines(now.p).map((l) => ({ ...l, at: -1 }));
+  const rows = now.lang === 'python'
+    ? now.p.code.split('\n').map((text, i) => ({ text, tags: [i + 1], at: -1 }))
+    : (now.lang === 'cpp' ? cppLines(now.p) : javaLines(now.p)).map((l) => ({ ...l, at: -1 }));
   now.b.lines.forEach((x, i) => { const mine = (r) => r && r.tags.some((n) => of(x).includes(n)); for (let r = rows.findIndex(mine); mine(rows[r]); r++) rows[r].at = i; });
   return rows;
 }
 function textOf(id, src) {
-  if (typeof id === 'string') return now.b.traps[id.slice(1)][now.lang === 'python' ? 2 : 1];
+  if (typeof id === 'string') {
+    const idx = +id.slice(1);
+    return now.lang === 'python' ? now.b.traps[idx][2] : now.lang === 'cpp' ? cppTrapOf(now.p.n, idx) : now.b.traps[idx][1];
+  }
   const rows = src.filter((l) => l.at === id).map((l) => l.text), pad = Math.min(...rows.map((x) => x.match(/^ */)[0].length));
   return rows.map((x) => x.slice(pad)).join('\n').replace(/^} /, '');
 }
@@ -65,7 +69,7 @@ function draw() {
   app.innerHTML = `
     <div class="spot build${wide ? ' wide' : ''}">
       <div class="shead">
-        <div class="btitle"><p class="crumb"><a href="/p/${p.slug}">← Back to the lesson</a></p><h1>Build the code: ${esc(p.title)}</h1><p class="btask">${fmt(p.ask)} <span>For example: <code>${esc(p.input)}</code></span></p></div>
+        <div class="btitle"><p class="crumb"><a href="${href('/p/' + p.slug)}">← Back to the lesson</a></p><h1>Build the code: ${esc(p.title)}</h1><p class="btask">${fmt(p.ask)} <span>For example: <code>${esc(p.input)}</code></span></p></div>
         <span class="bcount">${g.k} of ${b.lines.length} lines</span>
       </div>
       <div class="panel bcode">

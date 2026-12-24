@@ -373,4 +373,22 @@ const art = {
 };
 export const PATTERNS = Object.keys(art);
 art['Array / String'] = row(14, [0]); // a topic on the home page, not a pattern to pick
-export const icon = (t) => `<svg class="pic" viewBox="0 0 60 36" aria-hidden="true">${art[t]}</svg>`;
+// Step icons for Striver's A2Z DSA sheet (added after PATTERNS so Spot the Pattern stays at 21 patterns).
+art['Step 1 : Learn the basics'] = row(14, [0, 2, 4]);
+art['Step 3 : Solve Problems on Arrays [Easy -> Medium -> Hard]'] = row(14, [0, 1, 2, 3, 4, 5]);
+art['Step 4 : Binary Search [1D, 2D Arrays, Search Space]'] = art[BS];
+art['Step 5 : Strings [Basic and Medium]'] = row(14, [1, 3], 5);
+art['Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]'] = art[LL];
+art['Step 7 : Recursion [PatternWise]'] = art[BT];
+art['Step 8 : Bit Manipulation [Concepts & Problems]'] = art[BM];
+art['Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]'] = art[ST];
+art['Step 10 : Sliding Window & Two Pointer Combined Problems'] = art[SW];
+art['Step 11 : Heaps [Learning, Medium, Hard Problems]'] = art[HP];
+art['Step 12 : Greedy Algorithms [Easy, Medium/Hard]'] = art[IV];
+art['Step 13 : Binary Trees [Traversals, Medium and Hard Problems]'] = art[TD];
+art['Step 14 : Binary Search Trees [Concept and Problems]'] = art[BST];
+art['Step 15 : Graphs [Concepts & Problems]'] = art[GD];
+art['Step 16 : Dynamic Programming [Patterns and Problems]'] = art[D2];
+art['Step 17 : Tries'] = art[TR];
+art['Step 18 : Strings'] = row(14, [0, 4], 5) + l('M7 8q23-6 46 0');
+export const icon = (t) => `<svg class="pic" viewBox="0 0 60 36" aria-hidden="true">${art[t] || art['Array / String']}</svg>`;

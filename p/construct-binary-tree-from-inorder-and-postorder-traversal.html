@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Construct the Binary Tree from Postorder and Inorder Traversal (LeetCode 106) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Construct the Binary Tree from Postorder and Inorder Traversal, animated step by step with C++, Java and Python code. Rebuild the binary tree from its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/construct-binary-tree-from-inorder-and-postorder-traversal">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Construct the Binary Tree from Postorder and Inorder Traversal (LeetCode 106) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Construct the Binary Tree from Postorder and Inorder Traversal, animated step by step with C++, Java and Python code. Rebuild the binary tree from its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/construct-binary-tree-from-inorder-and-postorder-traversal">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Construct the Binary Tree from Postorder and Inorder Traversal (LeetCode 106)","description":"Construct the Binary Tree from Postorder and Inorder Traversal, animated step by step with C++, Java and Python code. Rebuild the binary tree from its…","url":"https://www.siddharthsaini.com/dsa-visual/p/construct-binary-tree-from-inorder-and-postorder-traversal","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Construct the Binary Tree from Postorder and Inorder Traversal","item":"https://www.siddharthsaini.com/dsa-visual/p/construct-binary-tree-from-inorder-and-postorder-traversal"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Construct the Binary Tree from Postorder and Inorder Traversal</h1>
+<p>LeetCode 106 · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(n)</p>
+<p>Rebuild the binary tree from its inorder and postorder traversal arrays (all values unique).</p>
+<p>Example: <code>inorder = [9, 3, 15, 20, 7], postorder = [9, 15, 7, 20, 3]</code></p>
+<h2>The easy way</h2>
+<ol><li>Start at the end of postorder, because postorder puts the root last.</li><li>Take that value as the root, step idx backward, and split inorder at mid.</li><li>Build the right subtree BEFORE the left subtree!</li></ol>
+<p><strong>Remember:</strong> Read postorder backward to get roots. Because postorder ends with (right, root), build the RIGHT subtree before the LEFT subtree.</p>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* buildTree(vector&lt;int&gt;&amp; inorder, vector&lt;int&gt;&amp; postorder) {
+    unordered_map&lt;int, int&gt; pos;
+    for (int i = 0; i &lt; (int)inorder.size(); i++) pos[inorder[i]] = i;
+    int idx = (int)postorder.size() - 1;
+    return build(0, (int)inorder.size() - 1, postorder, pos, idx);
+}
+TreeNode* build(int l, int r, const vector&lt;int&gt;&amp; postorder, unordered_map&lt;int, int&gt;&amp; pos, int&amp; idx) {
+    if (l &gt; r) return nullptr;
+    int val = postorder[idx--];
+    TreeNode* root = new TreeNode(val);
+    int mid = pos[val];
+    root-&gt;right = build(mid + 1, r, postorder, pos, idx);
+    root-&gt;left = build(l, mid - 1, postorder, pos, idx);
+    return root;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int idx;
+Map&lt;Integer, Integer&gt; pos = new HashMap&lt;&gt;();
+public TreeNode buildTree(int[] inorder, int[] postorder) {
+    for (int i = 0; i &lt; inorder.length; i++) pos.put(inorder[i], i);
+    idx = postorder.length - 1;
+    return build(0, inorder.length - 1, postorder);
+}
+private TreeNode build(int l, int r, int[] postorder) {
+    if (l &gt; r) return null;
+    int val = postorder[idx--];
+    TreeNode root = new TreeNode(val);
+    int mid = pos.get(val);
+    root.right = build(mid + 1, r, postorder);
+    root.left = build(l, mid - 1, postorder);
+    return root;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def buildTree(inorder, postorder):
+    pos = {}
+    for i, v in enumerate(inorder):
+        pos[v] = i
+    idx = len(postorder) - 1
+    def build(l, r):
+        nonlocal idx
+        if l &gt; r: return None
+        val = postorder[idx]
+        idx -= 1
+        root = TreeNode(val)
+        mid = pos[val]
+        root.right = build(mid + 1, r)
+        root.left = build(l, mid - 1)
+        return root
+    return build(0, len(inorder) - 1)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Root is postorder[-1].</strong> 3 splits inorder into [9] and [15, 20, 7].</li>
+<li><strong>Build RIGHT first.</strong> Moving left in postorder gives 20, then 7, then 15.</li>
+<li><strong>Then build LEFT.</strong> Remaining postorder item is 9, matching slice [0..0].</li>
+<li><strong>Tree rebuilt.</strong> Exact original tree restored.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/construct-binary-tree-from-preorder-and-inorder-traversal">Construct Binary Tree from inorder and preorder</a>. Next: <a href="/dsa-visual/p/serialize-and-deserialize-binary-tree">Serialize and deserialize Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

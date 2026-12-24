@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Check if LL is palindrome or not (LeetCode 234) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Check if LL is palindrome or not, animated step by step with C++, Java and Python code. Determine whether a singly linked list reads the same forward and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/palindrome-linked-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Check if LL is palindrome or not (LeetCode 234) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Check if LL is palindrome or not, animated step by step with C++, Java and Python code. Determine whether a singly linked list reads the same forward and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/palindrome-linked-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Check if LL is palindrome or not (LeetCode 234)","description":"Check if LL is palindrome or not, animated step by step with C++, Java and Python code. Determine whether a singly linked list reads the same forward and…","url":"https://www.siddharthsaini.com/dsa-visual/p/palindrome-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Check if LL is palindrome or not","item":"https://www.siddharthsaini.com/dsa-visual/p/palindrome-linked-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Check if LL is palindrome or not</h1>
+<p>LeetCode 234 · Easy · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(1)</p>
+<p>Determine whether a singly linked list reads the same forward and backward in O(1) extra space.</p>
+<p>Example: <code>head = 1 → 2 → 3 → 2 → 1</code></p>
+<h2>The easy way</h2>
+<ol><li>Find the middle of the list with slow and fast pointers.</li><li>Reverse the second half starting from slow so it reads inward from the end.</li><li>Walk left from the front and prev from the reversed back, comparing values.</li><li>If every pair matches, return True.</li></ol>
+<p><strong>Remember:</strong> Find the middle with slow/fast, reverse the second half in place, then compare both halves node by node.</p>
+<h2>C++ solution</h2>
+<pre><code>bool isPalindrome(ListNode* head) {
+    ListNode *slow = head, *fast = head;
+    while (fast &amp;&amp; fast-&gt;next) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+    }
+    ListNode* prev = nullptr;
+    while (slow) {
+        ListNode* nxt = slow-&gt;next;
+        slow-&gt;next = prev;
+        prev = slow;
+        slow = nxt;
+    }
+    ListNode* left = head;
+    while (prev) {
+        if (left-&gt;val != prev-&gt;val)
+            return false;
+        left = left-&gt;next;
+        prev = prev-&gt;next;
+    }
+    return true;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public boolean isPalindrome(ListNode head) {
+    ListNode slow = head, fast = head;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    ListNode prev = null;
+    while (slow != null) {
+        ListNode nxt = slow.next;
+        slow.next = prev;
+        prev = slow;
+        slow = nxt;
+    }
+    ListNode left = head;
+    while (prev != null) {
+        if (left.val != prev.val)
+            return false;
+        left = left.next;
+        prev = prev.next;
+    }
+    return true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isPalindrome(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+    prev = None
+    while slow:
+        nxt = slow.next
+        slow.next = prev
+        prev = slow
+        slow = nxt
+    left = head
+    while prev:
+        if left.val != prev.val:
+            return False
+        left = left.next
+        prev = prev.next
+    return True</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Find the middle.</strong> Start <code>slow</code> and <code>fast</code> at node 1.</li>
+<li><strong>Move slow +1, fast +2.</strong> <code>slow</code> → 2, <code>fast</code> → 3.</li>
+<li><strong>Move slow +1, fast +2.</strong> <code>slow</code> → 3, <code>fast</code> → 1.</li>
+<li><strong>Reverse second half.</strong> The back half (<code>3 → 2 → 1</code>) is flipped into <code>1 → 2 → 3</code> starting at <code>prev</code>.</li>
+<li><strong>Compare 1 vs 1.</strong> 1 == 1 — mirror pair matches!</li>
+<li><strong>Compare 2 vs 2.</strong> 2 == 2 — mirror pair matches!</li>
+<li><strong>Palindrome confirmed.</strong> Every mirror pair matched with O(1) extra space.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/linked-list-cycle-ii">Find the starting point in LL</a>. Next: <a href="/dsa-visual/p/remove-nth-node-from-end-of-list">Remove Nth node from the back of the LL</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

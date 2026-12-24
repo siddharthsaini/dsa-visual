@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Maximum Average Subarray I (LeetCode 643) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Maximum Average Subarray I, animated step by step with Java and Python code. Among all runs of exactly k neighbouring numbers, find the highest average.">
-  <link rel="canonical" href="https://www.leet-visual.app/p/maximum-average-subarray-i">
+  <meta name="description" content="Maximum Average Subarray I, animated step by step with C++, Java and Python code. Among all runs of exactly k neighbouring numbers, find the highest average.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximum-average-subarray-i">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Maximum Average Subarray I (LeetCode 643) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Maximum Average Subarray I, animated step by step with Java and Python code. Among all runs of exactly k neighbouring numbers, find the highest average.">
-  <meta property="og:url" content="https://www.leet-visual.app/p/maximum-average-subarray-i">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Maximum Average Subarray I, animated step by step with C++, Java and Python code. Among all runs of exactly k neighbouring numbers, find the highest average.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximum-average-subarray-i">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Average Subarray I (LeetCode 643)","description":"Maximum Average Subarray I, animated step by step with Java and Python code. Among all runs of exactly k neighbouring numbers, find the highest average.","url":"https://www.leet-visual.app/p/maximum-average-subarray-i","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Sliding Window","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Maximum Average Subarray I","item":"https://www.leet-visual.app/p/maximum-average-subarray-i"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Average Subarray I (LeetCode 643)","description":"Maximum Average Subarray I, animated step by step with C++, Java and Python code. Among all runs of exactly k neighbouring numbers, find the highest average.","url":"https://www.siddharthsaini.com/dsa-visual/p/maximum-average-subarray-i","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Sliding Window","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximum Average Subarray I","item":"https://www.siddharthsaini.com/dsa-visual/p/maximum-average-subarray-i"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Sliding Window</p>
+<p><a href="/dsa-visual/">All problems</a> / Sliding Window</p>
 <h1>Maximum Average Subarray I</h1>
 <p>LeetCode 643 · Easy · Sliding Window · Time O(n) · Space O(1)</p>
 <p>Among all runs of exactly k neighbouring numbers, find the highest average.</p>
@@ -42,6 +42,16 @@
 <h2>The easy way</h2>
 <ol><li>Add up the first k numbers.</li><li>Slide one step: add the new number, take away the old one. Keep the best sum.</li><li>Divide the best sum by k at the very end.</li></ol>
 <p><strong>Remember:</strong> Sliding the window by one changes the sum by exactly two numbers: one enters, one leaves.</p>
+<h2>C++ solution</h2>
+<pre><code>double findMaxAverage(vector&lt;int&gt;&amp; nums, int k) {
+    int cur = accumulate(nums.begin(), nums.begin() + k, 0);
+    int best = cur;
+    for (int r = k; r &lt; (int)nums.size(); r++) {
+        cur += nums[r] - nums[r - k];
+        best = max(best, cur);
+    }
+    return (double)best / k;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public double findMaxAverage(int[] nums, int k) {
     int cur = 0;
@@ -66,12 +76,9 @@
 <li><strong>Slide by one.</strong> 50 enters and 1 leaves. The sum is now 51.</li>
 <li><strong>Slide by one.</strong> 3 enters and 12 leaves. The sum is now 42.</li>
 <li><strong>Divide once.</strong> The best sum was 51. Divide by 4: 12.75.</li></ol>
-<p>Previous: <a href="/p/max-number-of-k-sum-pairs">Max Number of K-Sum Pairs</a>. Next: <a href="/p/maximum-number-of-vowels-in-a-substring-of-given-length">Maximum Number of Vowels in a Substring of Given Length</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/max-number-of-k-sum-pairs">Max Number of K-Sum Pairs</a>. Next: <a href="/dsa-visual/p/maximum-number-of-vowels-in-a-substring-of-given-length">Maximum Number of Vowels in a Substring of Given Length</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

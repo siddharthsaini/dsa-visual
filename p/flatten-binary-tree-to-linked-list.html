@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Flatten Binary Tree to LinkedList (LeetCode 114) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Flatten Binary Tree to LinkedList, animated step by step with C++, Java and Python code. Flatten the tree in place into a right-skewed linked list following…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/flatten-binary-tree-to-linked-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Flatten Binary Tree to LinkedList (LeetCode 114) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Flatten Binary Tree to LinkedList, animated step by step with C++, Java and Python code. Flatten the tree in place into a right-skewed linked list following…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/flatten-binary-tree-to-linked-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Flatten Binary Tree to LinkedList (LeetCode 114)","description":"Flatten Binary Tree to LinkedList, animated step by step with C++, Java and Python code. Flatten the tree in place into a right-skewed linked list following…","url":"https://www.siddharthsaini.com/dsa-visual/p/flatten-binary-tree-to-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Flatten Binary Tree to LinkedList","item":"https://www.siddharthsaini.com/dsa-visual/p/flatten-binary-tree-to-linked-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Flatten Binary Tree to LinkedList</h1>
+<p>LeetCode 114 · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(height)</p>
+<p>Flatten the tree in place into a right-skewed linked list following preorder (every left pointer becomes null).</p>
+<p>Example: <code>root = [1, 2, 5, 3, 4, null, 6]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep prev pointing to the front of the finished list (starts empty).</li><li>Walk backward through preorder: visit right first, then left.</li><li>Link this node.right to prev, clear node.left, and move prev to this node.</li></ol>
+<p><strong>Remember:</strong> Walk in reverse preorder (right, left, root) keeping prev as the head of the already-flattened tail. Point node.right = prev and node.left = None.</p>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* flatten(TreeNode* root) {
+    TreeNode* prev = nullptr;
+    dfs(root, prev);
+    return root;
+}
+void dfs(TreeNode* node, TreeNode*&amp; prev) {
+    if (!node) return;
+    dfs(node-&gt;right, prev);
+    dfs(node-&gt;left, prev);
+    node-&gt;right = prev;
+    node-&gt;left = nullptr;
+    prev = node;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>TreeNode prev = null;
+public TreeNode flatten(TreeNode root) {
+    dfs(root);
+    return root;
+}
+private void dfs(TreeNode node) {
+    if (node == null) return;
+    dfs(node.right);
+    dfs(node.left);
+    node.right = prev;
+    node.left = null;
+    prev = node;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def flatten(root):
+    prev = None
+    def dfs(node):
+        nonlocal prev
+        if not node: return
+        dfs(node.right)
+        dfs(node.left)
+        node.right = prev
+        node.left = None
+        prev = node
+    dfs(root)
+    return root</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Reverse preorder.</strong> Visit right, then left, then root, stitching each node onto prev.</li>
+<li><strong>Attach 6.</strong> Set 6.right = prev, 6.left = None, prev = 6.</li>
+<li><strong>Attach 5.</strong> Set 5.right = prev, 5.left = None, prev = 5.</li>
+<li><strong>Attach 4.</strong> Set 4.right = prev, 4.left = None, prev = 4.</li>
+<li><strong>Attach 3.</strong> Set 3.right = prev, 3.left = None, prev = 3.</li>
+<li><strong>Attach 2.</strong> Set 2.right = prev, 2.left = None, prev = 2.</li>
+<li><strong>Attach 1.</strong> Set 1.right = prev, 1.left = None, prev = 1.</li>
+<li><strong>Flattened!.</strong> Right-pointer chain follows exact preorder: 1 → 2 → 3 → 4 → 5 → 6.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/serialize-and-deserialize-binary-tree">Serialize and deserialize Binary Tree</a>. Next: <a href="/dsa-visual/p/insert-into-a-binary-search-tree">Insert a given Node in Binary Search Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

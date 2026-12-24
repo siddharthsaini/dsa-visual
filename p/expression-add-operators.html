@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Expression Add Operators (LeetCode 282) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Expression Add Operators, animated step by step with C++, Java and Python code. Insert +, −, or * between digits of num (without reordering them) so the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/expression-add-operators">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Expression Add Operators (LeetCode 282) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Expression Add Operators, animated step by step with C++, Java and Python code. Insert +, −, or * between digits of num (without reordering them) so the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/expression-add-operators">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Expression Add Operators (LeetCode 282)","description":"Expression Add Operators, animated step by step with C++, Java and Python code. Insert +, −, or * between digits of num (without reordering them) so the…","url":"https://www.siddharthsaini.com/dsa-visual/p/expression-add-operators","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Expression Add Operators","item":"https://www.siddharthsaini.com/dsa-visual/p/expression-add-operators"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Expression Add Operators</h1>
+<p>LeetCode 282 · Hard · Step 7 : Recursion [PatternWise] · Time O(4ⁿ · n) · Space O(n)</p>
+<p>Insert +, −, or * between digits of num (without reordering them) so the expression evaluates to target. Return all valid expressions.</p>
+<p>Example: <code>num = &quot;123&quot;, target = 6</code></p>
+<h2>The easy way</h2>
+<ol><li>When all digits are used, save expr if its evaluated value equals target.</li><li>Disallow multi-digit numbers with a leading zero (like &quot;05&quot;), while still allowing single &quot;0&quot;.</li><li>Try +, −, and *; for * undo prev first so multiplication binds tighter than + and −.</li></ol>
+<p><strong>Remember:</strong> At each step slice the next operand s = num[i:j] (stopping if s has a leading zero like &quot;05&quot;). Track both the running value <code>val</code> and the last signed term <code>prev</code> so multiplication undoes <code>prev</code> and applies precedence: <code>val − prev + prev × cur</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    vector&lt;string&gt; addOperators(string num, int target) {
+        vector&lt;string&gt; ans;
+        bt(0, &quot;&quot;, 0, 0, num, target, ans);
+        return ans;
+    }
+private:
+    void bt(int i, const string&amp; expr, long long val, long long prev, const string&amp; num, int target, vector&lt;string&gt;&amp; ans) {
+        if (i == static_cast&lt;int&gt;(num.size())) {
+            if (val == target)
+                ans.push_back(expr);
+            return;
+        }
+        for (int j = i + 1; j &lt;= static_cast&lt;int&gt;(num.size()); j++) {
+            string s = num.substr(i, j - i);
+            if (s.size() &gt; 1 &amp;&amp; s[0] == '0')
+                break;
+            long long cur = stoll(s);
+            if (i == 0)
+                bt(j, s, cur, cur, num, target, ans);
+            else {
+                bt(j, expr + &quot;+&quot; + s, val + cur, cur, num, target, ans);
+                bt(j, expr + &quot;-&quot; + s, val - cur, -cur, num, target, ans);
+                bt(j, expr + &quot;*&quot; + s, val - prev + prev * cur, prev * cur, num, target, ans);
+            }
+        }
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public List&lt;String&gt; addOperators(String num, int target) {
+        List&lt;String&gt; ans = new ArrayList&lt;&gt;();
+        bt(0, &quot;&quot;, 0, 0, num, target, ans);
+        return ans;
+    }
+    void bt(int i, String expr, long val, long prev, String num, int target, List&lt;String&gt; ans) {
+        if (i == num.length()) {
+            if (val == target)
+                ans.add(expr);
+            return;
+        }
+        for (int j = i + 1; j &lt;= num.length(); j++) {
+            String s = num.substring(i, j);
+            if (s.length() &gt; 1 &amp;&amp; s.charAt(0) == '0')
+                break;
+            long cur = Long.parseLong(s);
+            if (i == 0)
+                bt(j, s, cur, cur, num, target, ans);
+            else {
+                bt(j, expr + &quot;+&quot; + s, val + cur, cur, num, target, ans);
+                bt(j, expr + &quot;-&quot; + s, val - cur, -cur, num, target, ans);
+                bt(j, expr + &quot;*&quot; + s, val - prev + prev * cur, prev * cur, num, target, ans);
+            }
+        }
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def addOperators(num, target):
+    ans = []
+    def bt(i, expr, val, prev):
+        if i == len(num):
+            if val == target:
+                ans.append(expr)
+            return
+        for j in range(i + 1, len(num) + 1):
+            s = num[i:j]
+            if len(s) &gt; 1 and s[0] == &quot;0&quot;:
+                break
+            cur = int(s)
+            if i == 0:
+                bt(j, s, cur, cur)
+            else:
+                bt(j, expr + &quot;+&quot; + s, val + cur, cur)
+                bt(j, expr + &quot;-&quot; + s, val - cur, -cur)
+                bt(j, expr + &quot;*&quot; + s, val - prev + prev * cur, prev * cur)
+    bt(0, &quot;&quot;, 0, 0)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Target: 6 from &quot;123&quot;.</strong> Try slicing operands and inserting +, −, or * while preserving multiplication precedence.</li>
+<li><strong>Start with &quot;1&quot;.</strong> First operand takes no operator: val = 1, prev = 1.</li>
+<li><strong>Branch &quot;1+2&quot;.</strong> Add 2: val = 3, prev = 2.</li>
+<li><strong>Match &quot;1+2+3&quot; = 6.</strong> Add 3: val = 6 == target! Record &quot;1+2+3&quot;.</li>
+<li><strong>Try &quot;1+2*3&quot; = 7.</strong> Undo prev = 2, then 3 − 2 + 2×3 = 7 ≠ 6.</li>
+<li><strong>Match &quot;1*2*3&quot; = 6.</strong> From &quot;1*2&quot; (val = 2, prev = 2), × 3 gives 2 − 2 + 2×3 = 6! Record &quot;1*2*3&quot;.</li>
+<li><strong>Finished.</strong> Two expressions reach 6: &quot;1+2+3&quot; and &quot;1*2*3&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/sudoku-solver">Sudoko Solver</a>. Next: <a href="/dsa-visual/p/implement-stack-using-queues">Implement Stack using Queue</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

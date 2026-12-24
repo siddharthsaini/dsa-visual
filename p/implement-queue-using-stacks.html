@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement Queue using Stack (LeetCode 232) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Implement Queue using Stack, animated step by step with C++, Java and Python code. Build a FIFO queue (push, pop, peek, empty) using only two LIFO stacks.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-stacks">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Implement Queue using Stack (LeetCode 232) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Implement Queue using Stack, animated step by step with C++, Java and Python code. Build a FIFO queue (push, pop, peek, empty) using only two LIFO stacks.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-stacks">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Queue using Stack (LeetCode 232)","description":"Implement Queue using Stack, animated step by step with C++, Java and Python code. Build a FIFO queue (push, pop, peek, empty) using only two LIFO stacks.","url":"https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-stacks","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Implement Queue using Stack","item":"https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-stacks"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Implement Queue using Stack</h1>
+<p>LeetCode 232 · Easy · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time Amortized O(1) · Space O(n)</p>
+<p>Build a FIFO queue (push, pop, peek, empty) using only two LIFO stacks.</p>
+<p>Example: <code>push(1), push(2), peek(), pop(), empty()</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep two stacks: s1 collects incoming items, s2 serves outgoing items.</li><li>Only when s2 is empty, pour s1 into s2. Reversing a LIFO stack gives FIFO order.</li><li>Pop reuses peek to ensure s2 is ready, and empty checks both stacks.</li></ol>
+<p><strong>Remember:</strong> Push always onto the input stack s1. Whenever the output stack s2 is empty and we need the front, pour all of s1 into s2 to reverse its order.</p>
+<h2>C++ solution</h2>
+<pre><code>class MyQueue {
+    stack&lt;int&gt; s1;
+    stack&lt;int&gt; s2;
+public:
+    void push(int x) { s1.push(x); }
+    int peek() {
+        if (s2.empty()) {
+            while (!s1.empty()) {
+                s2.push(s1.top()); s1.pop();
+            }
+        }
+        return s2.top();
+    }
+    int pop() {
+        peek();
+        int v = s2.top(); s2.pop(); return v;
+    }
+    bool empty() { return s1.empty() &amp;&amp; s2.empty(); }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class MyQueue {
+    Deque&lt;Integer&gt; s1 = new ArrayDeque&lt;&gt;();
+    Deque&lt;Integer&gt; s2 = new ArrayDeque&lt;&gt;();
+    void push(int x) { s1.push(x); }
+    int peek() {
+        if (s2.isEmpty())
+            while (!s1.isEmpty())
+                s2.push(s1.pop());
+        return s2.peek();
+    }
+    int pop() {
+        peek();
+        return s2.pop();
+    }
+    boolean empty() { return s1.isEmpty() &amp;&amp; s2.isEmpty(); }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class MyQueue:
+    def __init__(self):
+        self.s1 = []
+        self.s2 = []
+    def push(self, x):
+        self.s1.append(x)
+    def peek(self):
+        if not self.s2:
+            while self.s1:
+                self.s2.append(self.s1.pop())
+        return self.s2[-1]
+    def pop(self):
+        self.peek()
+        return self.s2.pop()
+    def empty(self):
+        return not self.s1 and not self.s2</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Two empty stacks.</strong> s1 takes pushes; s2 holds reversed items ready to leave first.</li>
+<li><strong>push(1), push(2).</strong> Both land in s1 with 2 on top. We have not touched s2 yet.</li>
+<li><strong>peek(): pour s1 into s2.</strong> s2 is empty, so pop from s1 and push to s2. Now 1 sits on top of s2!</li>
+<li><strong>push(3).</strong> 3 goes into s1. s2 still holds [2, 1], so peek() returns 1 without touching s1.</li>
+<li><strong>pop() -&gt; 1.</strong> pop() calls peek() (s2 not empty) and pops 1 from s2. Next in line is 2.</li>
+<li><strong>pop() -&gt; 2.</strong> 2 leaves s2. Now s2 is empty, while s1 still holds 3.</li>
+<li><strong>empty() -&gt; False.</strong> s2 is empty, but s1 still has [3], so not s1 and not s2 is False.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/implement-stack-using-queues">Implement Stack using Queue</a>. Next: <a href="/dsa-visual/p/valid-parentheses">Check for balanced paranthesis</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

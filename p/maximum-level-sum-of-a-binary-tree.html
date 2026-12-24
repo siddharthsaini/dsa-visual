@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Maximum Level Sum of a Binary Tree (LeetCode 1161) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Maximum Level Sum of a Binary Tree, animated step by step with Java and Python code. The root is level 1. Which level has the largest sum? On a tie, pick…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/maximum-level-sum-of-a-binary-tree">
+  <meta name="description" content="Maximum Level Sum of a Binary Tree, animated step by step with C++, Java and Python code. The root is level 1. Which level has the largest sum? On a tie…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximum-level-sum-of-a-binary-tree">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Maximum Level Sum of a Binary Tree (LeetCode 1161) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Maximum Level Sum of a Binary Tree, animated step by step with Java and Python code. The root is level 1. Which level has the largest sum? On a tie, pick…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/maximum-level-sum-of-a-binary-tree">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Maximum Level Sum of a Binary Tree, animated step by step with C++, Java and Python code. The root is level 1. Which level has the largest sum? On a tie…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximum-level-sum-of-a-binary-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Level Sum of a Binary Tree (LeetCode 1161)","description":"Maximum Level Sum of a Binary Tree, animated step by step with Java and Python code. The root is level 1. Which level has the largest sum? On a tie, pick…","url":"https://www.leet-visual.app/p/maximum-level-sum-of-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · BFS","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Maximum Level Sum of a Binary Tree","item":"https://www.leet-visual.app/p/maximum-level-sum-of-a-binary-tree"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Level Sum of a Binary Tree (LeetCode 1161)","description":"Maximum Level Sum of a Binary Tree, animated step by step with C++, Java and Python code. The root is level 1. Which level has the largest sum? On a tie…","url":"https://www.siddharthsaini.com/dsa-visual/p/maximum-level-sum-of-a-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Tree · BFS","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximum Level Sum of a Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/maximum-level-sum-of-a-binary-tree"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Binary Tree · BFS</p>
+<p><a href="/dsa-visual/">All problems</a> / Binary Tree · BFS</p>
 <h1>Maximum Level Sum of a Binary Tree</h1>
 <p>LeetCode 1161 · Medium · Binary Tree · BFS · Time O(n) · Space O(width)</p>
 <p>The root is level 1. Which level has the largest sum? On a tie, pick the smallest level.</p>
@@ -42,6 +42,22 @@
 <h2>The easy way</h2>
 <ol><li>Put the root in a line.</li><li>The line holds one level. Add up its values.</li><li>Best sum so far? Remember this level.</li></ol>
 <p><strong>Remember:</strong> Breadth-first search hands you the tree one level at a time. Add up each level as it passes through the queue.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxLevelSum(TreeNode* root) {
+    int best = INT_MIN, ans = 0, level = 0;
+    queue&lt;TreeNode*&gt; q; q.push(root);
+    while (!q.empty()) {
+        level++;
+        int s = 0;
+        for (int n = q.size(); n &gt; 0; n--) {
+            TreeNode* node = q.front(); q.pop(); s += node-&gt;val;
+            if (node-&gt;left) q.push(node-&gt;left);
+            if (node-&gt;right) q.push(node-&gt;right);
+        }
+        if (s &gt; best) { best = s; ans = level; }
+    }
+    return ans;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public int maxLevelSum(TreeNode root) {
     int best = Integer.MIN_VALUE, ans = 0, level = 0;
@@ -77,12 +93,9 @@
 <li><strong>Level 2.</strong> 7 + 0 = 7. That is the best so far.</li>
 <li><strong>Level 3.</strong> 7 + -8 = -1. Not better than 7.</li>
 <li><strong>Best level.</strong> Level 2 has the largest sum, 7.</li></ol>
-<p>Previous: <a href="/p/binary-tree-right-side-view">Binary Tree Right Side View</a>. Next: <a href="/p/search-in-a-binary-search-tree">Search in a Binary Search Tree</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/binary-tree-right-side-view">Binary Tree Right Side View</a>. Next: <a href="/dsa-visual/p/search-in-a-binary-search-tree">Search in a Binary Search Tree</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

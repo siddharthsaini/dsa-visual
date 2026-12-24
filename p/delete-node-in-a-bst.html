@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Delete Node in a BST (LeetCode 450) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Delete Node in a BST, animated step by step with Java and Python code. Remove the node with a given key from a binary search tree, keeping it a valid BST.">
-  <link rel="canonical" href="https://www.leet-visual.app/p/delete-node-in-a-bst">
+  <meta name="description" content="Delete Node in a BST, animated step by step with C++, Java and Python code. Remove the node with a given key from a binary search tree, keeping it a valid…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/delete-node-in-a-bst">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Delete Node in a BST (LeetCode 450) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Delete Node in a BST, animated step by step with Java and Python code. Remove the node with a given key from a binary search tree, keeping it a valid BST.">
-  <meta property="og:url" content="https://www.leet-visual.app/p/delete-node-in-a-bst">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Delete Node in a BST, animated step by step with C++, Java and Python code. Remove the node with a given key from a binary search tree, keeping it a valid…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/delete-node-in-a-bst">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Delete Node in a BST (LeetCode 450)","description":"Delete Node in a BST, animated step by step with Java and Python code. Remove the node with a given key from a binary search tree, keeping it a valid BST.","url":"https://www.leet-visual.app/p/delete-node-in-a-bst","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search Tree","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Delete Node in a BST","item":"https://www.leet-visual.app/p/delete-node-in-a-bst"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Delete Node in a BST (LeetCode 450)","description":"Delete Node in a BST, animated step by step with C++, Java and Python code. Remove the node with a given key from a binary search tree, keeping it a valid…","url":"https://www.siddharthsaini.com/dsa-visual/p/delete-node-in-a-bst","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Binary Search Tree","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Delete Node in a BST","item":"https://www.siddharthsaini.com/dsa-visual/p/delete-node-in-a-bst"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Binary Search Tree</p>
+<p><a href="/dsa-visual/">All problems</a> / Binary Search Tree</p>
 <h1>Delete Node in a BST</h1>
 <p>LeetCode 450 · Medium · Binary Search Tree · Time O(height) · Space O(height)</p>
 <p>Remove the node with a given key from a binary search tree, keeping it a valid BST.</p>
@@ -42,6 +42,21 @@
 <h2>The easy way</h2>
 <ol><li>Walk left or right until you find the key.</li><li>One child or none? That child takes its place.</li><li>Two children? Copy in the next bigger value, then delete that one below.</li></ol>
 <p><strong>Remember:</strong> A node with one child or none is easy: splice it out. With two children, copy in its successor (the smallest value on the right) and delete that one instead.</p>
+<h2>C++ solution</h2>
+<pre><code>TreeNode* deleteNode(TreeNode* root, int key) {
+    if (!root) return nullptr;
+    if (key &lt; root-&gt;val) root-&gt;left = deleteNode(root-&gt;left, key);
+    else if (key &gt; root-&gt;val) root-&gt;right = deleteNode(root-&gt;right, key);
+    else {
+        if (!root-&gt;left) return root-&gt;right;
+        if (!root-&gt;right) return root-&gt;left;
+        TreeNode* succ = root-&gt;right;
+        while (succ-&gt;left) succ = succ-&gt;left;
+        root-&gt;val = succ-&gt;val;
+        root-&gt;right = deleteNode(root-&gt;right, succ-&gt;val);
+    }
+    return root;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public TreeNode deleteNode(TreeNode root, int key) {
     if (root == null) return null;
@@ -78,12 +93,9 @@
 <li><strong>Copy it up.</strong> Overwrite 3 with 4. The tree is ordered again, but 4 now appears twice.</li>
 <li><strong>Delete the duplicate.</strong> Remove the old 4 from the right subtree. It is a leaf, so this is the easy case.</li>
 <li><strong>Still a BST.</strong> Every node still has smaller values on its left and larger on its right.</li></ol>
-<p>Previous: <a href="/p/search-in-a-binary-search-tree">Search in a Binary Search Tree</a>. Next: <a href="/p/keys-and-rooms">Keys and Rooms</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/search-in-a-binary-search-tree">Search in a Binary Search Tree</a>. Next: <a href="/dsa-visual/p/keys-and-rooms">Keys and Rooms</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

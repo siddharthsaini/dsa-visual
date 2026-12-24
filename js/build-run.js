@@ -4,8 +4,8 @@ import { Coll, machine, Obj, parse, PyErr, same } from './pyrun.js';
 
 const num = (x) => (x === Infinity ? '∞' : x === -Infinity ? '−∞' : String(Math.round(x * 1000) / 1000));
 export function show(v, lang = 'python') {
-  if (v == null) return lang === 'java' ? 'null' : 'None';
-  if (typeof v === 'boolean') return lang === 'java' ? String(v) : v ? 'True' : 'False';
+  if (v == null) return lang === 'cpp' ? 'nullptr' : lang === 'java' ? 'null' : 'None';
+  if (typeof v === 'boolean') return lang === 'python' ? (v ? 'True' : 'False') : String(v);
   if (typeof v === 'number') return num(v);
   if (typeof v === 'string') return `"${v}"`;
   if (v instanceof Obj) return `node ${v.a.val}`;
@@ -111,7 +111,7 @@ export function runBuild(p, b, k, { code = p.code, input = b.in, calls = b.calls
   const on = (e) => {
     if (e.t === 'call') {
       if (e.name === '__init__') return;
-      if (!entry) { entry = e.name; trees = []; for (const a of args) if (a instanceof Obj && 'left' in a.a && !trees.some((t) => heapOf(t).at.has(a))) trees.push(a); for (const a of args) if (a instanceof Obj && 'next' in a.a) for (let n = a; n; n = n.a.next) nodes.push(n); }
+      if (!entry) { entry = e.name; trees = []; for (const a of args) if (a instanceof Obj && 'left' in a.a && !trees.some((t) => heapOf(t).at.has(a))) trees.push(a); const seen = new Set(); for (const a of args) if (a instanceof Obj && 'next' in a.a) for (let n = a; n && !seen.has(n); n = n.a.next) { seen.add(n); nodes.push(n); } }
       if (e.args[0] === null) return;
     }
     if (e.t === 'back') {

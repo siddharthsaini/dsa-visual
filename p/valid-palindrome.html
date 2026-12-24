@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Check if a string is palindrome or not (LeetCode 125) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Check if a string is palindrome or not, animated step by step with C++, Java and Python code. Check if a phrase reads the same forwards and backwards after…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/valid-palindrome">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Check if a string is palindrome or not (LeetCode 125) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Check if a string is palindrome or not, animated step by step with C++, Java and Python code. Check if a phrase reads the same forwards and backwards after…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/valid-palindrome">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Check if a string is palindrome or not (LeetCode 125)","description":"Check if a string is palindrome or not, animated step by step with C++, Java and Python code. Check if a phrase reads the same forwards and backwards after…","url":"https://www.siddharthsaini.com/dsa-visual/p/valid-palindrome","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Check if a string is palindrome or not","item":"https://www.siddharthsaini.com/dsa-visual/p/valid-palindrome"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>Check if a string is palindrome or not</h1>
+<p>LeetCode 125 · Easy · Step 1 : Learn the basics · Time O(n) · Space O(1)</p>
+<p>Check if a phrase reads the same forwards and backwards after ignoring case and non-alphanumeric characters.</p>
+<p>Example: <code>s = &quot;A, b! b a&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Put pointers <code>l</code> and <code>r</code> at the first and last characters.</li><li>Slide each pointer past spaces and punctuation until both sit on a letter or digit.</li><li>Compare them ignoring case. If they differ, return False; otherwise step both inward.</li><li>If the pointers cross with no mismatch, it is a palindrome.</li></ol>
+<p><strong>Remember:</strong> Walk two pointers inward from both ends, skipping punctuation and spaces, and compare each pair in lowercase.</p>
+<h2>C++ solution</h2>
+<pre><code>bool isPalindrome(string s) {
+    int l = 0, r = (int)s.size() - 1;
+    while (l &lt; r) {
+        while (l &lt; r &amp;&amp; !isalnum((unsigned char)s[l])) {
+            l++;
+        }
+        while (l &lt; r &amp;&amp; !isalnum((unsigned char)s[r])) {
+            r--;
+        }
+        if (tolower((unsigned char)s[l]) != tolower((unsigned char)s[r])) {
+            return false;
+        }
+        l++;
+        r--;
+    }
+    return true;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public boolean isPalindrome(String s) {
+    int l = 0, r = s.length() - 1;
+    while (l &lt; r) {
+        while (l &lt; r &amp;&amp; !Character.isLetterOrDigit(s.charAt(l))) {
+            l++;
+        }
+        while (l &lt; r &amp;&amp; !Character.isLetterOrDigit(s.charAt(r))) {
+            r--;
+        }
+        if (Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r))) {
+            return false;
+        }
+        l++;
+        r--;
+    }
+    return true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isPalindrome(s):
+    l, r = 0, len(s) - 1
+    while l &lt; r:
+        while l &lt; r and not s[l].isalnum():
+            l += 1
+        while l &lt; r and not s[r].isalnum():
+            r -= 1
+        if s[l].lower() != s[r].lower():
+            return False
+        l += 1
+        r -= 1
+    return True</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at both ends.</strong> We ignore spaces, punctuation, and letter case.</li>
+<li><strong>Compare &quot;A&quot; and &quot;a&quot;.</strong> &quot;a&quot; == &quot;a&quot; — match!</li>
+<li><strong>Skip non-alphanumeric.</strong> Jump past punctuation/spaces to <code>l = 3</code> (&quot;b&quot;) and <code>r = 6</code> (&quot;b&quot;).</li>
+<li><strong>Compare &quot;b&quot; and &quot;b&quot;.</strong> &quot;b&quot; == &quot;b&quot; — match!</li>
+<li><strong>Skip non-alphanumeric.</strong> Jump past punctuation/spaces to <code>l = 5</code> (&quot; &quot;) and <code>r = 5</code> (&quot; &quot;).</li>
+<li><strong>Valid palindrome.</strong> The pointers met with every alphanumeric pair matching. Return True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/reverse-string">Reverse an array</a>. Next: <a href="/dsa-visual/p/fibonacci-number">Fibonacci Number</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

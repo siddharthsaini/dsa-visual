@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Reverse Words in a String (LeetCode 151) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Reverse Words in a String, animated step by step with Java and Python code. Put the words of a sentence in reverse order, with exactly one space between…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/reverse-words-in-a-string">
+  <meta name="description" content="Reverse Words in a String, animated step by step with C++, Java and Python code. Put the words of a sentence in reverse order, with exactly one space…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/reverse-words-in-a-string">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Reverse Words in a String (LeetCode 151) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Reverse Words in a String, animated step by step with Java and Python code. Put the words of a sentence in reverse order, with exactly one space between…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/reverse-words-in-a-string">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Reverse Words in a String, animated step by step with C++, Java and Python code. Put the words of a sentence in reverse order, with exactly one space…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/reverse-words-in-a-string">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reverse Words in a String (LeetCode 151)","description":"Reverse Words in a String, animated step by step with Java and Python code. Put the words of a sentence in reverse order, with exactly one space between…","url":"https://www.leet-visual.app/p/reverse-words-in-a-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Reverse Words in a String","item":"https://www.leet-visual.app/p/reverse-words-in-a-string"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reverse Words in a String (LeetCode 151)","description":"Reverse Words in a String, animated step by step with C++, Java and Python code. Put the words of a sentence in reverse order, with exactly one space…","url":"https://www.siddharthsaini.com/dsa-visual/p/reverse-words-in-a-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Array / String","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Reverse Words in a String","item":"https://www.siddharthsaini.com/dsa-visual/p/reverse-words-in-a-string"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Array / String</p>
+<p><a href="/dsa-visual/">All problems</a> / Array / String</p>
 <h1>Reverse Words in a String</h1>
 <p>LeetCode 151 · Medium · Array / String · Time O(n) · Space O(n)</p>
 <p>Put the words of a sentence in reverse order, with exactly one space between them and none at the ends.</p>
@@ -42,6 +42,16 @@
 <h2>The easy way</h2>
 <ol><li>Break the sentence into words. Extra spaces disappear.</li><li>Flip the order of the words.</li><li>Join them again with one space between.</li></ol>
 <p><strong>Remember:</strong> Splitting on whitespace throws the messy spaces away. What is left is a plain list to reverse.</p>
+<h2>C++ solution</h2>
+<pre><code>string reverseWords(string s) {
+    istringstream iss(s);
+    vector&lt;string&gt; words;
+    for (string w; iss &gt;&gt; w;) words.push_back(w);
+    reverse(words.begin(), words.end());
+    string out;
+    for (size_t i = 0; i &lt; words.size(); i++) out += (i ? &quot; &quot; : &quot;&quot;) + words[i];
+    return out;
+}</code></pre>
 <h2>Java solution</h2>
 <pre><code>public String reverseWords(String s) {
     String[] words = s.trim().split(&quot;\\s+&quot;);
@@ -59,12 +69,9 @@
 <li><strong>Swap the ends.</strong> Swap word 0 with word 3, then move inward.</li>
 <li><strong>Swap the ends.</strong> Swap word 1 with word 2, then move inward.</li>
 <li><strong>Join with one space.</strong> Result: &quot;blue is sky the&quot;.</li></ol>
-<p>Previous: <a href="/p/reverse-vowels-of-a-string">Reverse Vowels of a String</a>. Next: <a href="/p/product-of-array-except-self">Product of Array Except Self</a>.</p>
+<p>Previous: <a href="/dsa-visual/p/reverse-vowels-of-a-string">Reverse Vowels of a String</a>. Next: <a href="/dsa-visual/p/product-of-array-except-self">Product of Array Except Self</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Buy and Stock Sell IV (LeetCode 188) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Buy and Stock Sell IV, animated step by step with C++, Java and Python code. Find the maximum profit from at most k buy-and-sell transactions given daily…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-iv">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Buy and Stock Sell IV (LeetCode 188) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Buy and Stock Sell IV, animated step by step with C++, Java and Python code. Find the maximum profit from at most k buy-and-sell transactions given daily…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-iv">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Buy and Stock Sell IV (LeetCode 188)","description":"Buy and Stock Sell IV, animated step by step with C++, Java and Python code. Find the maximum profit from at most k buy-and-sell transactions given daily…","url":"https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-iv","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Buy and Stock Sell IV","item":"https://www.siddharthsaini.com/dsa-visual/p/best-time-to-buy-and-sell-stock-iv"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Buy and Stock Sell IV</h1>
+<p>LeetCode 188 · Hard · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n · k) · Space O(k)</p>
+<p>Find the maximum profit from at most k buy-and-sell transactions given daily prices.</p>
+<p>Example: <code>k = 2, prices = [3, 2, 6, 5, 0, 3]</code></p>
+<h2>The easy way</h2>
+<ol><li>Create buy and sell arrays for trades 1 through k.</li><li>Buying trade t uses the profit already earned by trade t − 1.</li><li>Selling trade t adds today’s price to buy[t].</li></ol>
+<p><strong>Remember:</strong> Generalize Stock III to k trades with two arrays: buy[t] is the best balance holding the t-th share, and sell[t] is the best profit after completing t trades.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxProfit(int k, vector&lt;int&gt;&amp; prices) {
+    if (k == 0 || prices.empty()) {
+        return 0;
+    }
+    vector&lt;int&gt; buy(k + 1, INT_MIN);
+    vector&lt;int&gt; sell(k + 1, 0);
+    for (int p : prices) {
+        for (int t = 1; t &lt;= k; t++) {
+            buy[t] = max(buy[t], sell[t - 1] - p);
+            sell[t] = max(sell[t], buy[t] + p);
+        }
+    }
+    return sell[k];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int maxProfit(int k, int[] prices) {
+        if (k == 0 || prices.length == 0) return 0;
+        int[] buy = new int[k + 1];
+        int[] sell = new int[k + 1];
+        for (int t = 0; t &lt;= k; t++) buy[t] = Integer.MIN_VALUE;
+        for (int p : prices) {
+            for (int t = 1; t &lt;= k; t++) {
+                buy[t] = Math.max(buy[t], sell[t - 1] - p);
+                sell[t] = Math.max(sell[t], buy[t] + p);
+            }
+        }
+        return sell[k];
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxProfit(k, prices):
+    if k == 0 or not prices:
+        return 0
+    buy = [-inf] * (k + 1)
+    sell = [0] * (k + 1)
+    for p in prices:
+        for t in range(1, k + 1):
+            buy[t] = max(buy[t], sell[t - 1] - p)
+            sell[t] = max(sell[t], buy[t] + p)
+    return sell[k]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Setup arrays.</strong> Track buy[1..2] (starting at −∞) and sell[0..2] (starting at 0).</li>
+<li><strong>Day 0, price 3.</strong> Updated trades 1..2 for price 3: best total is sell[2] = 0.</li>
+<li><strong>Day 1, price 2.</strong> Updated trades 1..2 for price 2: best total is sell[2] = 0.</li>
+<li><strong>Day 2, price 6.</strong> Updated trades 1..2 for price 6: best total is sell[2] = 4.</li>
+<li><strong>Day 3, price 5.</strong> Updated trades 1..2 for price 5: best total is sell[2] = 4.</li>
+<li><strong>Day 4, price 0.</strong> Updated trades 1..2 for price 0: best total is sell[2] = 4.</li>
+<li><strong>Day 5, price 3.</strong> Updated trades 1..2 for price 3: best total is sell[2] = 7.</li>
+<li><strong>Done.</strong> Maximum profit with at most 2 trades is 7.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/best-time-to-buy-and-sell-stock-iii">Buy and Sell Stocks III</a>. Next: <a href="/dsa-visual/p/best-time-to-buy-and-sell-stock-with-cooldown">Buy and Sell Stocks With Cooldown</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

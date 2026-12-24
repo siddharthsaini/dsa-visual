@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Number of ways to arrive at destination (LeetCode 1976) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Number of ways to arrive at destination, animated step by step with C++, Java and Python code. Count how many distinct shortest paths run from node 0 to…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/number-of-ways-to-arrive-at-destination">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Number of ways to arrive at destination (LeetCode 1976) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Number of ways to arrive at destination, animated step by step with C++, Java and Python code. Count how many distinct shortest paths run from node 0 to…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/number-of-ways-to-arrive-at-destination">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of ways to arrive at destination (LeetCode 1976)","description":"Number of ways to arrive at destination, animated step by step with C++, Java and Python code. Count how many distinct shortest paths run from node 0 to…","url":"https://www.siddharthsaini.com/dsa-visual/p/number-of-ways-to-arrive-at-destination","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Number of ways to arrive at destination","item":"https://www.siddharthsaini.com/dsa-visual/p/number-of-ways-to-arrive-at-destination"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Number of ways to arrive at destination</h1>
+<p>LeetCode 1976 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(E log V) · Space O(V + E)</p>
+<p>Count how many distinct shortest paths run from node 0 to node n − 1 in an undirected weighted graph, modulo 10⁹ + 7.</p>
+<p>Example: <code>n = 5, roads = [[0,1,2],[0,2,1],[1,3,1],[2,3,2],[3,4,1],[1,4,2]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Start node 0 with dist = 0 and ways = 1. Every other node begins at dist = ∞ and ways = 0.</li><li>Pop the closest node u; ignore stale heap entries.</li><li>Found a strictly shorter path to v? Overwrite dist[v] and copy ways[v] = ways[u].</li><li>Found a tie? Add ways[u] to ways[v] modulo 10⁹ + 7. Do not push v again.</li></ol>
+<p><strong>Remember:</strong> Run Dijkstra while carrying a ways[] array. A strictly shorter path replaces ways[v] with ways[u]; a tied shortest path adds ways[u] into ways[v].</p>
+<h2>C++ solution</h2>
+<pre><code>int countPaths(int n, vector&lt;vector&lt;int&gt;&gt;&amp; roads) {
+    const long long MOD = 1'000'000'007LL;
+    vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; g(n);
+    for (auto&amp; r : roads) {
+        g[r[0]].push_back({r[1], r[2]});
+        g[r[1]].push_back({r[0], r[2]});
+    }
+    vector&lt;long long&gt; dist(n, LLONG_MAX), ways(n, 0);
+    dist[0] = 0;
+    ways[0] = 1;
+    using P = pair&lt;long long, int&gt;;
+    priority_queue&lt;P, vector&lt;P&gt;, greater&lt;P&gt;&gt; pq;
+    pq.push({0, 0});
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d &gt; dist[u]) continue;
+        for (auto [v, w] : g[u]) {
+            long long nd = d + w;
+            if (nd &lt; dist[v]) {
+                dist[v] = nd;
+                ways[v] = ways[u];
+                pq.push({nd, v});
+            } else if (nd == dist[v]) {
+                ways[v] = (ways[v] + ways[u]) % MOD;
+            }
+        }
+    }
+    return (int)ways[n - 1];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int countPaths(int n, int[][] roads) {
+    long MOD = 1_000_000_007L;
+    List&lt;int[]&gt;[] g = new ArrayList[n];
+    for (int i = 0; i &lt; n; i++) g[i] = new ArrayList&lt;&gt;();
+    for (int[] r : roads) {
+        g[r[0]].add(new int[]{r[1], r[2]});
+        g[r[1]].add(new int[]{r[0], r[2]});
+    }
+    long[] dist = new long[n];
+    Arrays.fill(dist, Long.MAX_VALUE);
+    long[] ways = new long[n];
+    dist[0] = 0;
+    ways[0] = 1;
+    PriorityQueue&lt;long[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -&gt; Long.compare(a[0], b[0]));
+    pq.offer(new long[]{0, 0});
+    while (!pq.isEmpty()) {
+        long[] cur = pq.poll();
+        long d = cur[0]; int u = (int) cur[1];
+        if (d &gt; dist[u]) continue;
+        for (int[] e : g[u]) {
+            int v = e[0]; long nd = d + e[1];
+            if (nd &lt; dist[v]) {
+                dist[v] = nd;
+                ways[v] = ways[u];
+                pq.offer(new long[]{nd, v});
+            } else if (nd == dist[v]) {
+                ways[v] = (ways[v] + ways[u]) % MOD;
+            }
+        }
+    }
+    return (int) ways[n - 1];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countPaths(n, roads):
+    MOD = 1000000007
+    g = [[] for _ in range(n)]
+    for u, v, w in roads:
+        g[u].append((v, w))
+        g[v].append((u, w))
+    dist = [inf] * n
+    ways = [0] * n
+    dist[0] = 0
+    ways[0] = 1
+    pq = [(0, 0)]
+    while pq:
+        d, u = heappop(pq)
+        if d &gt; dist[u]:
+            continue
+        for v, w in g[u]:
+            nd = d + w
+            if nd &lt; dist[v]:
+                dist[v] = nd
+                ways[v] = ways[u]
+                heappush(pq, (nd, v))
+            elif nd == dist[v]:
+                ways[v] = (ways[v] + ways[u]) % MOD
+    return ways[n - 1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed node 0.</strong> dist[0] = 0 and ways[0] = 1. We want shortest path count to node 4.</li>
+<li><strong>Pop node 0 (d=0, ways=1).</strong> new best 1: d=2, ways=1 · new best 2: d=1, ways=1</li>
+<li><strong>Pop node 2 (d=1, ways=1).</strong> new best 3: d=3, ways=1</li>
+<li><strong>Pop node 1 (d=2, ways=1).</strong> tie at 3: ways+=1 → 2 · new best 4: d=4, ways=1</li>
+<li><strong>Pop node 3 (d=3, ways=2).</strong> tie at 4: ways+=2 → 3</li>
+<li><strong>Three shortest paths!.</strong> 0→1→4, 0→1→3→4, and 0→2→3→4 all have total cost 4. ways[4] = 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/network-delay-time">Network Delay time</a>. Next: <a href="/dsa-visual/p/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance">Find the city with the smallest number of neighbors in a threshold distance</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

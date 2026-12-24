@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Design twitter (LeetCode 355) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Design twitter, animated step by step with C++, Java and Python code. Design a simplified Twitter with postTweet, getNewsFeed (10 most recent), follow, and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/design-twitter">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Design twitter (LeetCode 355) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Design twitter, animated step by step with C++, Java and Python code. Design a simplified Twitter with postTweet, getNewsFeed (10 most recent), follow, and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/design-twitter">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Design twitter (LeetCode 355)","description":"Design twitter, animated step by step with C++, Java and Python code. Design a simplified Twitter with postTweet, getNewsFeed (10 most recent), follow, and…","url":"https://www.siddharthsaini.com/dsa-visual/p/design-twitter","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Design twitter","item":"https://www.siddharthsaini.com/dsa-visual/p/design-twitter"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Design twitter</h1>
+<p>LeetCode 355 · Medium · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(k log k) per feed call · Space O(users + tweets)</p>
+<p>Design a simplified Twitter with postTweet, getNewsFeed (10 most recent), follow, and unfollow.</p>
+<p>Example: <code>post(1,5), feed(1), follow(1,2), post(2,6), feed(1), unfollow(1,2), feed(1)</code></p>
+<h2>The easy way</h2>
+<ol><li>Every tweet gets an increasing timestamp and is appended to its author’s list, so each list stays sorted.</li><li>To build a news feed, seed a max-heap with the newest tweet from the user and everyone they follow.</li><li>Pop the newest tweet up to 10 times, pushing the previous tweet from that same author back into the heap.</li></ol>
+<p><strong>Remember:</strong> Store each user’s tweets with a global timestamp. For getNewsFeed, merge the newest tweet from the user and each followee using a max-heap, just like Merge k Sorted Lists.</p>
+<h2>C++ solution</h2>
+<pre><code>class Twitter {
+    int time = 0;
+    unordered_map&lt;int, vector&lt;pair&lt;int, int&gt;&gt;&gt; tweets;
+    unordered_map&lt;int, unordered_set&lt;int&gt;&gt; followees;
+public:
+    void postTweet(int userId, int tweetId) {
+        time++;
+        tweets[userId].push_back({time, tweetId});
+    }
+    vector&lt;int&gt; getNewsFeed(int userId) {
+        unordered_set&lt;int&gt; users = followees[userId];
+        users.insert(userId);
+        using Entry = tuple&lt;int, int, int, int&gt;;
+        priority_queue&lt;Entry, vector&lt;Entry&gt;, greater&lt;Entry&gt;&gt; heap;
+        for (int u : users) {
+            auto&amp; tlist = tweets[u];
+            if (!tlist.empty()) {
+                int idx = (int)tlist.size() - 1;
+                auto [ts, tid] = tlist[idx];
+                heap.push({-ts, tid, u, idx});
+            }
+        }
+        vector&lt;int&gt; feed;
+        while (!heap.empty() &amp;&amp; feed.size() &lt; 10) {
+            auto [neg, tid, u, idx] = heap.top(); heap.pop();
+            feed.push_back(tid);
+            if (idx &gt; 0) {
+                auto [ts, nxt] = tweets[u][idx - 1];
+                heap.push({-ts, nxt, u, idx - 1});
+            }
+        }
+        return feed;
+    }
+    void follow(int followerId, int followeeId) {
+        if (followerId != followeeId) {
+            followees[followerId].insert(followeeId);
+        }
+    }
+    void unfollow(int followerId, int followeeId) {
+        if (followees.count(followerId)) {
+            followees[followerId].erase(followeeId);
+        }
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Twitter {
+    int time = 0;
+    Map&lt;Integer, List&lt;int[]&gt;&gt; tweets = new HashMap&lt;&gt;();
+    Map&lt;Integer, Set&lt;Integer&gt;&gt; followees = new HashMap&lt;&gt;();
+    void postTweet(int userId, int tweetId) {
+        time++;
+        tweets.computeIfAbsent(userId, k -&gt; new ArrayList&lt;&gt;()).add(new int[]{time, tweetId});
+    }
+    List&lt;Integer&gt; getNewsFeed(int userId) {
+        Set&lt;Integer&gt; users = new HashSet&lt;&gt;(followees.getOrDefault(userId, Set.of()));
+        users.add(userId);
+        PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; b[0] - a[0]);
+        for (int u : users) {
+            List&lt;int[]&gt; tlist = tweets.getOrDefault(u, List.of());
+            if (!tlist.isEmpty()) {
+                int idx = tlist.size() - 1;
+                int[] t = tlist.get(idx);
+                heap.add(new int[]{t[0], t[1], u, idx});
+            }
+        }
+        List&lt;Integer&gt; feed = new ArrayList&lt;&gt;();
+        while (!heap.isEmpty() &amp;&amp; feed.size() &lt; 10) {
+            int[] cur = heap.poll();
+            feed.add(cur[1]);
+            if (cur[3] &gt; 0) {
+                int[] nxt = tweets.get(cur[2]).get(cur[3] - 1);
+                heap.add(new int[]{nxt[0], nxt[1], cur[2], cur[3] - 1});
+            }
+        }
+        return feed;
+    }
+    void follow(int followerId, int followeeId) {
+        if (followerId != followeeId) {
+            followees.computeIfAbsent(followerId, k -&gt; new HashSet&lt;&gt;()).add(followeeId);
+        }
+    }
+    void unfollow(int followerId, int followeeId) {
+        followees.getOrDefault(followerId, new HashSet&lt;&gt;()).remove(followeeId);
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class Twitter:
+    def __init__(self):
+        self.time = 0
+        self.tweets = defaultdict(list)
+        self.followees = defaultdict(set)
+    def postTweet(self, userId, tweetId):
+        self.time += 1
+        self.tweets[userId].append((self.time, tweetId))
+    def getNewsFeed(self, userId):
+        users = set(self.followees[userId])
+        users.add(userId)
+        heap = []
+        for u in users:
+            tlist = self.tweets[u]
+            if tlist:
+                idx = len(tlist) - 1
+                ts, tid = tlist[idx]
+                heappush(heap, (-ts, tid, u, idx))
+        feed = []
+        while heap and len(feed) &lt; 10:
+            neg, tid, u, idx = heappop(heap)
+            feed.append(tid)
+            if idx &gt; 0:
+                ts, nxt = self.tweets[u][idx - 1]
+                heappush(heap, (-ts, nxt, u, idx - 1))
+        return feed
+    def follow(self, followerId, followeeId):
+        if followerId != followeeId:
+            self.followees[followerId].add(followeeId)
+    def unfollow(self, followerId, followeeId):
+        self.followees[followerId].discard(followeeId)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>postTweet(1, 5).</strong> Global clock advances to 1. User 1 stores tweet 5 at t=1.</li>
+<li><strong>getNewsFeed(1).</strong> Copy u1’s followees and add u1. Heap has [(-1, #5)]. Returns [5].</li>
+<li><strong>follow(1, 2) &amp; post(2, 6).</strong> User 1 now follows user 2. User 2 posts #6 at t=2.</li>
+<li><strong>getNewsFeed(1): seed &amp; pop #6.</strong> Heap holds u2’s #6 (t2) and u1’s #5 (t1). Pop newest: #6.</li>
+<li><strong>getNewsFeed(1): pop #5.</strong> Next newest is #5. Feed for user 1 is [6, 5].</li>
+<li><strong>unfollow(1, 2) &amp; getNewsFeed(1).</strong> Remove 2 from u1’s followees. Now only u1’s own tweets appear: [5].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/hand-of-straights">Hands of Straights</a>. Next: <a href="/dsa-visual/p/kth-largest-element-in-a-stream">Kth largest element in a stream of running integers</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>N Queen (LeetCode 51) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="N Queen, animated step by step with C++, Java and Python code. Place n queens on an n × n chessboard so no two queens share a row, column, or diagonal…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/n-queens">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="N Queen (LeetCode 51) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="N Queen, animated step by step with C++, Java and Python code. Place n queens on an n × n chessboard so no two queens share a row, column, or diagonal…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/n-queens">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"N Queen (LeetCode 51)","description":"N Queen, animated step by step with C++, Java and Python code. Place n queens on an n × n chessboard so no two queens share a row, column, or diagonal…","url":"https://www.siddharthsaini.com/dsa-visual/p/n-queens","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"N Queen","item":"https://www.siddharthsaini.com/dsa-visual/p/n-queens"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>N Queen</h1>
+<p>LeetCode 51 · Hard · Step 7 : Recursion [PatternWise] · Time O(n!) · Space O(n²)</p>
+<p>Place n queens on an n × n chessboard so no two queens share a row, column, or diagonal. Return all distinct solutions.</p>
+<p>Example: <code>n = 4</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep three sets for attacked columns, main diagonals (r − c), and anti-diagonals (r + c).</li><li>When r reaches n, snapshot the board. Otherwise skip any attacked column.</li><li>Place &quot;Q&quot;, mark its three lines, recurse to r + 1, then undo everything on backtrack.</li></ol>
+<p><strong>Remember:</strong> Place one queen per row. Track occupied columns (c), main diagonals (r − c), and anti-diagonals (r + c) in sets so safety checks take O(1). Undo the placement when backtracking.</p>
+<h2>C++ solution</h2>
+<pre><code>class Solution {
+public:
+    vector&lt;vector&lt;string&gt;&gt; solveNQueens(int n) {
+        vector&lt;string&gt; board(n, string(n, '.'));
+        unordered_set&lt;int&gt; cols;
+        unordered_set&lt;int&gt; diag1;
+        unordered_set&lt;int&gt; diag2;
+        vector&lt;vector&lt;string&gt;&gt; ans;
+        bt(0, n, board, cols, diag1, diag2, ans);
+        return ans;
+    }
+private:
+    void bt(int r, int n, vector&lt;string&gt;&amp; board, unordered_set&lt;int&gt;&amp; cols, unordered_set&lt;int&gt;&amp; diag1, unordered_set&lt;int&gt;&amp; diag2, vector&lt;vector&lt;string&gt;&gt;&amp; ans) {
+        if (r == n) {
+            ans.push_back(board);
+            return;
+        }
+        for (int c = 0; c &lt; n; c++) {
+            if (cols.count(c) || diag1.count(r - c) || diag2.count(r + c))
+                continue;
+            board[r][c] = 'Q';
+            cols.insert(c);
+            diag1.insert(r - c);
+            diag2.insert(r + c);
+            bt(r + 1, n, board, cols, diag1, diag2, ans);
+            board[r][c] = '.';
+            cols.erase(c);
+            diag1.erase(r - c);
+            diag2.erase(r + c);
+        }
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public List&lt;List&lt;String&gt;&gt; solveNQueens(int n) {
+        char[][] board = new char[n][n];
+        for (char[] row : board) Arrays.fill(row, '.');
+        Set&lt;Integer&gt; cols = new HashSet&lt;&gt;();
+        Set&lt;Integer&gt; diag1 = new HashSet&lt;&gt;();
+        Set&lt;Integer&gt; diag2 = new HashSet&lt;&gt;();
+        List&lt;List&lt;String&gt;&gt; ans = new ArrayList&lt;&gt;();
+        bt(0, n, board, cols, diag1, diag2, ans);
+        return ans;
+    }
+    void bt(int r, int n, char[][] board, Set&lt;Integer&gt; cols, Set&lt;Integer&gt; diag1, Set&lt;Integer&gt; diag2, List&lt;List&lt;String&gt;&gt; ans) {
+        if (r == n) {
+            List&lt;String&gt; copy = new ArrayList&lt;&gt;();
+            for (char[] row : board) copy.add(new String(row));
+            ans.add(copy);
+            return;
+        }
+        for (int c = 0; c &lt; n; c++) {
+            if (cols.contains(c) || diag1.contains(r - c) || diag2.contains(r + c))
+                continue;
+            board[r][c] = 'Q';
+            cols.add(c);
+            diag1.add(r - c);
+            diag2.add(r + c);
+            bt(r + 1, n, board, cols, diag1, diag2, ans);
+            board[r][c] = '.';
+            cols.remove(c);
+            diag1.remove(r - c);
+            diag2.remove(r + c);
+        }
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def solveNQueens(n):
+    board = [[&quot;.&quot;] * n for _ in range(n)]
+    cols = set()
+    diag1 = set()
+    diag2 = set()
+    ans = []
+    def bt(r):
+        if r == n:
+            ans.append([&quot;&quot;.join(row) for row in board])
+            return
+        for c in range(n):
+            if c in cols or (r - c) in diag1 or (r + c) in diag2:
+                continue
+            board[r][c] = &quot;Q&quot;
+            cols.add(c)
+            diag1.add(r - c)
+            diag2.add(r + c)
+            bt(r + 1)
+            board[r][c] = &quot;.&quot;
+            cols.remove(c)
+            diag1.remove(r - c)
+            diag2.remove(r + c)
+    bt(0)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty 4×4 board.</strong> Place one queen per row with no shared column, r−c diagonal, or r+c diagonal.</li>
+<li><strong>Place Q at (0, 0).</strong> Column 0, diag1 (0), and diag2 (0) are all free.</li>
+<li><strong>Place Q at (1, 2).</strong> Column 2, diag1 (-1), and diag2 (3) are all free.</li>
+<li><strong>Place Q at (1, 3).</strong> Column 3, diag1 (-2), and diag2 (4) are all free.</li>
+<li><strong>Place Q at (2, 1).</strong> Column 1, diag1 (1), and diag2 (3) are all free.</li>
+<li><strong>Place Q at (0, 1).</strong> Column 1, diag1 (-1), and diag2 (1) are all free.</li>
+<li><strong>Place Q at (1, 3).</strong> Column 3, diag1 (-2), and diag2 (4) are all free.</li>
+<li><strong>Place Q at (2, 0).</strong> Column 0, diag1 (2), and diag2 (2) are all free.</li>
+<li><strong>Place Q at (3, 2).</strong> Column 2, diag1 (1), and diag2 (5) are all free.</li>
+<li><strong>Solution #1!.</strong> All 4 queens sit safely. Snapshot the board, then backtrack for more.</li>
+<li><strong>Place Q at (0, 2).</strong> Column 2, diag1 (-2), and diag2 (2) are all free.</li>
+<li><strong>Solution #2!.</strong> All 4 queens sit safely. Snapshot the board, then backtrack for more.</li>
+<li><strong>All 2 solutions found.</strong> Both valid 4-Queen arrangements were discovered via backtracking.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/word-search">Word Search</a>. Next: <a href="/dsa-visual/p/word-break">Word Break</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Kth largest element in a stream of running integers (LeetCode 703) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Kth largest element in a stream of running integers, animated step by step with C++, Java and Python code. Design a class that accepts a stream of integers…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/kth-largest-element-in-a-stream">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Kth largest element in a stream of running integers (LeetCode 703) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Kth largest element in a stream of running integers, animated step by step with C++, Java and Python code. Design a class that accepts a stream of integers…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/kth-largest-element-in-a-stream">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Kth largest element in a stream of running integers (LeetCode 703)","description":"Kth largest element in a stream of running integers, animated step by step with C++, Java and Python code. Design a class that accepts a stream of integers…","url":"https://www.siddharthsaini.com/dsa-visual/p/kth-largest-element-in-a-stream","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Kth largest element in a stream of running integers","item":"https://www.siddharthsaini.com/dsa-visual/p/kth-largest-element-in-a-stream"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Kth largest element in a stream of running integers</h1>
+<p>LeetCode 703 · Easy · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(log k) per add · Space O(k)</p>
+<p>Design a class that accepts a stream of integers and returns the kth largest element after each addition.</p>
+<p>Example: <code>k = 3, nums = [4, 5, 8, 2]; add(3), add(5), add(10), add(9), add(4)</code></p>
+<h2>The easy way</h2>
+<ol><li>Initialize by pushing every starting number through the same add() method.</li><li>Keep the heap trimmed to at most k items by popping the smallest one whenever it grows too big.</li><li>Because the heap holds the k biggest values seen, its top heap[0] is the kth largest.</li></ol>
+<p><strong>Remember:</strong> Keep a min-heap capped at size k. It always holds the k largest numbers seen so far, so its smallest element heap[0] is the kth largest overall.</p>
+<h2>C++ solution</h2>
+<pre><code>class KthLargest {
+    int k = 0;
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; heap;
+public:
+    void init(int k, vector&lt;int&gt;&amp; nums) {
+        this-&gt;k = k;
+        heap = decltype(heap)();
+        for (int x : nums) {
+            add(x);
+        }
+    }
+    int add(int val) {
+        heap.push(val);
+        if ((int)heap.size() &gt; k) {
+            heap.pop();
+        }
+        return heap.top();
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class KthLargest {
+    int k = 0;
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;();
+    void init(int k, int[] nums) {
+        this.k = k;
+        this.heap.clear();
+        for (int x : nums) {
+            add(x);
+        }
+    }
+    int add(int val) {
+        heap.add(val);
+        if (heap.size() &gt; k) {
+            heap.poll();
+        }
+        return heap.peek();
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class KthLargest:
+    def __init__(self):
+        self.k = 0
+        self.heap = []
+    def init(self, k, nums):
+        self.k = k
+        self.heap = []
+        for x in nums:
+            self.add(x)
+    def add(self, val):
+        heappush(self.heap, val)
+        if len(self.heap) &gt; self.k:
+            heappop(self.heap)
+        return self.heap[0]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initialize KthLargest(3, [4,5,8,2]).</strong> Push all 4 values and evict 2 so the min-heap holds the 3 largest: [4, 5, 8].</li>
+<li><strong>add(3) → 4.</strong> Push 3, pop smallest (3). Top is now 4.</li>
+<li><strong>add(5) → 5.</strong> Push 5, pop smallest (4). Top is now 5.</li>
+<li><strong>add(10) → 5.</strong> Push 10, pop smallest (5). Top is now 5.</li>
+<li><strong>add(9) → 8.</strong> Push 9, pop smallest (5). Top is now 8.</li>
+<li><strong>add(4) → 8.</strong> Push 4, pop smallest (4). Top is now 8.</li>
+<li><strong>Stream complete.</strong> Answers match [4, 5, 5, 8, 8] in O(log k) per update.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/design-twitter">Design twitter</a>. Next: <a href="/dsa-visual/p/find-median-from-data-stream">Find Median from Data Stream</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

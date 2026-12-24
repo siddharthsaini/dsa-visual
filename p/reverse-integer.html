@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Reverse a Number (LeetCode 7) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Reverse a Number, animated step by step with C++, Java and Python code. Flip the digits of a signed 32-bit integer. If the reversed value falls outside…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/reverse-integer">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Reverse a Number (LeetCode 7) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Reverse a Number, animated step by step with C++, Java and Python code. Flip the digits of a signed 32-bit integer. If the reversed value falls outside…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/reverse-integer">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reverse a Number (LeetCode 7)","description":"Reverse a Number, animated step by step with C++, Java and Python code. Flip the digits of a signed 32-bit integer. If the reversed value falls outside…","url":"https://www.siddharthsaini.com/dsa-visual/p/reverse-integer","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Reverse a Number","item":"https://www.siddharthsaini.com/dsa-visual/p/reverse-integer"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>Reverse a Number</h1>
+<p>LeetCode 7 · Medium · Step 1 : Learn the basics · Time O(log n) · Space O(1)</p>
+<p>Flip the digits of a signed 32-bit integer. If the reversed value falls outside [-2³¹, 2³¹ − 1], return 0.</p>
+<p>Example: <code>x = -123</code></p>
+<h2>The easy way</h2>
+<ol><li>Save the sign and work with the positive copy of the number.</li><li>Pull off the last digit with <code>% 10</code> and drop it from <code>x</code> with <code>// 10</code>.</li><li>If shifting <code>rev</code> left by one digit would overflow, return <code>0</code>; otherwise tack the digit onto the end.</li><li>Put the saved sign back on at the end.</li></ol>
+<p><strong>Remember:</strong> Save the sign, peel off the last digit with % 10, and push it onto the answer with × 10 + d — checking for overflow right before each push.</p>
+<h2>C++ solution</h2>
+<pre><code>int reverse(int x) {
+    int lim = INT_MAX;
+    int rev = 0;
+    int sign = x &lt; 0 ? -1 : 1;
+    long long cur = llabs((long long)x);
+    while (cur &gt; 0) {
+        int d = (int)(cur % 10);
+        cur /= 10;
+        if (rev &gt; (lim - d) / 10) {
+            return 0;
+        }
+        rev = rev * 10 + d;
+    }
+    return sign * rev;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int reverse(int x) {
+    int lim = Integer.MAX_VALUE;
+    int rev = 0;
+    int sign = x &lt; 0 ? -1 : 1;
+    long cur = Math.abs((long) x);
+    while (cur &gt; 0) {
+        int d = (int) (cur % 10);
+        cur /= 10;
+        if (rev &gt; (lim - d) / 10) {
+            return 0;
+        }
+        rev = rev * 10 + d;
+    }
+    return sign * rev;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def reverse(x):
+    lim = 2 ** 31 - 1
+    rev = 0
+    sign = -1 if x &lt; 0 else 1
+    x = abs(x)
+    while x &gt; 0:
+        d = x % 10
+        x = x // 10
+        if rev &gt; (lim - d) // 10:
+            return 0
+        rev = rev * 10 + d
+    return sign * rev</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Save the sign.</strong> We remember <code>sign = -1</code> and work with the positive copy <code>x = 123</code>.</li>
+<li><strong>Peel off 3.</strong> <code>123 % 10 = 3</code> grabs the last digit.</li>
+<li><strong>Push 3 onto rev.</strong> Check <code>rev &lt;= (lim - 3) // 10</code> passes, so <code>rev</code> becomes <code>3</code> and <code>x</code> shrinks to <code>12</code>.</li>
+<li><strong>Peel off 2.</strong> <code>12 % 10 = 2</code> grabs the last digit.</li>
+<li><strong>Push 2 onto rev.</strong> Check <code>rev &lt;= (lim - 2) // 10</code> passes, so <code>rev</code> becomes <code>32</code> and <code>x</code> shrinks to <code>1</code>.</li>
+<li><strong>Peel off 1.</strong> <code>1 % 10 = 1</code> grabs the last digit.</li>
+<li><strong>Push 1 onto rev.</strong> Check <code>rev &lt;= (lim - 1) // 10</code> passes, so <code>rev</code> becomes <code>321</code> and <code>x</code> shrinks to <code>0</code>.</li>
+<li><strong>Restore the sign.</strong> No digits remain. Multiply by <code>sign = -1</code> to get <code>-321</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/online-stock-span">Online Stock Span</a>. Next: <a href="/dsa-visual/p/palindrome-number">Check Palindrome</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

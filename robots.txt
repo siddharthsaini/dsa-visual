@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.leet-visual.app/sitemap.xml
+Sitemap: https://www.siddharthsaini.com/dsa-visual/sitemap.xml

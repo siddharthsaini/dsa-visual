@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Maximal Rectangles (LeetCode 85) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Maximal Rectangles, animated step by step with C++, Java and Python code. In a binary matrix of &quot;0&quot; and &quot;1&quot;, find the area of the largest rectangle…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximal-rectangle">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Maximal Rectangles (LeetCode 85) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Maximal Rectangles, animated step by step with C++, Java and Python code. In a binary matrix of &quot;0&quot; and &quot;1&quot;, find the area of the largest rectangle…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximal-rectangle">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximal Rectangles (LeetCode 85)","description":"Maximal Rectangles, animated step by step with C++, Java and Python code. In a binary matrix of \"0\" and \"1\", find the area of the largest rectangle…","url":"https://www.siddharthsaini.com/dsa-visual/p/maximal-rectangle","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximal Rectangles","item":"https://www.siddharthsaini.com/dsa-visual/p/maximal-rectangle"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Maximal Rectangles</h1>
+<p>LeetCode 85 · Hard · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(rows × cols) · Space O(cols)</p>
+<p>In a binary matrix of &quot;0&quot; and &quot;1&quot;, find the area of the largest rectangle containing only &quot;1&quot;s.</p>
+<p>Example: <code>4 × 5 matrix of &quot;0&quot; and &quot;1&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Treat each row as the floor of a histogram of consecutive &quot;1&quot;s standing above it.</li><li>A &quot;1&quot; adds 1 to that column’s bar height; a &quot;0&quot; resets the bar to 0.</li><li>Run the histogram monotonic stack on each row and keep the largest area seen.</li></ol>
+<p><strong>Remember:</strong> Compress each row into a histogram heights[c] counting consecutive &quot;1&quot;s stacked above it, then run the Largest Rectangle in Histogram stack pass on every row.</p>
+<h2>C++ solution</h2>
+<pre><code>int maximalRectangle(vector&lt;vector&lt;char&gt;&gt;&amp; matrix) {
+    int cols = matrix[0].size();
+    vector&lt;int&gt; heights(cols, 0);
+    int best = 0;
+    for (const auto&amp; row : matrix) {
+        for (int c = 0; c &lt; cols; c++)
+            heights[c] = row[c] == '1' ? heights[c] + 1 : 0;
+        stack&lt;int&gt; st;
+        for (int i = 0; i &lt;= cols; i++) {
+            int cur = i &lt; cols ? heights[i] : 0;
+            while (!st.empty() &amp;&amp; heights[st.top()] &gt; cur) {
+                int h = heights[st.top()]; st.pop();
+                int w = st.empty() ? i : i - st.top() - 1;
+                best = max(best, h * w);
+            }
+            st.push(i);
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int maximalRectangle(char[][] matrix) {
+    int cols = matrix[0].length;
+    int[] heights = new int[cols];
+    int best = 0;
+    for (char[] row : matrix) {
+        for (int c = 0; c &lt; cols; c++)
+            heights[c] = row[c] == '1' ? heights[c] + 1 : 0;
+        Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+        for (int i = 0; i &lt;= cols; i++) {
+            int cur = i &lt; cols ? heights[i] : 0;
+            while (!st.isEmpty() &amp;&amp; heights[st.peek()] &gt; cur) {
+                int h = heights[st.pop()];
+                int w = st.isEmpty() ? i : i - st.peek() - 1;
+                best = Math.max(best, h * w);
+            }
+            st.push(i);
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maximalRectangle(matrix):
+    cols = len(matrix[0])
+    heights = [0] * cols
+    best = 0
+    for row in matrix:
+        for c in range(cols):
+            heights[c] = heights[c] + 1 if row[c] == &quot;1&quot; else 0
+        st = []
+        for i in range(cols + 1):
+            cur = heights[i] if i &lt; cols else 0
+            while st and heights[st[-1]] &gt; cur:
+                h = heights[st.pop()]
+                w = i if not st else i - st[-1] - 1
+                best = max(best, h * w)
+            st.append(i)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with zero heights.</strong> Scan row by row, building a histogram of consecutive &quot;1&quot;s.</li>
+<li><strong>Row 0: heights [1,0,1,0,0].</strong> Histogram pass finds row best = 1 across cols [0..0]. Overall best = 1.</li>
+<li><strong>Row 1: heights [2,0,2,1,1].</strong> Histogram pass finds row best = 3 across cols [2..4]. Overall best = 3.</li>
+<li><strong>Row 2: heights [3,1,3,2,2].</strong> Histogram pass finds row best = 6 across cols [2..4]. Overall best = 6.</li>
+<li><strong>Row 3: heights [4,0,0,3,0].</strong> Histogram pass finds row best = 4 across cols [0..0]. Overall best = 6.</li>
+<li><strong>Maximal rectangle: 6.</strong> Rows 1–2, columns 2–4 form a 2 × 3 block of all &quot;1&quot;s.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/largest-rectangle-in-histogram">Largest rectangle in a histogram</a>. Next: <a href="/dsa-visual/p/sliding-window-maximum">Sliding Window maximum</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

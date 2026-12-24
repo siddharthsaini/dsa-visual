@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Longest Common Prefix (LeetCode 14) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Longest Common Prefix, animated step by step with C++, Java and Python code. Find the longest starting substring shared by every string in an array, or &quot;&quot;…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/longest-common-prefix">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Longest Common Prefix (LeetCode 14) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Longest Common Prefix, animated step by step with C++, Java and Python code. Find the longest starting substring shared by every string in an array, or &quot;&quot;…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/longest-common-prefix">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest Common Prefix (LeetCode 14)","description":"Longest Common Prefix, animated step by step with C++, Java and Python code. Find the longest starting substring shared by every string in an array, or \"\"…","url":"https://www.siddharthsaini.com/dsa-visual/p/longest-common-prefix","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 5 : Strings [Basic and Medium]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Longest Common Prefix","item":"https://www.siddharthsaini.com/dsa-visual/p/longest-common-prefix"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 5 : Strings [Basic and Medium]</p>
+<h1>Longest Common Prefix</h1>
+<p>LeetCode 14 · Easy · Step 5 : Strings [Basic and Medium] · Time O(total chars) · Space O(1)</p>
+<p>Find the longest starting substring shared by every string in an array, or <code>&quot;&quot;</code> if they share no common prefix.</p>
+<p>Example: <code>strs = [&quot;flower&quot;, &quot;flow&quot;, &quot;flight&quot;]</code></p>
+<h2>The easy way</h2>
+<ol><li>Guess that the whole first word is the common prefix.</li><li>Check each next word. While it does not start with your prefix, chop one letter off the end.</li><li>If the prefix runs empty, return &quot;&quot;. Whatever survives all words is the answer.</li></ol>
+<p><strong>Remember:</strong> Start with the first word as the candidate prefix. For each next word, trim the prefix from the right until that word starts with it.</p>
+<h2>C++ solution</h2>
+<pre><code>string longestCommonPrefix(vector&lt;string&gt;&amp; strs) {
+    string pref = strs[0];
+    for (size_t i = 1; i &lt; strs.size(); i++) {
+        while (strs[i].compare(0, pref.size(), pref) != 0) {
+            pref.pop_back();
+            if (pref.empty()) {
+                return &quot;&quot;;
+            }
+        }
+    }
+    return pref;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public String longestCommonPrefix(String[] strs) {
+    String pref = strs[0];
+    for (int i = 1; i &lt; strs.length; i++) {
+        while (!strs[i].startsWith(pref)) {
+            pref = pref.substring(0, pref.length() - 1);
+            if (pref.isEmpty()) {
+                return &quot;&quot;;
+            }
+        }
+    }
+    return pref;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def longestCommonPrefix(strs):
+    pref = strs[0]
+    for s in strs[1:]:
+        while not s.startswith(pref):
+            pref = pref[:-1]
+            if not pref:
+                return &quot;&quot;
+    return pref</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with the first word.</strong> Candidate prefix <code>pref</code> = &quot;flower&quot;.</li>
+<li><strong>Mismatch with &quot;flow&quot;.</strong> &quot;flow&quot; does not start with &quot;flower&quot;. Trim the last letter.</li>
+<li><strong>Shrunk prefix.</strong> <code>pref</code> is now &quot;flowe&quot;.</li>
+<li><strong>Mismatch with &quot;flow&quot;.</strong> &quot;flow&quot; does not start with &quot;flowe&quot;. Trim the last letter.</li>
+<li><strong>Shrunk prefix.</strong> <code>pref</code> is now &quot;flow&quot;.</li>
+<li><strong>&quot;flow&quot; matches.</strong> &quot;flow&quot; starts with &quot;flow&quot;. Move to the next word.</li>
+<li><strong>Mismatch with &quot;flight&quot;.</strong> &quot;flight&quot; does not start with &quot;flow&quot;. Trim the last letter.</li>
+<li><strong>Shrunk prefix.</strong> <code>pref</code> is now &quot;flo&quot;.</li>
+<li><strong>Mismatch with &quot;flight&quot;.</strong> &quot;flight&quot; does not start with &quot;flo&quot;. Trim the last letter.</li>
+<li><strong>Shrunk prefix.</strong> <code>pref</code> is now &quot;fl&quot;.</li>
+<li><strong>&quot;flight&quot; matches.</strong> &quot;flight&quot; starts with &quot;fl&quot;. Move to the next word.</li>
+<li><strong>Common prefix found.</strong> Every word starts with &quot;fl&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/largest-odd-number-in-string">Largest odd number in a string</a>. Next: <a href="/dsa-visual/p/isomorphic-strings">Isomorphic String</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

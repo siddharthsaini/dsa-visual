@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Hashing In Strings / Theory (LeetCode 28) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Hashing In Strings / Theory, animated step by step with C++, Java and Python code. Return the first index where needle appears inside haystack, or −1 if it…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/find-the-index-of-the-first-occurrence-in-a-string">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Hashing In Strings / Theory (LeetCode 28) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Hashing In Strings / Theory, animated step by step with C++, Java and Python code. Return the first index where needle appears inside haystack, or −1 if it…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/find-the-index-of-the-first-occurrence-in-a-string">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Hashing In Strings / Theory (LeetCode 28)","description":"Hashing In Strings / Theory, animated step by step with C++, Java and Python code. Return the first index where needle appears inside haystack, or −1 if it…","url":"https://www.siddharthsaini.com/dsa-visual/p/find-the-index-of-the-first-occurrence-in-a-string","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 18 : Strings","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Hashing In Strings / Theory","item":"https://www.siddharthsaini.com/dsa-visual/p/find-the-index-of-the-first-occurrence-in-a-string"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 18 : Strings</p>
+<h1>Hashing In Strings / Theory</h1>
+<p>LeetCode 28 · Easy · Step 18 : Strings · Time O(n + m) avg · Space O(1)</p>
+<p>Return the first index where <code>needle</code> appears inside <code>haystack</code>, or <code>−1</code> if it does not.</p>
+<p>Example: <code>haystack = &quot;ababcabc&quot;, needle = &quot;abc&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Pick a base (31) and large prime mod (10⁹ + 7). Precompute base^(m−1) for the leftmost letter.</li><li>Hash the needle and the first window of haystack together.</li><li>Slide the window: compare hashes (and text on a hit), then drop the left char and shift in the right char.</li></ol>
+<p><strong>Remember:</strong> Give every length-<code>m</code> window a **polynomial rolling hash** <code>(base 31, mod 10⁹ + 7)</code>. Slide in O(1) by subtracting the outgoing char and shifting in the new char; verify on a hash hit.</p>
+<h2>C++ solution</h2>
+<pre><code>int strStr(string haystack, string needle) {
+    int n = (int)haystack.size(), m = (int)needle.size();
+    if (m &gt; n) return -1;
+    long long base = 31, mod = 1000000007LL;
+    long long top = 1;
+    for (int i = 0; i &lt; m - 1; i++) top = (top * base) % mod;
+    long long nh = 0, wh = 0;
+    for (int i = 0; i &lt; m; i++) {
+        nh = (nh * base + needle[i]) % mod;
+        wh = (wh * base + haystack[i]) % mod;
+    }
+    for (int i = 0; i &lt;= n - m; i++) {
+        if (wh == nh &amp;&amp; haystack.compare(i, m, needle) == 0) {
+            return i;
+        }
+        if (i + m &lt; n) {
+            long long drop = (haystack[i] * top) % mod;
+            wh = ((wh - drop + mod) * base + haystack[i + m]) % mod;
+        }
+    }
+    return -1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int strStr(String haystack, String needle) {
+    int n = haystack.length(), m = needle.length();
+    if (m &gt; n) return -1;
+    long base = 31, mod = 1000000007L;
+    long top = 1;
+    for (int i = 0; i &lt; m - 1; i++) top = (top * base) % mod;
+    long nh = 0, wh = 0;
+    for (int i = 0; i &lt; m; i++) {
+        nh = (nh * base + needle.charAt(i)) % mod;
+        wh = (wh * base + haystack.charAt(i)) % mod;
+    }
+    for (int i = 0; i &lt;= n - m; i++) {
+        if (wh == nh &amp;&amp; haystack.substring(i, i + m).equals(needle)) {
+            return i;
+        }
+        if (i + m &lt; n) {
+            long drop = (haystack.charAt(i) * top) % mod;
+            wh = ((wh - drop + mod) * base + haystack.charAt(i + m)) % mod;
+        }
+    }
+    return -1;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def strStr(haystack, needle):
+    n, m = len(haystack), len(needle)
+    if m &gt; n:
+        return -1
+    base, mod = 31, 1000000007
+    top = pow(base, m - 1, mod)
+    nh = 0
+    wh = 0
+    for i in range(m):
+        nh = (nh * base + ord(needle[i])) % mod
+        wh = (wh * base + ord(haystack[i])) % mod
+    for i in range(n - m + 1):
+        if wh == nh and haystack[i:i + m] == needle:
+            return i
+        if i + m &lt; n:
+            wh = ((wh - ord(haystack[i]) * top) * base + ord(haystack[i + m])) % mod
+    return -1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initial rolling hashes.</strong> Needle &quot;abc&quot; hashes to <code>96354</code>. First window &quot;aba&quot; hashes to <code>96352</code>.</li>
+<li><strong>Window [0..2] misses.</strong> &quot;aba&quot; hashes to <code>96352</code> ≠ <code>96354</code>. Roll right.</li>
+<li><strong>Window [1..3] misses.</strong> &quot;bab&quot; hashes to <code>97283</code> ≠ <code>96354</code>. Roll right.</li>
+<li><strong>Hash hit at i=2!.</strong> <code>wh == nh</code> (96354) and &quot;abc&quot; == &quot;abc&quot;. Return **2**!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/count-and-say">Count and say</a>. Next: <a href="/dsa-visual/p/repeated-string-match">Rabin Karp</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

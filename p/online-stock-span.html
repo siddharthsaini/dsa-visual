@@ -5,27 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--head-->
   <title>Online Stock Span (LeetCode 901) Explained Step by Step | Leet 75</title>
-  <meta name="description" content="Online Stock Span, animated step by step with Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending today)…">
-  <link rel="canonical" href="https://www.leet-visual.app/p/online-stock-span">
+  <meta name="description" content="Online Stock Span, animated step by step with C++, Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/online-stock-span">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Leet 75, Step by Step">
   <meta property="og:title" content="Online Stock Span (LeetCode 901) Explained Step by Step | Leet 75">
-  <meta property="og:description" content="Online Stock Span, animated step by step with Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending today)…">
-  <meta property="og:url" content="https://www.leet-visual.app/p/online-stock-span">
-  <meta property="og:image" content="https://www.leet-visual.app/og.png">
+  <meta property="og:description" content="Online Stock Span, animated step by step with C++, Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/online-stock-span">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Online Stock Span (LeetCode 901)","description":"Online Stock Span, animated step by step with Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending today)…","url":"https://www.leet-visual.app/p/online-stock-span","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Monotonic Stack","image":"https://www.leet-visual.app/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.leet-visual.app/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.leet-visual.app/"},{"@type":"ListItem","position":2,"name":"Online Stock Span","item":"https://www.leet-visual.app/p/online-stock-span"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Online Stock Span (LeetCode 901)","description":"Online Stock Span, animated step by step with C++, Java and Python code. Prices arrive one day at a time. For each, report how many days in a row (ending…","url":"https://www.siddharthsaini.com/dsa-visual/p/online-stock-span","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Monotonic Stack","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Leet 75, Step by Step","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Online Stock Span","item":"https://www.siddharthsaini.com/dsa-visual/p/online-stock-span"}]}]}</script>
   <!--/head-->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
   <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
     <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
     <span id="topLang"></span>
     <span class="pill" id="progressPill"></span>
@@ -34,7 +34,7 @@
   </header>
   <main id="app"><!--app-->
 <article class="doc">
-<p><a href="/">All problems</a> / Monotonic Stack</p>
+<p><a href="/dsa-visual/">All problems</a> / Monotonic Stack</p>
 <h1>Online Stock Span</h1>
 <p>LeetCode 901 · Medium · Monotonic Stack · Time O(1) amortised · Space O(n)</p>
 <p>Prices arrive one day at a time. For each, report how many days in a row (ending today) the price was at or below today's.</p>
@@ -42,6 +42,20 @@
 <h2>The easy way</h2>
 <ol><li>Today counts as 1 day.</li><li>Is the price on top of the pile lower or equal? Take over its days and remove it.</li><li>Put today on the pile with its total days.</li></ol>
 <p><strong>Remember:</strong> A price that is beaten by today will never matter again. Pop it and absorb its span, so each stack entry stands for a whole block of days.</p>
+<h2>C++ solution</h2>
+<pre><code>class StockSpanner {
+    stack&lt;pair&lt;int, int&gt;&gt; st;
+
+public:
+    int next(int price) {
+        int span = 1;
+        while (!st.empty() &amp;&amp; st.top().first &lt;= price) {
+            span += st.top().second; st.pop();
+        }
+        st.push({price, span});
+        return span;
+    }
+};</code></pre>
 <h2>Java solution</h2>
 <pre><code>class StockSpanner {
     private Stack&lt;int[]&gt; st = new Stack&lt;&gt;();
@@ -74,12 +88,9 @@
 <li><strong>Price 60.</strong> The price on top of the stack is higher, so the span is just today: 1.</li>
 <li><strong>Price 75.</strong> 75 beats 60 and 70. Pop them and take over the days they covered. Span = 4.</li>
 <li><strong>Price 85.</strong> 85 beats 75 and 80. Pop them and take over the days they covered. Span = 6.</li></ol>
-<p>Previous: <a href="/p/daily-temperatures">Daily Temperatures</a>. </p>
+<p>Previous: <a href="/dsa-visual/p/daily-temperatures">Daily Temperatures</a>. Next: <a href="/dsa-visual/p/reverse-integer">Reverse a Number</a>.</p>
 </article><!--/app--></main>
-  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
-  <!-- Vercel Web Analytics. Page views are sent from js/app.js, one per lesson, not one per step. -->
-  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-  <script defer src="/_vercel/insights/script.js" data-disable-auto-track="1"></script>
-  <script type="module" src="/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

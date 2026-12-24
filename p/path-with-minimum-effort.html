@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Path with minimum effort (LeetCode 1631) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Path with minimum effort, animated step by step with C++, Java and Python code. Move 4-directionally from top-left to bottom-right. A path’s effort is the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/path-with-minimum-effort">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Path with minimum effort (LeetCode 1631) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Path with minimum effort, animated step by step with C++, Java and Python code. Move 4-directionally from top-left to bottom-right. A path’s effort is the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/path-with-minimum-effort">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Path with minimum effort (LeetCode 1631)","description":"Path with minimum effort, animated step by step with C++, Java and Python code. Move 4-directionally from top-left to bottom-right. A path’s effort is the…","url":"https://www.siddharthsaini.com/dsa-visual/p/path-with-minimum-effort","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Path with minimum effort","item":"https://www.siddharthsaini.com/dsa-visual/p/path-with-minimum-effort"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Path with minimum effort</h1>
+<p>LeetCode 1631 · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(RC log(RC)) · Space O(RC)</p>
+<p>Move 4-directionally from top-left to bottom-right. A path’s effort is the maximum absolute height difference between consecutive cells. Find the minimum possible effort.</p>
+<p>Example: <code>heights = [[1,2,2],[3,8,2],[5,3,5]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Set every cell’s best effort to ∞, except the start which is 0. Push (0, 0, 0) to a min-heap.</li><li>Pop the cell with the smallest effort so far. If it is the bottom-right corner, that effort is optimal.</li><li>For each neighbor, the new effort is the worse of the path so far and the height jump to that neighbor.</li><li>If that beats the neighbor’s best recorded effort, update it and push to the heap.</li></ol>
+<p><strong>Remember:</strong> Run Dijkstra where the cost of extending a path is max(effort_so_far, |Δheight|), not a sum. Always pop the cell with the smallest effort so far.</p>
+<h2>C++ solution</h2>
+<pre><code>int minimumEffortPath(vector&lt;vector&lt;int&gt;&gt;&amp; heights) {
+    int R = heights.size(), C = heights[0].size();
+    vector&lt;vector&lt;int&gt;&gt; dist(R, vector&lt;int&gt;(C, INT_MAX));
+    dist[0][0] = 0;
+    using T = tuple&lt;int, int, int&gt;;
+    priority_queue&lt;T, vector&lt;T&gt;, greater&lt;T&gt;&gt; pq;
+    pq.push({0, 0, 0});
+    int dirs[4][2] = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+    while (!pq.empty()) {
+        auto [d, r, c] = pq.top(); pq.pop();
+        if (d &gt; dist[r][c]) continue;
+        if (r == R - 1 &amp;&amp; c == C - 1)
+            return d;
+        for (auto&amp; dir : dirs) {
+            int nr = r + dir[0], nc = c + dir[1];
+            if (nr &gt;= 0 &amp;&amp; nr &lt; R &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; C) {
+                int nd = max(d, abs(heights[nr][nc] - heights[r][c]));
+                if (nd &lt; dist[nr][nc]) {
+                    dist[nr][nc] = nd;
+                    pq.push({nd, nr, nc});
+                }
+            }
+        }
+    }
+    return 0;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int minimumEffortPath(int[][] heights) {
+    int R = heights.length, C = heights[0].length;
+    int[][] dist = new int[R][C];
+    for (int[] row : dist) Arrays.fill(row, Integer.MAX_VALUE);
+    dist[0][0] = 0;
+    PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -&gt; a[0] - b[0]);
+    pq.offer(new int[]{0, 0, 0});
+    int[][] dirs = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};
+    while (!pq.isEmpty()) {
+        int[] cur = pq.poll();
+        int d = cur[0], r = cur[1], c = cur[2];
+        if (d &gt; dist[r][c]) continue;
+        if (r == R - 1 &amp;&amp; c == C - 1)
+            return d;
+        for (int[] dir : dirs) {
+            int nr = r + dir[0], nc = c + dir[1];
+            if (nr &gt;= 0 &amp;&amp; nr &lt; R &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; C) {
+                int nd = Math.max(d, Math.abs(heights[nr][nc] - heights[r][c]));
+                if (nd &lt; dist[nr][nc]) {
+                    dist[nr][nc] = nd;
+                    pq.offer(new int[]{nd, nr, nc});
+                }
+            }
+        }
+    }
+    return 0;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minimumEffortPath(heights):
+    R, C = len(heights), len(heights[0])
+    dist = [[inf] * C for _ in range(R)]
+    dist[0][0] = 0
+    pq = [(0, 0, 0)]
+    while pq:
+        d, r, c = heappop(pq)
+        if d &gt; dist[r][c]:
+            continue
+        if r == R - 1 and c == C - 1:
+            return d
+        for dr, dc in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; R and 0 &lt;= nc &lt; C:
+                nd = max(d, abs(heights[nr][nc] - heights[r][c]))
+                if nd &lt; dist[nr][nc]:
+                    dist[nr][nc] = nd
+                    heappush(pq, (nd, nr, nc))
+    return 0</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initialize min-heap.</strong> Start at (0,0) with effort 0. All other cells begin at ∞.</li>
+<li><strong>Pop (0,0) effort 0.</strong> Relaxed (0,1)→1, (1,0)→2 using max(d, |Δh|).</li>
+<li><strong>Pop (0,1) effort 1.</strong> Relaxed (0,2)→1, (1,1)→6 using max(d, |Δh|).</li>
+<li><strong>Pop (0,2) effort 1.</strong> Relaxed (1,2)→1 using max(d, |Δh|).</li>
+<li><strong>Pop (1,2) effort 1.</strong> Relaxed (2,2)→3 using max(d, |Δh|).</li>
+<li><strong>Pop (1,0) effort 2.</strong> Relaxed (1,1)→5, (2,0)→2 using max(d, |Δh|).</li>
+<li><strong>Pop (2,0) effort 2.</strong> Relaxed (2,1)→2 using max(d, |Δh|).</li>
+<li><strong>Pop (2,1) effort 2.</strong> Relaxed (2,2)→2 using max(d, |Δh|).</li>
+<li><strong>Goal popped!.</strong> Reached (2,2) with minimum effort 2. The steep jump into 8 was avoided.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/shortest-path-in-binary-matrix">Shortest path in a binary maze</a>. Next: <a href="/dsa-visual/p/cheapest-flights-within-k-stops">Cheapest flights within k stops</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

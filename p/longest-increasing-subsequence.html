@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Longest Increasing Subsequence (LeetCode 300) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Longest Increasing Subsequence, animated step by step with C++, Java and Python code. Return the length of the longest strictly increasing subsequence in…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/longest-increasing-subsequence">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Longest Increasing Subsequence (LeetCode 300) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Longest Increasing Subsequence, animated step by step with C++, Java and Python code. Return the length of the longest strictly increasing subsequence in…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/longest-increasing-subsequence">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest Increasing Subsequence (LeetCode 300)","description":"Longest Increasing Subsequence, animated step by step with C++, Java and Python code. Return the length of the longest strictly increasing subsequence in…","url":"https://www.siddharthsaini.com/dsa-visual/p/longest-increasing-subsequence","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Longest Increasing Subsequence","item":"https://www.siddharthsaini.com/dsa-visual/p/longest-increasing-subsequence"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Longest Increasing Subsequence</h1>
+<p>LeetCode 300 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n²) · Space O(n)</p>
+<p>Return the length of the longest strictly increasing subsequence in nums.</p>
+<p>Example: <code>nums = [10, 2, 5, 3, 7, 8]</code></p>
+<h2>The easy way</h2>
+<ol><li>Every element alone is a subsequence of length 1.</li><li>Look back at every earlier position j whose value is strictly smaller.</li><li>Keep the longest chain ending at i by taking max(dp[i], dp[j] + 1).</li></ol>
+<p><strong>Remember:</strong> Let dp[i] be the length of the longest increasing subsequence ending at index i. Every earlier smaller value nums[j] &lt; nums[i] can extend its chain to i.</p>
+<h2>C++ solution</h2>
+<pre><code>int lengthOfLIS(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    vector&lt;int&gt; dp(n, 1);
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[j] &lt; nums[i]) {
+                dp[i] = max(dp[i], dp[j] + 1);
+            }
+        }
+    }
+    return *max_element(dp.begin(), dp.end());
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int lengthOfLIS(int[] nums) {
+        int[] dp = new int[nums.length];
+        for (int i = 0; i &lt; nums.length; i++) dp[i] = 1;
+        for (int i = 0; i &lt; nums.length; i++) {
+            for (int j = 0; j &lt; i; j++) {
+                if (nums[j] &lt; nums[i]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                }
+            }
+        }
+        int best = 0;
+        for (int x : dp) best = Math.max(best, x);
+        return best;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def lengthOfLIS(nums):
+    dp = [1] * len(nums)
+    for i in range(len(nums)):
+        for j in range(i):
+            if nums[j] &lt; nums[i]:
+                dp[i] = max(dp[i], dp[j] + 1)
+    return max(dp)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with 1s.</strong> Every bar starts as a length-1 subsequence by itself.</li>
+<li><strong>i = 1 (val 2).</strong> No earlier value is smaller than 2, so dp[1] stays 1.</li>
+<li><strong>i = 2 (val 5).</strong> Best earlier smaller value is nums[1] = 2 (dp = 1), so dp[2] = 2.</li>
+<li><strong>i = 3 (val 3).</strong> Best earlier smaller value is nums[1] = 2 (dp = 1), so dp[3] = 2.</li>
+<li><strong>i = 4 (val 7).</strong> Best earlier smaller value is nums[2] = 5 (dp = 2), so dp[4] = 3.</li>
+<li><strong>i = 5 (val 8).</strong> Best earlier smaller value is nums[4] = 7 (dp = 3), so dp[5] = 4.</li>
+<li><strong>Longest chain.</strong> max(dp) = 4, e.g. [2, 5, 7, 8] or [2, 3, 7, 8].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/best-time-to-buy-and-sell-stock-with-cooldown">Buy and Sell Stocks With Cooldown</a>. Next: <a href="/dsa-visual/p/largest-divisible-subset">Largest Divisible Subset</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

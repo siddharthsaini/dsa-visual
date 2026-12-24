@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Alien dictionary (LeetCode 269) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Alien dictionary, animated step by step with C++, Java and Python code. Words are sorted in an unknown alien alphabet. Infer a valid character ordering, or…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/alien-dictionary">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Alien dictionary (LeetCode 269) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Alien dictionary, animated step by step with C++, Java and Python code. Words are sorted in an unknown alien alphabet. Infer a valid character ordering, or…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/alien-dictionary">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Alien dictionary (LeetCode 269)","description":"Alien dictionary, animated step by step with C++, Java and Python code. Words are sorted in an unknown alien alphabet. Infer a valid character ordering, or…","url":"https://www.siddharthsaini.com/dsa-visual/p/alien-dictionary","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Alien dictionary","item":"https://www.siddharthsaini.com/dsa-visual/p/alien-dictionary"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Alien dictionary</h1>
+<p>LeetCode 269 · Hard · Step 15 : Graphs [Concepts &amp; Problems] · Time O(total chars) · Space O(1)</p>
+<p>Words are sorted in an unknown alien alphabet. Infer a valid character ordering, or return &quot;&quot; if the input is contradictory.</p>
+<p>Example: <code>words = [&quot;wrt&quot;,&quot;wrf&quot;,&quot;er&quot;,&quot;ett&quot;,&quot;rftt&quot;]</code></p>
+<h2>The easy way</h2>
+<ol><li>Collect every distinct character and start each one with indegree 0.</li><li>If a longer word appears before its own prefix (like &quot;abc&quot; before &quot;ab&quot;), the order is invalid — return &quot;&quot;.</li><li>For each adjacent pair, only the FIRST differing letter gives an ordering rule a[j] → b[j], then break.</li><li>Run Kahn’s BFS. If every character was emitted, return the joined string; otherwise a cycle exists, so return &quot;&quot;.</li></ol>
+<p><strong>Remember:</strong> Compare each adjacent pair of words. The first differing character gives a directed edge a[j] → b[j]. Watch for invalid prefixes like [&quot;abc&quot;, &quot;ab&quot;], then run Kahn’s topological sort.</p>
+<h2>C++ solution</h2>
+<pre><code>string alienOrder(vector&lt;string&gt;&amp; words) {
+    unordered_set&lt;char&gt; chars;
+    for (auto&amp; w : words) for (char ch : w) chars.insert(ch);
+    unordered_map&lt;char, vector&lt;char&gt;&gt; g;
+    unordered_map&lt;char, int&gt; indeg;
+    for (char ch : chars) indeg[ch] = 0;
+    for (int i = 0; i + 1 &lt; (int)words.size(); i++) {
+        const string &amp;a = words[i], &amp;b = words[i + 1];
+        if (a.size() &gt; b.size() &amp;&amp; a.compare(0, b.size(), b) == 0) return &quot;&quot;;
+        size_t lim = min(a.size(), b.size());
+        for (size_t j = 0; j &lt; lim; j++) {
+            if (a[j] != b[j]) {
+                g[a[j]].push_back(b[j]);
+                indeg[b[j]]++;
+                break;
+            }
+        }
+    }
+    queue&lt;char&gt; q;
+    for (auto&amp; [ch, d] : indeg) if (d == 0) q.push(ch);
+    string order;
+    while (!q.empty()) {
+        char u = q.front(); q.pop();
+        order.push_back(u);
+        for (char v : g[u]) {
+            indeg[v]--;
+            if (indeg[v] == 0) q.push(v);
+        }
+    }
+    return order.size() == indeg.size() ? order : &quot;&quot;;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>String alienOrder(String[] words) {
+    Set&lt;Character&gt; chars = new HashSet&lt;&gt;();
+    for (String w : words) for (char ch : w.toCharArray()) chars.add(ch);
+    Map&lt;Character, List&lt;Character&gt;&gt; g = new HashMap&lt;&gt;();
+    Map&lt;Character, Integer&gt; indeg = new HashMap&lt;&gt;();
+    for (char ch : chars) { indeg.put(ch, 0); g.put(ch, new ArrayList&lt;&gt;()); }
+    for (int i = 0; i &lt; words.length - 1; i++) {
+        String a = words[i], b = words[i + 1];
+        if (a.length() &gt; b.length() &amp;&amp; a.startsWith(b)) return &quot;&quot;;
+        for (int j = 0; j &lt; Math.min(a.length(), b.length()); j++) {
+            if (a.charAt(j) != b.charAt(j)) {
+                g.get(a.charAt(j)).add(b.charAt(j));
+                indeg.put(b.charAt(j), indeg.get(b.charAt(j)) + 1);
+                break;
+            }
+        }
+    }
+    Queue&lt;Character&gt; q = new LinkedList&lt;&gt;();
+    for (char ch : indeg.keySet()) if (indeg.get(ch) == 0) q.add(ch);
+    StringBuilder order = new StringBuilder();
+    while (!q.isEmpty()) {
+        char u = q.poll(); order.append(u);
+        for (char v : g.get(u)) {
+            indeg.put(v, indeg.get(v) - 1);
+            if (indeg.get(v) == 0) q.add(v);
+        }
+    }
+    return order.length() == indeg.size() ? order.toString() : &quot;&quot;;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def alienOrder(words):
+    chars = set()
+    for w in words:
+        for ch in w:
+            chars.add(ch)
+    g = defaultdict(list)
+    indeg = {}
+    for ch in chars:
+        indeg[ch] = 0
+    for i in range(len(words) - 1):
+        a, b = words[i], words[i + 1]
+        if len(a) &gt; len(b) and a.startswith(b):
+            return &quot;&quot;
+        for j in range(min(len(a), len(b))):
+            if a[j] != b[j]:
+                g[a[j]].append(b[j])
+                indeg[b[j]] += 1
+                break
+    q = deque([ch for ch in indeg if indeg[ch] == 0])
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in g[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    return &quot;&quot;.join(order) if len(order) == len(indeg) else &quot;&quot;</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Compare adjacent words.</strong> Every adjacent pair gives at most one ordering edge.</li>
+<li><strong>wrt vs wrf.</strong> First differing letter gives t → f.</li>
+<li><strong>wrf vs er.</strong> First differing letter gives w → e.</li>
+<li><strong>er vs ett.</strong> First differing letter gives r → t.</li>
+<li><strong>ett vs rftt.</strong> First differing letter gives e → r.</li>
+<li><strong>Pop 'w'.</strong> Indegree of 'w' is 0. Append to order.</li>
+<li><strong>Pop 'e'.</strong> Indegree of 'e' is 0. Append to order.</li>
+<li><strong>Pop 'r'.</strong> Indegree of 'r' is 0. Append to order.</li>
+<li><strong>Pop 't'.</strong> Indegree of 't' is 0. Append to order.</li>
+<li><strong>Pop 'f'.</strong> Indegree of 'f' is 0. Append to order.</li>
+<li><strong>Alien alphabet order.</strong> Every character placed with no cycle: &quot;wertf&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-eventual-safe-states">Find eventual safe states</a>. Next: <a href="/dsa-visual/p/shortest-path-in-binary-matrix">Shortest path in a binary maze</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

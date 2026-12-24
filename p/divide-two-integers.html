@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Divide two integers without using multiplication, division and mod operator (LeetCode 29) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Divide two integers without using multiplication, division and mod operator, animated step by step with C++, Java and Python code. Compute integer division…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/divide-two-integers">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Divide two integers without using multiplication, division and mod operator (LeetCode 29) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Divide two integers without using multiplication, division and mod operator, animated step by step with C++, Java and Python code. Compute integer division…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/divide-two-integers">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Divide two integers without using multiplication, division and mod operator (LeetCode 29)","description":"Divide two integers without using multiplication, division and mod operator, animated step by step with C++, Java and Python code. Compute integer division…","url":"https://www.siddharthsaini.com/dsa-visual/p/divide-two-integers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 8 : Bit Manipulation [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Divide two integers without using multiplication, division and mod operator","item":"https://www.siddharthsaini.com/dsa-visual/p/divide-two-integers"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 8 : Bit Manipulation [Concepts &amp; Problems]</p>
+<h1>Divide two integers without using multiplication, division and mod operator</h1>
+<p>LeetCode 29 · Medium · Step 8 : Bit Manipulation [Concepts &amp; Problems] · Time O(log² n) · Space O(1)</p>
+<p>Compute integer division <code>dividend / divisor</code> truncated toward zero, without using <code>*</code>, <code>/</code>, or <code>%</code>. Clamp overflow to 2³¹ − 1.</p>
+<p>Example: <code>dividend = 43, divisor = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Catch the one 32-bit overflow case: <code>-2³¹ / -1</code> clamps to <code>2³¹ - 1</code>.</li><li>Record whether the signs disagree, then work with positive copies <code>a</code> and <code>b</code>.</li><li>Each round, keep doubling <code>b</code> (and <code>mult</code>) until the next double would pass <code>a</code>. Subtract it and add <code>mult</code>.</li><li>Apply the saved sign to the quotient.</li></ol>
+<p><strong>Remember:</strong> Repeatedly subtract the largest doubled copy of <code>divisor</code> that still fits inside <code>dividend</code>, adding the matching power of 2 to the quotient.</p>
+<h2>C++ solution</h2>
+<pre><code>int divide(int dividend, int divisor) {
+    if (dividend == INT_MIN &amp;&amp; divisor == -1) {
+        return INT_MAX;
+    }
+    bool neg = (dividend &lt; 0) != (divisor &lt; 0);
+    long long a = llabs((long long)dividend);
+    long long b = llabs((long long)divisor);
+    long long ans = 0;
+    while (a &gt;= b) {
+        long long temp = b, mult = 1;
+        while (temp &lt;= a - temp) {
+            temp += temp;
+            mult += mult;
+        }
+        a -= temp;
+        ans += mult;
+    }
+    return (int)(neg ? -ans : ans);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int divide(int dividend, int divisor) {
+    if (dividend == Integer.MIN_VALUE &amp;&amp; divisor == -1) {
+        return Integer.MAX_VALUE;
+    }
+    boolean neg = (dividend &lt; 0) != (divisor &lt; 0);
+    long a = Math.abs((long) dividend);
+    long b = Math.abs((long) divisor);
+    int ans = 0;
+    while (a &gt;= b) {
+        long temp = b, mult = 1;
+        while (temp &lt;= a - temp) {
+            temp += temp;
+            mult += mult;
+        }
+        a -= temp;
+        ans += mult;
+    }
+    return neg ? -ans : ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def divide(dividend, divisor):
+    if dividend == -(2 ** 31) and divisor == -1:
+        return 2 ** 31 - 1
+    neg = (dividend &lt; 0) != (divisor &lt; 0)
+    a, b = abs(dividend), abs(divisor)
+    ans = 0
+    while a &gt;= b:
+        temp, mult = b, 1
+        while temp &lt;= a - temp:
+            temp += temp
+            mult += mult
+        a -= temp
+        ans += mult
+    return -ans if neg else ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with positive copies.</strong> Both signs match (<code>neg = False</code>). How many <code>5</code>s fit into <code>43</code>?</li>
+<li><strong>Try a chunk of 5.</strong> Start a fresh doubling run from <code>temp = 5</code>, <code>mult = 1</code>.</li>
+<li><strong>Double to 10.</strong> Still fits in <code>43</code>! Double both: <code>temp = 10</code>, <code>mult = 2</code>.</li>
+<li><strong>Double to 20.</strong> Still fits in <code>43</code>! Double both: <code>temp = 20</code>, <code>mult = 4</code>.</li>
+<li><strong>Double to 40.</strong> Still fits in <code>43</code>! Double both: <code>temp = 40</code>, <code>mult = 8</code>.</li>
+<li><strong>Subtract 40 (8×5).</strong> Next double would exceed <code>43</code>. Subtract <code>40</code>: <code>a = 3</code>, <code>ans = 8</code>.</li>
+<li><strong>Remainder too small.</strong> <code>a = 3 &lt; b = 5</code>, so stop. The integer quotient is <code>8</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/power-of-two">Check if a number is power of 2 or not</a>. Next: <a href="/dsa-visual/p/minimum-bit-flips-to-convert-number">Count number of bits to be flipped to convert A to B</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

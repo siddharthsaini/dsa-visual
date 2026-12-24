@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum/Maximum Falling Path Sum (LeetCode 931) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Minimum/Maximum Falling Path Sum, animated step by step with C++, Java and Python code. Start anywhere in the top row and fall down one row at a time…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-falling-path-sum">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Minimum/Maximum Falling Path Sum (LeetCode 931) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Minimum/Maximum Falling Path Sum, animated step by step with C++, Java and Python code. Start anywhere in the top row and fall down one row at a time…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-falling-path-sum">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum/Maximum Falling Path Sum (LeetCode 931)","description":"Minimum/Maximum Falling Path Sum, animated step by step with C++, Java and Python code. Start anywhere in the top row and fall down one row at a time…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-falling-path-sum","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum/Maximum Falling Path Sum","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-falling-path-sum"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Minimum/Maximum Falling Path Sum</h1>
+<p>LeetCode 931 · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(R · C) · Space O(R · C)</p>
+<p>Start anywhere in the top row and fall down one row at a time: straight down, down-left, or down-right. Return the minimum total sum.</p>
+<p>Example: <code>mat = [[2, 1, 3], [6, 5, 4], [7, 8, 9]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Copy the matrix so the top row already holds the starting sums.</li><li>For each cell below, look at straight above, up-left, and up-right, and add the smallest one.</li><li>Return the smallest sum found anywhere in the bottom row.</li></ol>
+<p><strong>Remember:</strong> Each cell picks the smallest of the up to three reachable cells in the row above and adds its own value. The answer is the minimum of the last row.</p>
+<h2>C++ solution</h2>
+<pre><code>int minFallingPathSum(vector&lt;vector&lt;int&gt;&gt;&amp; mat) {
+    int R = mat.size(), C = mat[0].size();
+    vector&lt;vector&lt;int&gt;&gt; dp = mat;
+    for (int r = 1; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            int best = dp[r - 1][c];
+            if (c &gt; 0) {
+                best = min(best, dp[r - 1][c - 1]);
+            }
+            if (c + 1 &lt; C) {
+                best = min(best, dp[r - 1][c + 1]);
+            }
+            dp[r][c] += best;
+        }
+    }
+    return *min_element(dp[R - 1].begin(), dp[R - 1].end());
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int minFallingPathSum(int[][] mat) {
+    int R = mat.length, C = mat[0].length;
+    int[][] dp = new int[R][C];
+    for (int i = 0; i &lt; R; i++) dp[i] = mat[i].clone();
+    for (int r = 1; r &lt; R; r++) {
+        for (int c = 0; c &lt; C; c++) {
+            int best = dp[r - 1][c];
+            if (c &gt; 0) {
+                best = Math.min(best, dp[r - 1][c - 1]);
+            }
+            if (c + 1 &lt; C) {
+                best = Math.min(best, dp[r - 1][c + 1]);
+            }
+            dp[r][c] += best;
+        }
+    }
+    int ans = dp[R - 1][0];
+    for (int v : dp[R - 1]) ans = Math.min(ans, v);
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minFallingPathSum(mat):
+    R, C = len(mat), len(mat[0])
+    dp = [row[:] for row in mat]
+    for r in range(1, R):
+        for c in range(C):
+            best = dp[r - 1][c]
+            if c &gt; 0:
+                best = min(best, dp[r - 1][c - 1])
+            if c + 1 &lt; C:
+                best = min(best, dp[r - 1][c + 1])
+            dp[r][c] += best
+    return min(dp[-1])</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Row 0 seeded.</strong> A falling path can start at any column in row 0.</li>
+<li><strong>Cell (1, 0).</strong> 6 + min(2, 1) = 7.</li>
+<li><strong>Cell (1, 1).</strong> 5 + min(1, 2, 3) = 6.</li>
+<li><strong>Cell (1, 2).</strong> 4 + min(3, 1) = 5.</li>
+<li><strong>Cell (2, 0).</strong> 7 + min(7, 6) = 13.</li>
+<li><strong>Cell (2, 1).</strong> 8 + min(6, 7, 5) = 13.</li>
+<li><strong>Cell (2, 2).</strong> 9 + min(5, 6) = 14.</li>
+<li><strong>Minimum of last row.</strong> Row 2 has [13, 13, 14]. Minimum falling sum is 13.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/triangle">Minimum path sum in Triangular Grid</a>. Next: <a href="/dsa-visual/p/partition-equal-subset-sum">Partition Equal Subset Sum</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

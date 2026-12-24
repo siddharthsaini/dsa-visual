@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Add 2 numbers in LL (LeetCode 2) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Add 2 numbers in LL, animated step by step with C++, Java and Python code. Two non-negative integers are stored in reverse order, one digit per node. Add…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/add-two-numbers">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Add 2 numbers in LL (LeetCode 2) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Add 2 numbers in LL, animated step by step with C++, Java and Python code. Two non-negative integers are stored in reverse order, one digit per node. Add…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/add-two-numbers">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Add 2 numbers in LL (LeetCode 2)","description":"Add 2 numbers in LL, animated step by step with C++, Java and Python code. Two non-negative integers are stored in reverse order, one digit per node. Add…","url":"https://www.siddharthsaini.com/dsa-visual/p/add-two-numbers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Add 2 numbers in LL","item":"https://www.siddharthsaini.com/dsa-visual/p/add-two-numbers"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Add 2 numbers in LL</h1>
+<p>LeetCode 2 · Medium · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(max(m, n)) · Space O(max(m, n))</p>
+<p>Two non-negative integers are stored in reverse order, one digit per node. Add them and return the sum as a linked list.</p>
+<p>Example: <code>l1 = 2 → 4 → 3 (342), l2 = 5 → 6 → 4 (465)</code></p>
+<h2>The easy way</h2>
+<ol><li>Create a dummy node to build the answer and start carry at 0.</li><li>While either list has digits or carry is nonzero, add the available digits to carry.</li><li>Store total % 10 in a new node and keep total // 10 as the next carry.</li><li>Return dummy.next.</li></ol>
+<p><strong>Remember:</strong> Add corresponding digits from head to tail just like grade-school addition, tracking the carry and continuing while either list or carry remains.</p>
+<h2>C++ solution</h2>
+<pre><code>ListNode* addTwoNumbers(ListNode* l1, ListNode* l2) {
+    ListNode dummy(0);
+    ListNode* tail = &amp;dummy;
+    int carry = 0;
+    while (l1 || l2 || carry) {
+        int total = carry;
+        if (l1) {
+            total += l1-&gt;val;
+            l1 = l1-&gt;next;
+        }
+        if (l2) {
+            total += l2-&gt;val;
+            l2 = l2-&gt;next;
+        }
+        carry = total / 10;
+        tail-&gt;next = new ListNode(total % 10);
+        tail = tail-&gt;next;
+    }
+    return dummy.next;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
+    ListNode dummy = new ListNode(0);
+    ListNode tail = dummy;
+    int carry = 0;
+    while (l1 != null || l2 != null || carry != 0) {
+        int total = carry;
+        if (l1 != null) {
+            total += l1.val;
+            l1 = l1.next;
+        }
+        if (l2 != null) {
+            total += l2.val;
+            l2 = l2.next;
+        }
+        carry = total / 10;
+        tail.next = new ListNode(total % 10);
+        tail = tail.next;
+    }
+    return dummy.next;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def addTwoNumbers(l1, l2):
+    dummy = ListNode(0)
+    tail = dummy
+    carry = 0
+    while l1 or l2 or carry:
+        total = carry
+        if l1:
+            total += l1.val
+            l1 = l1.next
+        if l2:
+            total += l2.val
+            l2 = l2.next
+        carry = total // 10
+        tail.next = ListNode(total % 10)
+        tail = tail.next
+    return dummy.next</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Digits are reversed.</strong> 342 is stored as <code>2 → 4 → 3</code>. 465 is stored as <code>5 → 6 → 4</code>.</li>
+<li><strong>Add place 0.</strong> 2 + 5 + carry(0) = 7 → write <code>7</code>, carry <code>0</code>.</li>
+<li><strong>Add place 1.</strong> 4 + 6 + carry(0) = 10 → write <code>0</code>, carry <code>1</code>.</li>
+<li><strong>Add place 2.</strong> 3 + 4 + carry(1) = 8 → write <code>8</code>, carry <code>0</code>.</li>
+<li><strong>Done: 807.</strong> Result list is <code>7 → 0 → 8</code> (which represents 807).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/intersection-of-two-linked-lists">Find the intersection point of Y LL</a>. Next: <a href="/dsa-visual/p/reverse-nodes-in-k-group">Reverse LL in group of given size K</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

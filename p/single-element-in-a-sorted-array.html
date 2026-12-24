@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Single element in a Sorted Array (LeetCode 540) Explained Step by Step | Striver's A2Z</title>
+  <meta name="description" content="Single element in a Sorted Array, animated step by step with C++, Java and Python code. Every element in a sorted array appears exactly twice, except one…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/single-element-in-a-sorted-array">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:title" content="Single element in a Sorted Array (LeetCode 540) Explained Step by Step | Striver's A2Z">
+  <meta property="og:description" content="Single element in a Sorted Array, animated step by step with C++, Java and Python code. Every element in a sorted array appears exactly twice, except one…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/single-element-in-a-sorted-array">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Single element in a Sorted Array (LeetCode 540)","description":"Single element in a Sorted Array, animated step by step with C++, Java and Python code. Every element in a sorted array appears exactly twice, except one…","url":"https://www.siddharthsaini.com/dsa-visual/p/single-element-in-a-sorted-array","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"Striver's A2Z DSA","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Single element in a Sorted Array","item":"https://www.siddharthsaini.com/dsa-visual/p/single-element-in-a-sorted-array"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">75</span><span>Leet 75 <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Single element in a Sorted Array</h1>
+<p>LeetCode 540 · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log n) · Space O(1)</p>
+<p>Every element in a sorted array appears exactly twice, except one that appears once. Find that single element in O(log n).</p>
+<p>Example: <code>nums = [1, 1, 2, 3, 3, 4, 4, 8, 8]</code></p>
+<h2>The easy way</h2>
+<ol><li>Always align <code>mid</code> to an even index so it sits at the start of a normal pair.</li><li>If <code>nums[mid] == nums[mid + 1]</code>, pairing is still intact up through <code>mid + 1</code>—jump to <code>mid + 2</code>.</li><li>Otherwise the parity already broke at or before <code>mid</code>, so set <code>hi = mid</code>.</li><li>When <code>lo == hi</code>, <code>nums[lo]</code> is the loner.</li></ol>
+<p><strong>Remember:</strong> Before the single element, every pair starts at an even index (<code>nums[2k] == nums[2k + 1]</code>). After it, pairs shift to odd starts. Snap <code>mid</code> to even and check its right neighbour.</p>
+<h2>C++ solution</h2>
+<pre><code>int singleNonDuplicate(const vector&lt;int&gt;&amp; nums) {
+    int lo = 0, hi = (int)nums.size() - 1;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (mid % 2 == 1)
+            mid--;
+        if (nums[mid] == nums[mid + 1])
+            lo = mid + 2;
+        else
+            hi = mid;
+    }
+    return nums[lo];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int singleNonDuplicate(int[] nums) {
+    int lo = 0, hi = nums.length - 1;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (mid % 2 == 1)
+            mid--;
+        if (nums[mid] == nums[mid + 1])
+            lo = mid + 2;
+        else
+            hi = mid;
+    }
+    return nums[lo];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def singleNonDuplicate(nums):
+    lo, hi = 0, len(nums) - 1
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if mid % 2 == 1:
+            mid -= 1
+        if nums[mid] == nums[mid + 1]:
+            lo = mid + 2
+        else:
+            hi = mid
+    return nums[lo]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Broken pair parity.</strong> Normal pairs start at even indices (0, 2, 4...). The single element shifts every later pair to odd starts.</li>
+<li><strong>Even mid = 4.</strong> nums[4] = 3 != nums[5] = 4. Parity already broke! Set hi = 4.</li>
+<li><strong>Even mid = 2.</strong> nums[2] = 2 != nums[3] = 3. Parity already broke! Set hi = 2.</li>
+<li><strong>Even mid = 0.</strong> Pair (1, 1) matches! Shift is further right: set lo = 2.</li>
+<li><strong>Single element: 2.</strong> lo == hi == 2. Only 2 has no partner.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-minimum-in-rotated-sorted-array">Find minimum in Rotated Sorted Array</a>. Next: <a href="/dsa-visual/p/minimum-number-of-days-to-make-m-bouquets">Minimum days to make M bouquets</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
