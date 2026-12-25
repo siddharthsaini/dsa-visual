@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Print Longest Common Subsequence | (DP - 26) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Print Longest Common Subsequence | (DP - 26), animated step by step with C++, Java and Python code. Given two strings s1 and s2, build the LCS DP table and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/print-longest-common-subsequence-dp26">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Print Longest Common Subsequence | (DP - 26) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Print Longest Common Subsequence | (DP - 26), animated step by step with C++, Java and Python code. Given two strings s1 and s2, build the LCS DP table and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/print-longest-common-subsequence-dp26">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Print Longest Common Subsequence | (DP - 26)","description":"Print Longest Common Subsequence | (DP - 26), animated step by step with C++, Java and Python code. Given two strings s1 and s2, build the LCS DP table and…","url":"https://www.siddharthsaini.com/dsa-visual/p/print-longest-common-subsequence-dp26","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Print Longest Common Subsequence | (DP - 26)","item":"https://www.siddharthsaini.com/dsa-visual/p/print-longest-common-subsequence-dp26"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Print Longest Common Subsequence | (DP - 26)</h1>
+<p>Striver's A2Z · Hard · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(m · n) · Space O(m · n)</p>
+<p>Given two strings s1 and s2, build the LCS DP table and backtrack through it to return one actual Longest Common Subsequence string.</p>
+<p>Example: <code>s1 = &quot;abcde&quot;, s2 = &quot;bdgek&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Build the LCS table: matching chars add 1 diagonally.</li><li>Mismatched chars carry the max of top or left.</li><li>Backtrack from (m, n): when chars match, prepend the char and step diagonally up-left.</li><li>On a mismatch, move toward whichever neighbor (up or left) holds the larger value.</li></ol>
+<p><strong>Remember:</strong> Fill the standard (m + 1) × (n + 1) LCS length table, then walk backward from (m, n): if chars match, prepend the char and go diagonal; otherwise step toward the larger neighbor.</p>
+<h2>C++ solution</h2>
+<pre><code>string printLCS(string s1, string s2) {
+    int m = s1.size(), n = s2.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(m + 1, vector&lt;int&gt;(n + 1, 0));
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (s1[i - 1] == s2[j - 1]) dp[i][j] = 1 + dp[i - 1][j - 1];
+            else dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+    string res = &quot;&quot;;
+    int i = m, j = n;
+    while (i &gt; 0 &amp;&amp; j &gt; 0) {
+        if (s1[i - 1] == s2[j - 1]) {
+            res = s1[i - 1] + res;
+            i--; j--;
+        } else if (dp[i - 1][j] &gt;= dp[i][j - 1]) {
+            i--;
+        } else {
+            j--;
+        }
+    }
+    return res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>String printLCS(String s1, String s2) {
+    int m = s1.length(), n = s2.length();
+    int[][] dp = new int[m + 1][n + 1];
+    for (int i = 1; i &lt;= m; i++) {
+        for (int j = 1; j &lt;= n; j++) {
+            if (s1.charAt(i - 1) == s2.charAt(j - 1)) dp[i][j] = 1 + dp[i - 1][j - 1];
+            else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+    String res = &quot;&quot;;
+    int i = m, j = n;
+    while (i &gt; 0 &amp;&amp; j &gt; 0) {
+        if (s1.charAt(i - 1) == s2.charAt(j - 1)) {
+            res = s1.charAt(i - 1) + res;
+            i--; j--;
+        } else if (dp[i - 1][j] &gt;= dp[i][j - 1]) {
+            i--;
+        } else {
+            j--;
+        }
+    }
+    return res;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def printLCS(s1, s2):
+    m, n = len(s1), len(s2)
+    dp = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(1, m + 1):
+        for j in range(1, n + 1):
+            if s1[i - 1] == s2[j - 1]:
+                dp[i][j] = 1 + dp[i - 1][j - 1]
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    res = &quot;&quot;
+    i, j = m, n
+    while i &gt; 0 and j &gt; 0:
+        if s1[i - 1] == s2[j - 1]:
+            res = s1[i - 1] + res
+            i -= 1
+            j -= 1
+        elif dp[i - 1][j] &gt;= dp[i][j - 1]:
+            i -= 1
+        else:
+            j -= 1
+    return res</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>LCS table built.</strong> Filled 5×5 table. Bottom-right says LCS length is 3. Now backtrack!</li>
+<li><strong>Move left from (5,5).</strong> dp[5][4] (3) &gt; dp[4][5] (2).</li>
+<li><strong>Match 'e'.</strong> (5,4): prepend 'e' -&gt; res = &quot;e&quot;, step diagonally.</li>
+<li><strong>Move left from (4,3).</strong> dp[4][2] (2) &gt; dp[3][3] (1).</li>
+<li><strong>Match 'd'.</strong> (4,2): prepend 'd' -&gt; res = &quot;de&quot;, step diagonally.</li>
+<li><strong>Move up from (3,1).</strong> dp[2][1] (1) &gt;= dp[3][0] (0).</li>
+<li><strong>Match 'b'.</strong> (2,1): prepend 'b' -&gt; res = &quot;bde&quot;, step diagonally.</li>
+<li><strong>LCS reconstructed.</strong> Longest common subsequence is &quot;bde&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/rod-cutting-dp24">Rod Cutting Problem | (DP - 24)</a>. Next: <a href="/dsa-visual/p/longest-common-substring-dp27">Longest Common Substring | (DP - 27)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

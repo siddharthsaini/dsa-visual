@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Why Priority Queue is used in Dijkstra's Algorithm Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Why Priority Queue is used in Dijkstra's Algorithm, animated step by step with C++, Java and Python code. Run Dijkstra on a directed weighted graph from src…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/why-pq-in-dijkstra">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Why Priority Queue is used in Dijkstra's Algorithm Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Why Priority Queue is used in Dijkstra's Algorithm, animated step by step with C++, Java and Python code. Run Dijkstra on a directed weighted graph from src…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/why-pq-in-dijkstra">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Why Priority Queue is used in Dijkstra's Algorithm","description":"Why Priority Queue is used in Dijkstra's Algorithm, animated step by step with C++, Java and Python code. Run Dijkstra on a directed weighted graph from src…","url":"https://www.siddharthsaini.com/dsa-visual/p/why-pq-in-dijkstra","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Why Priority Queue is used in Dijkstra's Algorithm","item":"https://www.siddharthsaini.com/dsa-visual/p/why-pq-in-dijkstra"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Why Priority Queue is used in Dijkstra's Algorithm</h1>
+<p>Striver's A2Z · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O((V + E) log V) · Space O(V + E)</p>
+<p>Run Dijkstra on a directed weighted graph from src using a min-heap (priority queue) and return [dist, expanded], where expanded counts how many non-stale states are popped and scanned.</p>
+<p>Example: <code>n = 4, edges = [[0, 1, 10], [0, 2, 1], [2, 1, 2], [1, 3, 1]], src = 0</code></p>
+<h2>The easy way</h2>
+<ol><li>Using heappop picks the smallest distance first instead of the oldest entry in the list.</li><li>When (10, 1) is finally popped later, dist[1] is already 3, so we skip scanning node 1 again.</li><li>Only non-stale pops count as expansions. With a min-heap, every node is expanded at most once.</li><li>With a FIFO queue, node 1 (at 10) and node 3 (at 11) would both be expanded before the shorter route arrives.</li></ol>
+<p><strong>Remember:</strong> A plain FIFO queue explores nodes in insertion order, so a long early path like 0→1 (10) gets expanded before the shorter 0→2→1 (3), wasting extra work re-expanding node 1 and its descendants. A min-heap always picks the smallest tentative distance first, minimizing wasted expansions.</p>
+<h2>C++ solution</h2>
+<pre><code>pair&lt;vector&lt;int&gt;, int&gt; dijkstraWithPQ(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges, int src) {
+    vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; adj(n);
+    for (auto&amp; e : edges) {
+        adj[e[0]].push_back({e[1], e[2]});
+    }
+    const int INF = 1e9;
+    vector&lt;int&gt; dist(n, INF);
+    dist[src] = 0;
+    priority_queue&lt;pair&lt;int, int&gt;, vector&lt;pair&lt;int, int&gt;&gt;, greater&lt;&gt;&gt; pq;
+    pq.push({0, src});
+    int expanded = 0;
+    while (!pq.empty()) {
+        auto [d, u] = pq.top(); pq.pop();
+        if (d &gt; dist[u]) continue;
+        expanded++;
+        for (auto [v, w] : adj[u]) {
+            if (d + w &lt; dist[v]) {
+                dist[v] = d + w;
+                pq.push({dist[v], v});
+            }
+        }
+    }
+    return {dist, expanded};
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int[][] dijkstraWithPQ(int n, int[][] edges, int src) {
+    List&lt;int[]&gt;[] adj = new ArrayList[n];
+    for (int i = 0; i &lt; n; i++) adj[i] = new ArrayList&lt;&gt;();
+    for (int[] e : edges) {
+        adj[e[0]].add(new int[]{e[1], e[2]});
+    }
+    int[] dist = new int[n];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -&gt; a[0] - b[0]);
+    pq.offer(new int[]{0, src});
+    int expanded = 0;
+    while (!pq.isEmpty()) {
+        int[] cur = pq.poll();
+        int d = cur[0], u = cur[1];
+        if (d &gt; dist[u]) continue;
+        expanded++;
+        for (int[] nxt : adj[u]) {
+            int v = nxt[0], w = nxt[1];
+            if (d + w &lt; dist[v]) {
+                dist[v] = d + w;
+                pq.offer(new int[]{dist[v], v});
+            }
+        }
+    }
+    return new int[][]{dist, new int[]{expanded}};
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def dijkstraWithPQ(n, edges, src):
+    adj = [[] for _ in range(n)]
+    for u, v, w in edges:
+        adj[u].append((v, w))
+    dist = [inf] * n
+    dist[src] = 0
+    pq = [(0, src)]
+    expanded = 0
+    while pq:
+        d, u = heappop(pq)
+        if d &gt; dist[u]:
+            continue
+        expanded += 1
+        for v, w in adj[u]:
+            if d + w &lt; dist[v]:
+                dist[v] = d + w
+                heappush(pq, (dist[v], v))
+    return [dist, expanded]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with source 0.</strong> Push (0, 0). A FIFO queue would expand long early routes first; a min-heap picks the smallest cost.</li>
+<li><strong>Expand 0 (cost 0).</strong> Neighbors pushed: (10, 1) and (1, 2). The min-heap puts (1, 2) at the top!</li>
+<li><strong>PQ pops (1, 2) before (10, 1).</strong> Edge 2→1 gives dist[1] = 3, beating 10! Push (3, 1) while (10, 1) stays stale behind it.</li>
+<li><strong>Expand 1 (cost 3).</strong> Node 1 expands only once at its true optimal distance 3 and sets dist[3] = 4.</li>
+<li><strong>Expand 3 (cost 4).</strong> Node 3 is finalized at distance 4. Next up is the stale (10, 1) entry.</li>
+<li><strong>Skip stale (10, 1).</strong> 10 &gt; dist[1] (3), so skip! PQ did 4 expansions vs 6 for a plain FIFO queue.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/dijkstras-algorithm">Dijkstra's Algorithm</a>. Next: <a href="/dsa-visual/p/minimum-multiplications-to-reach-end">Minimum Multiplications to Reach End</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

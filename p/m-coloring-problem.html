@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>M Coloring Problem Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="M Coloring Problem, animated step by step with C++, Java and Python code. Given an undirected graph with n nodes, an edge list, and m colors, decide whether…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/m-coloring-problem">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="M Coloring Problem Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="M Coloring Problem, animated step by step with C++, Java and Python code. Given an undirected graph with n nodes, an edge list, and m colors, decide whether…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/m-coloring-problem">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"M Coloring Problem","description":"M Coloring Problem, animated step by step with C++, Java and Python code. Given an undirected graph with n nodes, an edge list, and m colors, decide whether…","url":"https://www.siddharthsaini.com/dsa-visual/p/m-coloring-problem","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"M Coloring Problem","item":"https://www.siddharthsaini.com/dsa-visual/p/m-coloring-problem"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>M Coloring Problem</h1>
+<p>Striver's A2Z · Medium · Step 7 : Recursion [PatternWise] · Time O(m^n) · Space O(n)</p>
+<p>Given an undirected graph with n nodes, an edge list, and m colors, decide whether you can color every node so no two adjacent nodes share a color.</p>
+<p>Example: <code>n = 4, edges = [[0,1],[1,2],[2,3],[3,0],[0,2]], m = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>safe(u, c) checks every neighbor — if any already has color c, reject it.</li><li>When u reaches n, every node has a valid color, so return True.</li><li>If later nodes cannot be colored, reset color[u] = 0 before trying the next color.</li></ol>
+<p><strong>Remember:</strong> Assign colors node by node from 0 to n - 1. Try each color 1..m; if no neighbor already uses it, color the node and recurse. If the subtree fails, reset the node back to 0 and try the next color.</p>
+<h2>C++ solution</h2>
+<pre><code>bool safe(int u, int c, vector&lt;vector&lt;int&gt;&gt;&amp; adj, vector&lt;int&gt;&amp; color) {
+    for (int v : adj[u])
+        if (color[v] == c)
+            return false;
+    return true;
+}
+bool solve(int u, int n, int m, vector&lt;vector&lt;int&gt;&gt;&amp; adj, vector&lt;int&gt;&amp; color) {
+    if (u == n)
+        return true;
+    for (int c = 1; c &lt;= m; c++) {
+        if (safe(u, c, adj, color)) {
+            color[u] = c;
+            if (solve(u + 1, n, m, adj, color))
+                return true;
+            color[u] = 0;
+        }
+    }
+    return false;
+}
+bool graphColoring(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges, int m) {
+    vector&lt;vector&lt;int&gt;&gt; adj(n);
+    for (auto&amp; e : edges) {
+        adj[e[0]].push_back(e[1]);
+        adj[e[1]].push_back(e[0]);
+    }
+    vector&lt;int&gt; color(n, 0);
+    return solve(0, n, m, adj, color);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean safe(int u, int c, List&lt;List&lt;Integer&gt;&gt; adj, int[] color) {
+    for (int v : adj.get(u))
+        if (color[v] == c)
+            return false;
+    return true;
+}
+boolean solve(int u, int n, int m, List&lt;List&lt;Integer&gt;&gt; adj, int[] color) {
+    if (u == n)
+        return true;
+    for (int c = 1; c &lt;= m; c++) {
+        if (safe(u, c, adj, color)) {
+            color[u] = c;
+            if (solve(u + 1, n, m, adj, color))
+                return true;
+            color[u] = 0;
+        }
+    }
+    return false;
+}
+boolean graphColoring(int n, int[][] edges, int m) {
+    List&lt;List&lt;Integer&gt;&gt; adj = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) adj.add(new ArrayList&lt;&gt;());
+    for (int[] e : edges) {
+        adj.get(e[0]).add(e[1]);
+        adj.get(e[1]).add(e[0]);
+    }
+    int[] color = new int[n];
+    return solve(0, n, m, adj, color);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def graphColoring(n, edges, m):
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    color = [0] * n
+    def safe(u, c):
+        for v in adj[u]:
+            if color[v] == c:
+                return False
+        return True
+    def solve(u):
+        if u == n:
+            return True
+        for c in range(1, m + 1):
+            if safe(u, c):
+                color[u] = c
+                if solve(u + 1):
+                    return True
+                color[u] = 0
+        return False
+    return solve(0)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>4-node diamond, m = 3.</strong> Triangle (0, 1, 2) plus node 3 attached to 0 and 2. Try colors 1, 2, 3.</li>
+<li><strong>Color node 0 = 1.</strong> No neighbor is colored yet, so color 1 is safe.</li>
+<li><strong>Node 1 clashes on 1, gets 2.</strong> Edge (0, 1) blocks color 1. Try color 2 — safe!</li>
+<li><strong>Node 2 clashes on 1 and 2, gets 3.</strong> Neighbors 0 (c1) and 1 (c2) block 1 and 2. Color 3 works.</li>
+<li><strong>Node 3 reuses color 2.</strong> Neighbors are 0 (c1) and 2 (c3). Color 2 is safe!</li>
+<li><strong>Valid 3-coloring found.</strong> u == 4: every node is colored with no adjacent conflicts. Return True!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/rat-in-a-maze">Rat in a Maze</a>. Next: <a href="/dsa-visual/p/intro-to-bst">Introduction to Binary Search Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Painter's partition Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Painter's partition, animated step by step with C++, Java and Python code. Given board lengths and k painters who each paint contiguous boards at 1 unit per…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/painters-partition">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Painter's partition Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Painter's partition, animated step by step with C++, Java and Python code. Given board lengths and k painters who each paint contiguous boards at 1 unit per…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/painters-partition">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Painter's partition","description":"Painter's partition, animated step by step with C++, Java and Python code. Given board lengths and k painters who each paint contiguous boards at 1 unit per…","url":"https://www.siddharthsaini.com/dsa-visual/p/painters-partition","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Painter's partition","item":"https://www.siddharthsaini.com/dsa-visual/p/painters-partition"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Painter's partition</h1>
+<p>Striver's A2Z · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(n log(sum)) · Space O(1)</p>
+<p>Given board lengths and k painters who each paint contiguous boards at 1 unit per second, return the minimum time needed to paint all boards.</p>
+<p>Example: <code>boards = [10, 20, 30, 40], k = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>One painter must handle at least the longest board, so start <code>lo</code> at <code>max(boards)</code>.</li><li>Whenever adding board <code>b</code> exceeds time limit <code>mid</code>, hand it to the next painter.</li><li>If <code>k</code> or fewer painters suffice, keep <code>mid</code> by setting <code>hi = mid</code>.</li><li>When <code>lo == hi</code>, that is the shortest total time possible.</li></ol>
+<p><strong>Remember:</strong> Same search-on-answer pattern as Book Allocation: binary search the max workload <code>mid</code> in [max(boards), sum(boards)] and count painters greedily.</p>
+<h2>C++ solution</h2>
+<pre><code>int paintersPartition(vector&lt;int&gt;&amp; boards, int k) {
+    int lo = *max_element(boards.begin(), boards.end());
+    int hi = accumulate(boards.begin(), boards.end(), 0);
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int painters = 1, cur = 0;
+        for (int b : boards) {
+            if (cur + b &gt; mid) {
+                painters++;
+                cur = b;
+            } else {
+                cur += b;
+            }
+        }
+        if (painters &lt;= k)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int paintersPartition(int[] boards, int k) {
+    int lo = 0, hi = 0;
+    for (int b : boards) { lo = Math.max(lo, b); hi += b; }
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int painters = 1, cur = 0;
+        for (int b : boards) {
+            if (cur + b &gt; mid) {
+                painters++;
+                cur = b;
+            } else {
+                cur += b;
+            }
+        }
+        if (painters &lt;= k)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def paintersPartition(boards, k):
+    lo, hi = max(boards), sum(boards)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        painters, cur = 1, 0
+        for b in boards:
+            if cur + b &gt; mid:
+                painters += 1
+                cur = b
+            else:
+                cur += b
+        if painters &lt;= k:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Boards to paint.</strong> Minimize max workload for 2 painters. Search time in [40, 100].</li>
+<li><strong>Limit 70: 2 painters.</strong> Enough painters! Try tighter limit: hi = 70.</li>
+<li><strong>Limit 55: 3 painters.</strong> Exceeds 2 painters. Raise lo = 56.</li>
+<li><strong>Limit 63: 2 painters.</strong> Enough painters! Try tighter limit: hi = 63.</li>
+<li><strong>Limit 59: 3 painters.</strong> Exceeds 2 painters. Raise lo = 60.</li>
+<li><strong>Limit 61: 2 painters.</strong> Enough painters! Try tighter limit: hi = 61.</li>
+<li><strong>Limit 60: 2 painters.</strong> Enough painters! Try tighter limit: hi = 60.</li>
+<li><strong>Minimum time = 60.</strong> Painter 1 takes [10, 20, 30] = 60, Painter 2 takes [40] = 40.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/book-allocation-problem">Book Allocation Problem</a>. Next: <a href="/dsa-visual/p/kth-element-of-two-sorted-arrays">Kth element of 2 sorted arrays</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

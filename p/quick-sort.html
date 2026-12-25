@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Quick Sort Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Quick Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order in place by partitioning around a pivot and sorting each…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/quick-sort">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Quick Sort Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Quick Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order in place by partitioning around a pivot and sorting each…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/quick-sort">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Quick Sort","description":"Quick Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order in place by partitioning around a pivot and sorting each…","url":"https://www.siddharthsaini.com/dsa-visual/p/quick-sort","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Sorting","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Quick Sort","item":"https://www.siddharthsaini.com/dsa-visual/p/quick-sort"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Sorting</p>
+<h1>Quick Sort</h1>
+<p>Striver's A2Z · Medium · Sorting · Time O(n log n) avg, O(n²) worst · Space O(log n) stack</p>
+<p>Sort an array in ascending order in place by partitioning around a pivot and sorting each side recursively.</p>
+<p>Example: <code>nums = [10, 7, 8, 9, 1, 5]</code></p>
+<h2>The easy way</h2>
+<ol><li>Pick the rightmost value as pivot, and mark slot i = lo for smaller values.</li><li>Walk j from lo to hi − 1. Every value ≤ pivot swaps into slot i, and i moves right.</li><li>Swap the pivot into slot i — it is now in its final sorted home.</li><li>Recursively sort the left side [lo..p−1] and right side [p+1..hi].</li></ol>
+<p><strong>Remember:</strong> Pick the last element as pivot. Move everything ≤ pivot to the left using pointer i, drop the pivot at i (its final index!), then sort [lo..p−1] and [p+1..hi].</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; quickSort(vector&lt;int&gt;&amp; nums) {
+    auto partition = [&amp;](int lo, int hi) {
+        int pivot = nums[hi];
+        int i = lo;
+        for (int j = lo; j &lt; hi; j++) {
+            if (nums[j] &lt;= pivot) {
+                swap(nums[i], nums[j]);
+                i++;
+            }
+        }
+        swap(nums[i], nums[hi]);
+        return i;
+    };
+    function&lt;void(int, int)&gt; sort = [&amp;](int lo, int hi) {
+        if (lo &gt;= hi) return;
+        int p = partition(lo, hi);
+        sort(lo, p - 1);
+        sort(p + 1, hi);
+    };
+    sort(0, (int)nums.size() - 1);
+    return nums;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int[] quickSort(int[] nums) {
+        sort(nums, 0, nums.length - 1);
+        return nums;
+    }
+    int partition(int[] nums, int lo, int hi) {
+        int pivot = nums[hi];
+        int i = lo;
+        for (int j = lo; j &lt; hi; j++) {
+            if (nums[j] &lt;= pivot) {
+                int tmp = nums[i]; nums[i] = nums[j]; nums[j] = tmp;
+                i++;
+            }
+        }
+        int tmp = nums[i]; nums[i] = nums[hi]; nums[hi] = tmp;
+        return i;
+    }
+    void sort(int[] nums, int lo, int hi) {
+        if (lo &gt;= hi) return;
+        int p = partition(nums, lo, hi);
+        sort(nums, lo, p - 1);
+        sort(nums, p + 1, hi);
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def quickSort(nums):
+    def partition(lo, hi):
+        pivot = nums[hi]
+        i = lo
+        for j in range(lo, hi):
+            if nums[j] &lt;= pivot:
+                nums[i], nums[j] = nums[j], nums[i]
+                i += 1
+        nums[i], nums[hi] = nums[hi], nums[i]
+        return i
+    def sort(lo, hi):
+        if lo &gt;= hi:
+            return
+        p = partition(lo, hi)
+        sort(lo, p - 1)
+        sort(p + 1, hi)
+    sort(0, len(nums) - 1)
+    return nums</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Unsorted bars.</strong> Pick the last bar as pivot, move all smaller bars left of it, then recurse on both sides.</li>
+<li><strong>Pivot 5 → index 1.</strong> Partitioned [0..5] around pivot 5. Everything left of 1 is ≤ 5.</li>
+<li><strong>Pivot 7 → index 2.</strong> Partitioned [2..5] around pivot 7. Everything left of 2 is ≤ 7.</li>
+<li><strong>Pivot 8 → index 3.</strong> Partitioned [3..5] around pivot 8. Everything left of 3 is ≤ 8.</li>
+<li><strong>Pivot 9 → index 4.</strong> Partitioned [4..5] around pivot 9. Everything left of 4 is ≤ 9.</li>
+<li><strong>Sorted.</strong> Every pivot landed in its final sorted slot.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/recursive-insertion-sort">Recursive Insertion Sort</a>. Next: <a href="/dsa-visual/p/fruit-into-baskets">Fruit Into Baskets</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

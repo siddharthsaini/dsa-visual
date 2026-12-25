@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count the number of set bits Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Count the number of set bits, animated step by step with C++, Java and Python code. Given a non-negative integer n, count how many 1-bits appear in its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-set-bits">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Count the number of set bits Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Count the number of set bits, animated step by step with C++, Java and Python code. Given a non-negative integer n, count how many 1-bits appear in its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-set-bits">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count the number of set bits","description":"Count the number of set bits, animated step by step with C++, Java and Python code. Given a non-negative integer n, count how many 1-bits appear in its…","url":"https://www.siddharthsaini.com/dsa-visual/p/count-set-bits","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 8 : Bit Manipulation [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count the number of set bits","item":"https://www.siddharthsaini.com/dsa-visual/p/count-set-bits"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 8 : Bit Manipulation [Concepts &amp; Problems]</p>
+<h1>Count the number of set bits</h1>
+<p>Striver's A2Z · Medium · Step 8 : Bit Manipulation [Concepts &amp; Problems] · Time O(popcount) · Space O(1)</p>
+<p>Given a non-negative integer n, count how many 1-bits appear in its binary representation.</p>
+<p>Example: <code>n = 13</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep looping as long as at least one <code>1</code>-bit remains (<code>n &gt; 0</code>).</li><li>Subtracting 1 flips the rightmost <code>1</code> to <code>0</code> and trailing <code>0</code>s to <code>1</code>; ANDing with <code>n</code> clears that rightmost <code>1</code>-bit.</li><li>Each loop round removes exactly one set bit, so increment <code>count</code>.</li></ol>
+<p><strong>Remember:</strong> Brian Kernighan trick: <code>n &amp; (n - 1)</code> always clears the rightmost <code>1</code>-bit. Repeat until <code>n == 0</code> and count iterations — one step per set bit.</p>
+<h2>C++ solution</h2>
+<pre><code>int countSetBits(int n) {
+    int count = 0;
+    while (n &gt; 0) {
+        n = n &amp; (n - 1);
+        count++;
+    }
+    return count;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int countSetBits(int n) {
+    int count = 0;
+    while (n &gt; 0) {
+        n = n &amp; (n - 1);
+        count++;
+    }
+    return count;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countSetBits(n):
+    count = 0
+    while n &gt; 0:
+        n = n &amp; (n - 1)
+        count += 1
+    return count</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> <code>n = 13</code> (<code>1101</code>). Each round removes the rightmost <code>1</code>-bit until <code>n</code> reaches <code>0</code>.</li>
+<li><strong>Clear rightmost 1-bit.</strong> <code>n - 1 = 12</code>. ANDing <code>13 &amp; 12</code> clears bit at index <code>3</code>, leaving <code>12</code>.</li>
+<li><strong>count = 1.</strong> One set bit removed. Now <code>n = 12</code> and <code>count = 1</code>.</li>
+<li><strong>Clear rightmost 1-bit.</strong> <code>n - 1 = 11</code>. ANDing <code>12 &amp; 11</code> clears bit at index <code>1</code>, leaving <code>8</code>.</li>
+<li><strong>count = 2.</strong> One set bit removed. Now <code>n = 8</code> and <code>count = 2</code>.</li>
+<li><strong>Clear rightmost 1-bit.</strong> <code>n - 1 = 7</code>. ANDing <code>8 &amp; 7</code> clears bit at index <code>0</code>, leaving <code>0</code>.</li>
+<li><strong>count = 3.</strong> One set bit removed. Now <code>n = 0</code> and <code>count = 3</code>.</li>
+<li><strong>Done.</strong> No set bits remain. Total set bits = <code>3</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/check-if-number-is-odd">Check if a number is odd or not</a>. Next: <a href="/dsa-visual/p/set-rightmost-unset-bit">Set/Unset the rightmost unset bit</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

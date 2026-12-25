@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Sort a stack using recursion Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Sort a stack using recursion, animated step by step with C++, Java and Python code. Sort a stack in place so the largest element is at the top, using only…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/sort-a-stack-recursion">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Sort a stack using recursion Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Sort a stack using recursion, animated step by step with C++, Java and Python code. Sort a stack in place so the largest element is at the top, using only…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/sort-a-stack-recursion">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sort a stack using recursion","description":"Sort a stack using recursion, animated step by step with C++, Java and Python code. Sort a stack in place so the largest element is at the top, using only…","url":"https://www.siddharthsaini.com/dsa-visual/p/sort-a-stack-recursion","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Sort a stack using recursion","item":"https://www.siddharthsaini.com/dsa-visual/p/sort-a-stack-recursion"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Sort a stack using recursion</h1>
+<p>Striver's A2Z · Medium · Step 7 : Recursion [PatternWise] · Time O(n^2) · Space O(n)</p>
+<p>Sort a stack in place so the largest element is at the top, using only recursion (no extra stack or sorting helper).</p>
+<p>Example: <code>stack = [3, 1, 4, 2] (top on right)</code></p>
+<h2>The easy way</h2>
+<ol><li>If the stack is empty or its top is already &lt;= x, push x right here.</li><li>Otherwise hold the larger top aside, insert x deeper, then push top back.</li><li>Pop the top element, trust recursion to sort everything below it, then insert it back in order.</li></ol>
+<p><strong>Remember:</strong> Pop the top element, recursively sort the remaining stack, then use a second recursive helper to insert the popped value into its sorted position.</p>
+<h2>C++ solution</h2>
+<pre><code>void insertSorted(vector&lt;int&gt;&amp; st, int x) {
+    if (st.empty() || st.back() &lt;= x) {
+        st.push_back(x);
+        return;
+    }
+    int top = st.back(); st.pop_back();
+    insertSorted(st, x);
+    st.push_back(top);
+}
+vector&lt;int&gt; sortStack(vector&lt;int&gt;&amp; st) {
+    if (st.size() &lt;= 1)
+        return st;
+    int val = st.back(); st.pop_back();
+    sortStack(st);
+    insertSorted(st, val);
+    return st;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>void insert(Deque&lt;Integer&gt; stack, int x) {
+    if (stack.isEmpty() || stack.peek() &lt;= x) {
+        stack.push(x);
+        return;
+    }
+    int top = stack.pop();
+    insert(stack, x);
+    stack.push(top);
+}
+Deque&lt;Integer&gt; sortStack(Deque&lt;Integer&gt; stack) {
+    if (stack.size() &lt;= 1)
+        return stack;
+    int val = stack.pop();
+    sortStack(stack);
+    insert(stack, val);
+    return stack;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def sortStack(stack):
+    def insert(x):
+        if not stack or stack[-1] &lt;= x:
+            stack.append(x)
+            return
+        top = stack.pop()
+        insert(x)
+        stack.append(top)
+    if len(stack) &lt;= 1:
+        return stack
+    val = stack.pop()
+    sortStack(stack)
+    insert(val)
+    return stack</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Sort [3, 1, 4, 2] so the largest item sits on top (right side).</li>
+<li><strong>Unwind phase 1: pop 2, 4, 1.</strong> sortStack pops values until only [3] remains — a 1-element stack is already sorted.</li>
+<li><strong>Insert 1 into [3].</strong> 3 &gt; 1, so hold 3 aside, push 1 into the empty stack, then restore 3.</li>
+<li><strong>After inserting 1.</strong> Push 3 back on top. The sub-stack [1, 3] is sorted.</li>
+<li><strong>Insert 4 into [1, 3].</strong> Top 3 &lt;= 4, so push 4 immediately with no extra pops.</li>
+<li><strong>Insert 2 into [1, 3, 4].</strong> Pop 4 and 3 because both are &gt; 2, push 2 on top of 1.</li>
+<li><strong>Restore 3 and 4.</strong> Unwind insert(2) by pushing 3 and then 4 back on top.</li>
+<li><strong>Sorted stack.</strong> Done! The stack is sorted from bottom to top: [1, 2, 3, 4].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/flattening-of-ll">Flattening of LL</a>. Next: <a href="/dsa-visual/p/reverse-a-stack-recursion">Reverse a stack using recursion</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

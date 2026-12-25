@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Rat in a Maze Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Rat in a Maze, animated step by step with C++, Java and Python code. Given an n × n grid where 1 is open and 0 is a wall, find all paths from (0, 0) to (n -…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/rat-in-a-maze">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Rat in a Maze Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Rat in a Maze, animated step by step with C++, Java and Python code. Given an n × n grid where 1 is open and 0 is a wall, find all paths from (0, 0) to (n -…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/rat-in-a-maze">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Rat in a Maze","description":"Rat in a Maze, animated step by step with C++, Java and Python code. Given an n × n grid where 1 is open and 0 is a wall, find all paths from (0, 0) to (n -…","url":"https://www.siddharthsaini.com/dsa-visual/p/rat-in-a-maze","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Rat in a Maze","item":"https://www.siddharthsaini.com/dsa-visual/p/rat-in-a-maze"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Rat in a Maze</h1>
+<p>Striver's A2Z · Medium · Step 7 : Recursion [PatternWise] · Time O(4^(n^2)) · Space O(n^2)</p>
+<p>Given an n × n grid where 1 is open and 0 is a wall, find all paths from (0, 0) to (n - 1, n - 1) moving D, L, R, U without revisiting a cell.</p>
+<p>Example: <code>4 × 4 maze (1 = open, 0 = wall)</code></p>
+<h2>The easy way</h2>
+<ol><li>When the rat reaches (n - 1, n - 1), save the direction string and return.</li><li>Mark the current cell as 0 so this path cannot loop back onto itself.</li><li>Restore the cell to 1 on return so other paths can still walk through it.</li></ol>
+<p><strong>Remember:</strong> Backtrack with DFS in D, L, R, U order (lexicographical). Mark the current cell as 0 while exploring its neighbors, then restore it to 1 when returning so other paths can reuse it.</p>
+<h2>C++ solution</h2>
+<pre><code>void dfs(vector&lt;vector&lt;int&gt;&gt;&amp; maze, int r, int c, string path, vector&lt;string&gt;&amp; res) {
+    int n = maze.size();
+    if (r == n - 1 &amp;&amp; c == n - 1) {
+        res.push_back(path);
+        return;
+    }
+    maze[r][c] = 0;
+    int dr[4] = {1, 0, 0, -1}, dc[4] = {0, -1, 1, 0};
+    string dir = &quot;DLRU&quot;;
+    for (int k = 0; k &lt; 4; k++) {
+        int nr = r + dr[k], nc = c + dc[k];
+        if (nr &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; maze[nr][nc] == 1)
+            dfs(maze, nr, nc, path + dir[k], res);
+    }
+    maze[r][c] = 1;
+}
+vector&lt;string&gt; ratInMaze(vector&lt;vector&lt;int&gt;&gt;&amp; maze) {
+    vector&lt;string&gt; res;
+    if (maze[0][0] == 0)
+        return res;
+    dfs(maze, 0, 0, &quot;&quot;, res);
+    return res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>void dfs(int[][] maze, int r, int c, String path, List&lt;String&gt; res) {
+    int n = maze.length;
+    if (r == n - 1 &amp;&amp; c == n - 1) {
+        res.add(path);
+        return;
+    }
+    maze[r][c] = 0;
+    int[] dr = {1, 0, 0, -1}, dc = {0, -1, 1, 0};
+    char[] dir = {'D', 'L', 'R', 'U'};
+    for (int k = 0; k &lt; 4; k++) {
+        int nr = r + dr[k], nc = c + dc[k];
+        if (nr &gt;= 0 &amp;&amp; nr &lt; n &amp;&amp; nc &gt;= 0 &amp;&amp; nc &lt; n &amp;&amp; maze[nr][nc] == 1)
+            dfs(maze, nr, nc, path + dir[k], res);
+    }
+    maze[r][c] = 1;
+}
+List&lt;String&gt; ratInMaze(int[][] maze) {
+    List&lt;String&gt; res = new ArrayList&lt;&gt;();
+    if (maze[0][0] == 0)
+        return res;
+    dfs(maze, 0, 0, &quot;&quot;, res);
+    return res;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def ratInMaze(maze):
+    n = len(maze)
+    res = []
+    if maze[0][0] == 0:
+        return res
+    def dfs(r, c, path):
+        if r == n - 1 and c == n - 1:
+            res.append(path)
+            return
+        maze[r][c] = 0
+        for dr, dc, ch in ((1, 0, &quot;D&quot;), (0, -1, &quot;L&quot;), (0, 1, &quot;R&quot;), (-1, 0, &quot;U&quot;)):
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; n and 0 &lt;= nc &lt; n and maze[nr][nc] == 1:
+                dfs(nr, nc, path + ch)
+        maze[r][c] = 1
+    dfs(0, 0, &quot;&quot;)
+    return res</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>The hedge maze.</strong> Find every path from S (0, 0) to E (3, 3) trying D, L, R, U order.</li>
+<li><strong>Walk down first.</strong> Try D → (1, 0) → D → (2, 0). Down is a wall and left is out of bounds.</li>
+<li><strong>Reach exit: DDRDRR.</strong> From (2, 0) go R → (2, 1) → D → (3, 1) → R → (3, 2) → R → (3, 3). Save &quot;DDRDRR&quot;!</li>
+<li><strong>Backtrack to (1, 0).</strong> Restore cells to 1 as we unwind back to (1, 0). Now try its R branch.</li>
+<li><strong>Take R → (1, 1).</strong> Step right to (1, 1). Its D neighbor (2, 1) is open again because we restored it!</li>
+<li><strong>Reach exit: DRDDRR.</strong> From (1, 1) go D → (2, 1) → D → (3, 1) → R → (3, 2) → R → (3, 3). Save &quot;DRDDRR&quot;!</li>
+<li><strong>All paths found.</strong> Done! Found both sorted paths: [&quot;DDRDRR&quot;, &quot;DRDDRR&quot;].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/subset-sum-i">Subset Sum-I</a>. Next: <a href="/dsa-visual/p/m-coloring-problem">M Coloring Problem</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

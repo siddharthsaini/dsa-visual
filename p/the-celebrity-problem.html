@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>The Celebrity Problem Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="The Celebrity Problem, animated step by step with C++, Java and Python code. Given an n x n matrix M where M[a][b] == 1 means person a knows person b, find…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/the-celebrity-problem">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="The Celebrity Problem Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="The Celebrity Problem, animated step by step with C++, Java and Python code. Given an n x n matrix M where M[a][b] == 1 means person a knows person b, find…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/the-celebrity-problem">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"The Celebrity Problem","description":"The Celebrity Problem, animated step by step with C++, Java and Python code. Given an n x n matrix M where M[a][b] == 1 means person a knows person b, find…","url":"https://www.siddharthsaini.com/dsa-visual/p/the-celebrity-problem","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"The Celebrity Problem","item":"https://www.siddharthsaini.com/dsa-visual/p/the-celebrity-problem"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>The Celebrity Problem</h1>
+<p>Striver's A2Z · Medium · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(1)</p>
+<p>Given an <code>n x n</code> matrix <code>M</code> where <code>M[a][b] == 1</code> means person <code>a</code> knows person <code>b</code>, find the celebrity (known by everyone else, knows no one else), or return <code>-1</code>.</p>
+<p>Example: <code>M = [[0, 1, 1, 0], [0, 0, 0, 0], [0, 1, 0, 0], [1, 1, 0, 0]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Every comparison eliminates one person: if <code>top</code> knows <code>down</code>, drop <code>top</code>; otherwise <code>top</code> does not know <code>down</code>, so drop <code>down</code>.</li><li>When the two pointers meet, only <code>cand = top</code> can possibly be the celebrity.</li><li>Double-check <code>cand</code> in one pass: row <code>cand</code> must be all 0s and column <code>cand</code> must be all 1s (ignoring the diagonal).</li></ol>
+<p><strong>Remember:</strong> Start pointers <code>top = 0</code> and <code>down = n - 1</code>. If <code>top</code> knows <code>down</code>, <code>top</code> cannot be the celebrity (<code>top += 1</code>); otherwise <code>down</code> cannot be (<code>down -= 1</code>). Verify the sole survivor against the full row and column.</p>
+<h2>C++ solution</h2>
+<pre><code>int celebrity(vector&lt;vector&lt;int&gt;&gt;&amp; M) {
+    int n = M.size();
+    int top = 0;
+    int down = n - 1;
+    while (top &lt; down) {
+        if (M[top][down] == 1)
+            top++;
+        else
+            down--;
+    }
+    int cand = top;
+    for (int i = 0; i &lt; n; i++) {
+        if (i == cand)
+            continue;
+        if (M[cand][i] == 1 || M[i][cand] == 0)
+            return -1;
+    }
+    return cand;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int celebrity(int[][] M) {
+    int n = M.length;
+    int top = 0;
+    int down = n - 1;
+    while (top &lt; down) {
+        if (M[top][down] == 1)
+            top++;
+        else
+            down--;
+    }
+    int cand = top;
+    for (int i = 0; i &lt; n; i++) {
+        if (i == cand)
+            continue;
+        if (M[cand][i] == 1 || M[i][cand] == 0)
+            return -1;
+    }
+    return cand;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def celebrity(M):
+    n = len(M)
+    top = 0
+    down = n - 1
+    while top &lt; down:
+        if M[top][down] == 1:
+            top += 1
+        else:
+            down -= 1
+    cand = top
+    for i in range(n):
+        if i == cand:
+            continue
+        if M[cand][i] == 1 or M[i][cand] == 0:
+            return -1
+    return cand</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start: knows matrix M.</strong> M[r][c] = 1 means person r knows person c. Start top = 0, down = 3.</li>
+<li><strong>M[0][3] == 0.</strong> P0 does not know P3, so P3 cannot be the celebrity. down -&gt; 2.</li>
+<li><strong>M[0][2] == 1.</strong> P0 knows P2, so P0 cannot be the celebrity. top -&gt; 1.</li>
+<li><strong>M[1][2] == 0.</strong> P1 does not know P2, so P2 cannot be the celebrity. down -&gt; 1.</li>
+<li><strong>Verify candidate P1.</strong> Check row 1 is all 0s (knows no one) and col 1 is all 1s (known by all).</li>
+<li><strong>Celebrity found: P1.</strong> P1 passes both checks, so return 1.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/number-of-nges-to-right">Number of NGEs to the right</a>. Next: <a href="/dsa-visual/p/intro-to-priority-queues-heaps">Introduction to Priority Queues using Binary Heaps</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

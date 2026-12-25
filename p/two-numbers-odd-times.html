@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find the two numbers appearing odd number of times Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find the two numbers appearing odd number of times, animated step by step with C++, Java and Python code. Given an array where every integer appears an even…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/two-numbers-odd-times">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find the two numbers appearing odd number of times Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find the two numbers appearing odd number of times, animated step by step with C++, Java and Python code. Given an array where every integer appears an even…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/two-numbers-odd-times">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the two numbers appearing odd number of times","description":"Find the two numbers appearing odd number of times, animated step by step with C++, Java and Python code. Given an array where every integer appears an even…","url":"https://www.siddharthsaini.com/dsa-visual/p/two-numbers-odd-times","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 8 : Bit Manipulation [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find the two numbers appearing odd number of times","item":"https://www.siddharthsaini.com/dsa-visual/p/two-numbers-odd-times"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 8 : Bit Manipulation [Concepts &amp; Problems]</p>
+<h1>Find the two numbers appearing odd number of times</h1>
+<p>Striver's A2Z · Medium · Step 8 : Bit Manipulation [Concepts &amp; Problems] · Time O(n) · Space O(1)</p>
+<p>Given an array where every integer appears an even number of times except exactly two distinct integers that appear an odd number of times, return those two integers in ascending order.</p>
+<p>Example: <code>nums = [4, 2, 4, 5, 2, 3, 3, 1]</code></p>
+<h2>The easy way</h2>
+<ol><li>XOR every element together: all even-frequency pairs cancel out, leaving <code>xor_all = a ^ b</code>.</li><li>Find the rightmost <code>1</code>-bit in <code>xor_all</code> — <code>a</code> and <code>b</code> must differ at this exact bit.</li><li>Put each number into bucket <code>a</code> or bucket <code>b</code> depending on that bit. Duplicates always land in the same bucket and cancel out.</li><li>Return the two survivors in ascending order.</li></ol>
+<p><strong>Remember:</strong> XOR everything to get <code>a ^ b</code>. Since <code>a != b</code>, isolate any set bit with <code>diff = xor_all &amp; (-xor_all)</code> where <code>a</code> and <code>b</code> disagree. Split <code>nums</code> by that bit and XOR each bucket independently.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; twoOddNumbers(vector&lt;int&gt;&amp; nums) {
+    long long xorAll = 0;
+    for (int x : nums) {
+        xorAll ^= x;
+    }
+    long long diff = xorAll &amp; -xorAll;
+    int a = 0;
+    int b = 0;
+    for (int x : nums) {
+        if (x &amp; diff) {
+            a ^= x;
+        } else {
+            b ^= x;
+        }
+    }
+    return a &lt; b ? vector&lt;int&gt;{a, b} : vector&lt;int&gt;{b, a};
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int[] twoOddNumbers(int[] nums) {
+    int xorAll = 0;
+    for (int x : nums) {
+        xorAll ^= x;
+    }
+    int diff = xorAll &amp; -xorAll;
+    int a = 0;
+    int b = 0;
+    for (int x : nums) {
+        if ((x &amp; diff) != 0) {
+            a ^= x;
+        } else {
+            b ^= x;
+        }
+    }
+    return a &lt; b ? new int[]{a, b} : new int[]{b, a};
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def twoOddNumbers(nums):
+    xor_all = 0
+    for x in nums:
+        xor_all ^= x
+    diff = xor_all &amp; (-xor_all)
+    a = 0
+    b = 0
+    for x in nums:
+        if x &amp; diff:
+            a ^= x
+        else:
+            b ^= x
+    return [a, b] if a &lt; b else [b, a]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with array.</strong> Every number appears twice except <code>5</code> and <code>1</code>.</li>
+<li><strong>XOR all numbers.</strong> All pairs cancel! <code>xor_all = 5 ^ 1 = 4</code> (<code>0100</code>).</li>
+<li><strong>Isolate rightmost set bit.</strong> <code>diff = xor_all &amp; (-xor_all) = 4</code> (<code>0100</code>). <code>5</code> has this bit <code>1</code>, <code>1</code> has it <code>0</code>.</li>
+<li><strong>Split into two buckets.</strong> Bit set -&gt; bucket <code>a</code> (<code>[4, 4, 5]</code>). Bit clear -&gt; bucket <code>b</code> (<code>[2, 2, 3, 3, 1]</code>).</li>
+<li><strong>Return sorted pair.</strong> Pairs cancel inside each bucket: <code>a = 5</code>, <code>b = 1</code>. Sorted answer: <code>[1, 5]</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/xor-from-l-to-r">Find xor of numbers from L to R</a>. Next: <a href="/dsa-visual/p/print-prime-factors">Print Prime Factors of a Number</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find the Nth root of a number using binary search Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find the Nth root of a number using binary search, animated step by step with C++, Java and Python code. Given positive integers n and m, return the integer…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/nth-root-of-a-number">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find the Nth root of a number using binary search Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find the Nth root of a number using binary search, animated step by step with C++, Java and Python code. Given positive integers n and m, return the integer…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/nth-root-of-a-number">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the Nth root of a number using binary search","description":"Find the Nth root of a number using binary search, animated step by step with C++, Java and Python code. Given positive integers n and m, return the integer…","url":"https://www.siddharthsaini.com/dsa-visual/p/nth-root-of-a-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find the Nth root of a number using binary search","item":"https://www.siddharthsaini.com/dsa-visual/p/nth-root-of-a-number"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Find the Nth root of a number using binary search</h1>
+<p>Striver's A2Z · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(n log m) · Space O(1)</p>
+<p>Given positive integers n and m, return the integer x such that x^n == m, or -1 if no exact integer root exists.</p>
+<p>Example: <code>n = 3, m = 27</code></p>
+<h2>The easy way</h2>
+<ol><li>Search positive candidates from <code>1</code> to <code>m</code> inclusive.</li><li>Raise <code>mid</code> to the <code>n</code>-th power (in C++/Java, stop multiplying early if it passes <code>m</code> to avoid overflow).</li><li>Return <code>mid</code> immediately when <code>mid ** n == m</code>.</li><li>If the search ends without an exact hit, return <code>-1</code>.</li></ol>
+<p><strong>Remember:</strong> Because x^n increases strictly for positive x, binary search x in [1, m] and compare mid^n with m.</p>
+<h2>C++ solution</h2>
+<pre><code>int nthRoot(int n, int m) {
+    int lo = 1, hi = m;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        long long val = 1;
+        for (int i = 0; i &lt; n; i++) {
+            val *= mid;
+            if (val &gt; m) break;
+        }
+        if (val == m)
+            return mid;
+        else if (val &lt; m)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int nthRoot(int n, int m) {
+    int lo = 1, hi = m;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        long val = 1;
+        for (int i = 0; i &lt; n; i++) {
+            val *= mid;
+            if (val &gt; m) break;
+        }
+        if (val == m)
+            return mid;
+        else if (val &lt; m)
+            lo = mid + 1;
+        else
+            hi = mid - 1;
+    }
+    return -1;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def nthRoot(n, m):
+    lo, hi = 1, m
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        val = mid ** n
+        if val == m:
+            return mid
+        elif val &lt; m:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Search space [1, 27].</strong> Find x such that x^3 == 27.</li>
+<li><strong>14^3 = 2744 &gt; 27.</strong> Too big. Search left: hi = 13.</li>
+<li><strong>7^3 = 343 &gt; 27.</strong> Too big. Search left: hi = 6.</li>
+<li><strong>Found: 3^3 = 27.</strong> Exact match with m = 27. Return 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/square-root-of-a-number">Find square root of a number in log n</a>. Next: <a href="/dsa-visual/p/aggressive-cows">Aggressive Cows</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

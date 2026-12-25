@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Root to Node Path in Binary Tree Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Root to Node Path in Binary Tree, animated step by step with C++, Java and Python code. Return the list of node values along the unique path from root to…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/root-to-node-path-bt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Root to Node Path in Binary Tree Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Root to Node Path in Binary Tree, animated step by step with C++, Java and Python code. Return the list of node values along the unique path from root to…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/root-to-node-path-bt">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Root to Node Path in Binary Tree","description":"Root to Node Path in Binary Tree, animated step by step with C++, Java and Python code. Return the list of node values along the unique path from root to…","url":"https://www.siddharthsaini.com/dsa-visual/p/root-to-node-path-bt","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Root to Node Path in Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/root-to-node-path-bt"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Root to Node Path in Binary Tree</h1>
+<p>Striver's A2Z · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(height)</p>
+<p>Return the list of node values along the unique path from <code>root</code> to <code>target</code>.</p>
+<p>Example: <code>root = [1, 2, 3, 4, 5, 6, 7], target = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Add the current node onto the active <code>path</code>.</li><li>If it equals <code>target</code>, stop right away and keep <code>path</code> intact.</li><li>If neither child reached <code>target</code>, pop this node before backing out.</li></ol>
+<p><strong>Remember:</strong> Append each node as DFS enters it. Return <code>True</code> if the node itself or either subtree finds <code>target</code>. Otherwise pop the node (backtrack) and return <code>False</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; rootToNodePath(TreeNode* root, int target) {
+    vector&lt;int&gt; path;
+    dfs(root, target, path);
+    return path;
+}
+bool dfs(TreeNode* node, int target, vector&lt;int&gt;&amp; path) {
+    if (!node) return false;
+    path.push_back(node-&gt;val);
+    if (node-&gt;val == target) return true;
+    if (dfs(node-&gt;left, target, path) || dfs(node-&gt;right, target, path)) {
+        return true;
+    }
+    path.pop_back();
+    return false;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; rootToNodePath(TreeNode root, int target) {
+    List&lt;Integer&gt; path = new ArrayList&lt;&gt;();
+    dfs(root, target, path);
+    return path;
+}
+private boolean dfs(TreeNode node, int target, List&lt;Integer&gt; path) {
+    if (node == null) return false;
+    path.add(node.val);
+    if (node.val == target) return true;
+    if (dfs(node.left, target, path) || dfs(node.right, target, path)) {
+        return true;
+    }
+    path.remove(path.size() - 1);
+    return false;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def rootToNodePath(root, target):
+    path = []
+    def dfs(node):
+        if not node: return False
+        path.append(node.val)
+        if node.val == target: return True
+        if dfs(node.left) or dfs(node.right):
+            return True
+        path.pop()
+        return False
+    dfs(root)
+    return path</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Search for 5.</strong> DFS adds nodes as it goes down and pops dead ends on the way back.</li>
+<li><strong>Enter 1.</strong> Append 1 to path.</li>
+<li><strong>Enter 2.</strong> Append 2 to path.</li>
+<li><strong>Enter 4.</strong> Append 4 to path.</li>
+<li><strong>Backtrack 4.</strong> Neither child of 4 reached 5. Pop 4.</li>
+<li><strong>Enter 5.</strong> Append 5 to path.</li>
+<li><strong>Found 5!.</strong> Target reached. Return True to keep [1, 2, 5].</li>
+<li><strong>Path complete.</strong> Root-to-node path to 5 is [1, 2, 5].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/bottom-view-of-binary-tree">Bottom View of Binary Tree</a>. Next: <a href="/dsa-visual/p/children-sum-property-bt">Check for Children Sum Property</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

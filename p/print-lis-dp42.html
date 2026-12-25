@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Printing Longest Increasing Subsequence|(DP-42) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Printing Longest Increasing Subsequence|(DP-42), animated step by step with C++, Java and Python code. Return one Longest Strictly Increasing Subsequence…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/print-lis-dp42">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Printing Longest Increasing Subsequence|(DP-42) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Printing Longest Increasing Subsequence|(DP-42), animated step by step with C++, Java and Python code. Return one Longest Strictly Increasing Subsequence…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/print-lis-dp42">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Printing Longest Increasing Subsequence|(DP-42)","description":"Printing Longest Increasing Subsequence|(DP-42), animated step by step with C++, Java and Python code. Return one Longest Strictly Increasing Subsequence…","url":"https://www.siddharthsaini.com/dsa-visual/p/print-lis-dp42","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Printing Longest Increasing Subsequence|(DP-42)","item":"https://www.siddharthsaini.com/dsa-visual/p/print-lis-dp42"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Printing Longest Increasing Subsequence|(DP-42)</h1>
+<p>Striver's A2Z · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n²) · Space O(n)</p>
+<p>Return one Longest Strictly Increasing Subsequence from nums by tracking parent pointers alongside the LIS DP array.</p>
+<p>Example: <code>nums = [5, 4, 11, 1, 16, 8]</code></p>
+<h2>The easy way</h2>
+<ol><li>Every element starts with LIS length 1 and points to itself in prev.</li><li>When nums[j] &lt; nums[i] extends a longer sequence, update both dp[i] and prev[i] = j.</li><li>Starting from best, follow prev[cur] until reaching a self-loop root.</li><li>Reverse res because backtracking collects elements back to front.</li></ol>
+<p><strong>Remember:</strong> Maintain dp[i] (LIS length ending at i) and prev[i] (previous index in that LIS, initialized to i). Whenever nums[j] &lt; nums[i] improves dp[i], save prev[i] = j. Follow prev from the best index and reverse.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; printLIS(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    vector&lt;int&gt; dp(n, 1), prev(n);
+    for (int i = 0; i &lt; n; i++) prev[i] = i;
+    int best = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[j] &lt; nums[i] &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+                dp[i] = dp[j] + 1;
+                prev[i] = j;
+            }
+        }
+        if (dp[i] &gt; dp[best]) best = i;
+    }
+    vector&lt;int&gt; res;
+    int cur = best;
+    while (prev[cur] != cur) {
+        res.push_back(nums[cur]);
+        cur = prev[cur];
+    }
+    res.push_back(nums[cur]);
+    reverse(res.begin(), res.end());
+    return res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] printLIS(int[] nums) {
+    int n = nums.length;
+    int[] dp = new int[n], prev = new int[n];
+    for (int i = 0; i &lt; n; i++) prev[i] = i;
+    int best = 0;
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[j] &lt; nums[i] &amp;&amp; dp[j] + 1 &gt; dp[i]) {
+                dp[i] = dp[j] + 1;
+                prev[i] = j;
+            }
+        }
+        if (dp[i] &gt; dp[best]) best = i;
+    }
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    int cur = best;
+    while (prev[cur] != cur) {
+        res.add(nums[cur]);
+        cur = prev[cur];
+    }
+    res.add(nums[cur]);
+    Collections.reverse(res);
+    return res.stream().mapToInt(Integer::intValue).toArray();
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def printLIS(nums):
+    n = len(nums)
+    dp = [1] * n
+    prev = list(range(n))
+    best = 0
+    for i in range(n):
+        for j in range(i):
+            if nums[j] &lt; nums[i] and dp[j] + 1 &gt; dp[i]:
+                dp[i] = dp[j] + 1
+                prev[i] = j
+        if dp[i] &gt; dp[best]:
+            best = i
+    res = []
+    cur = best
+    while prev[cur] != cur:
+        res.append(nums[cur])
+        cur = prev[cur]
+    res.append(nums[cur])
+    res.reverse()
+    return res</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed dp and prev.</strong> Each element starts as a length-1 LIS pointing to itself (<code>prev[i] = i</code>).</li>
+<li><strong>Index 0 (val=5).</strong> dp[0] = 1, prev[0] = 0. Best end so far: index 0.</li>
+<li><strong>Index 1 (val=4).</strong> dp[1] = 1, prev[1] = 1. Best end so far: index 0.</li>
+<li><strong>Index 2 (val=11).</strong> dp[2] = 2, prev[2] = 0. Best end so far: index 2.</li>
+<li><strong>Index 3 (val=1).</strong> dp[3] = 1, prev[3] = 3. Best end so far: index 2.</li>
+<li><strong>Index 4 (val=16).</strong> dp[4] = 3, prev[4] = 2. Best end so far: index 4.</li>
+<li><strong>Index 5 (val=8).</strong> dp[5] = 2, prev[5] = 0. Best end so far: index 4.</li>
+<li><strong>Backtrack &amp; reverse.</strong> Follow prev from 4: [5, 11, 16].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/longest-common-substring-dp27">Longest Common Substring | (DP - 27)</a>. Next: <a href="/dsa-visual/p/lis-binary-search-dp43">Longest Increasing Subsequence |(DP-43)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

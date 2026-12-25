@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Program for Least Recently Used (LRU) Page Replacement Algorithm Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Program for Least Recently Used (LRU) Page Replacement Algorithm, animated step by step with C++, Java and Python code. Given a sequence of page requests…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/lru-page-replacement">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Program for Least Recently Used (LRU) Page Replacement Algorithm Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Program for Least Recently Used (LRU) Page Replacement Algorithm, animated step by step with C++, Java and Python code. Given a sequence of page requests…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/lru-page-replacement">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Program for Least Recently Used (LRU) Page Replacement Algorithm","description":"Program for Least Recently Used (LRU) Page Replacement Algorithm, animated step by step with C++, Java and Python code. Given a sequence of page requests…","url":"https://www.siddharthsaini.com/dsa-visual/p/lru-page-replacement","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Program for Least Recently Used (LRU) Page Replacement Algorithm","item":"https://www.siddharthsaini.com/dsa-visual/p/lru-page-replacement"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Program for Least Recently Used (LRU) Page Replacement Algorithm</h1>
+<p>Striver's A2Z · Easy · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n * cap) · Space O(cap)</p>
+<p>Given a sequence of page requests and frame capacity cap, simulate LRU page replacement and return the total number of page faults.</p>
+<p>Example: <code>pages = [7, 0, 1, 2, 0, 3, 0, 4, 2, 3], cap = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>On a cache hit, remove the page from its old slot and push it to the back so it becomes most recently used.</li><li>On a miss when the cache is already full, evict index 0 (the least recently used page).</li><li>Insert the requested page at the back as the newest entry.</li></ol>
+<p><strong>Remember:</strong> Keep cached pages ordered from least recently used (front) to most recently used (back). On a hit, move it to the back; on a miss, evict the front when full.</p>
+<h2>C++ solution</h2>
+<pre><code>int lruFaults(vector&lt;int&gt;&amp; pages, int cap) {
+    vector&lt;int&gt; cache;
+    int faults = 0;
+    for (int p : pages) {
+        auto it = find(cache.begin(), cache.end(), p);
+        if (it != cache.end()) {
+            cache.erase(it);
+            cache.push_back(p);
+        } else {
+            faults++;
+            if ((int)cache.size() == cap) {
+                cache.erase(cache.begin());
+            }
+            cache.push_back(p);
+        }
+    }
+    return faults;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int lruFaults(int[] pages, int cap) {
+    List&lt;Integer&gt; cache = new ArrayList&lt;&gt;();
+    int faults = 0;
+    for (int p : pages) {
+        if (cache.contains(p)) {
+            cache.remove(Integer.valueOf(p));
+            cache.add(p);
+        } else {
+            faults++;
+            if (cache.size() == cap) {
+                cache.remove(0);
+            }
+            cache.add(p);
+        }
+    }
+    return faults;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def lruFaults(pages, cap):
+    cache = []
+    faults = 0
+    for p in pages:
+        if p in cache:
+            cache.remove(p)
+            cache.append(p)
+        else:
+            faults += 1
+            if len(cache) == cap:
+                cache.pop(0)
+            cache.append(p)
+    return faults</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Cache capacity = 3. Leftmost slot is LRU (next to evict), rightmost is MRU.</li>
+<li><strong>Miss 7.</strong> Page 7 misses (fault #1). Insert 7.</li>
+<li><strong>Miss 0.</strong> Page 0 misses (fault #2). Insert 0.</li>
+<li><strong>Miss 1.</strong> Page 1 misses (fault #3). Insert 1.</li>
+<li><strong>Miss 2.</strong> Page 2 misses (fault #4). Evict LRU 7, insert 2.</li>
+<li><strong>Hit 0.</strong> Page 0 is already cached! Move it to the MRU end.</li>
+<li><strong>Miss 3.</strong> Page 3 misses (fault #5). Evict LRU 1, insert 3.</li>
+<li><strong>Hit 0.</strong> Page 0 is already cached! Move it to the MRU end.</li>
+<li><strong>Miss 4.</strong> Page 4 misses (fault #6). Evict LRU 2, insert 4.</li>
+<li><strong>Miss 2.</strong> Page 2 misses (fault #7). Evict LRU 3, insert 2.</li>
+<li><strong>Miss 3.</strong> Page 3 misses (fault #8). Evict LRU 0, insert 3.</li>
+<li><strong>Done.</strong> Processed all 10 requests with 8 total page faults.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/shortest-job-first-scheduling">Program for Shortest Job First (or SJF) CPU Scheduling</a>. Next: <a href="/dsa-visual/p/intro-to-trees">Introduction to Trees</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Cycle Detection in Directed Graph (BFS) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Cycle Detection in Directed Graph (BFS), animated step by step with C++, Java and Python code. Given n nodes (0 to n - 1) and directed edges [u, v], return…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/cycle-detection-directed-bfs">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Cycle Detection in Directed Graph (BFS) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Cycle Detection in Directed Graph (BFS), animated step by step with C++, Java and Python code. Given n nodes (0 to n - 1) and directed edges [u, v], return…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/cycle-detection-directed-bfs">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Cycle Detection in Directed Graph (BFS)","description":"Cycle Detection in Directed Graph (BFS), animated step by step with C++, Java and Python code. Given n nodes (0 to n - 1) and directed edges [u, v], return…","url":"https://www.siddharthsaini.com/dsa-visual/p/cycle-detection-directed-bfs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Cycle Detection in Directed Graph (BFS)","item":"https://www.siddharthsaini.com/dsa-visual/p/cycle-detection-directed-bfs"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Cycle Detection in Directed Graph (BFS)</h1>
+<p>Striver's A2Z · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V)</p>
+<p>Given n nodes (0 to n - 1) and directed edges [u, v], return True if the directed graph contains a cycle using BFS (Kahn's algorithm).</p>
+<p>Example: <code>n = 4, edges = [[0,1],[1,2],[2,3],[3,1]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Count incoming edges for each destination vertex.</li><li>Count every vertex successfully popped in topological order.</li><li>Decrement neighbor in-degrees as prerequisites finish.</li><li>If fewer than n nodes were popped, the stuck nodes prove a cycle exists.</li></ol>
+<p><strong>Remember:</strong> Run Kahn's BFS. Nodes inside a cycle always wait on one another, so their in-degrees never hit 0. A cycle exists iff the number of popped nodes is strictly less than n.</p>
+<h2>C++ solution</h2>
+<pre><code>bool hasCycleDirectedBFS(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;int&gt;&gt; adj(n);
+    vector&lt;int&gt; indeg(n, 0);
+    for (auto&amp; e : edges) {
+        adj[e[0]].push_back(e[1]);
+        indeg[e[1]]++;
+    }
+    queue&lt;int&gt; q;
+    for (int i = 0; i &lt; n; i++) if (indeg[i] == 0) q.push(i);
+    int done = 0;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        done++;
+        for (int v : adj[u]) {
+            indeg[v]--;
+            if (indeg[v] == 0) {
+                q.push(v);
+            }
+        }
+    }
+    return done &lt; n;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean hasCycleDirectedBFS(int n, int[][] edges) {
+    List&lt;List&lt;Integer&gt;&gt; adj = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) adj.add(new ArrayList&lt;&gt;());
+    int[] indeg = new int[n];
+    for (int[] e : edges) {
+        adj.get(e[0]).add(e[1]);
+        indeg[e[1]]++;
+    }
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) if (indeg[i] == 0) q.add(i);
+    int done = 0;
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        done++;
+        for (int v : adj.get(u)) {
+            indeg[v]--;
+            if (indeg[v] == 0) {
+                q.add(v);
+            }
+        }
+    }
+    return done &lt; n;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def hasCycleDirectedBFS(n, edges):
+    adj = [[] for _ in range(n)]
+    indeg = [0] * n
+    for u, v in edges:
+        adj[u].append(v)
+        indeg[v] += 1
+    q = deque([i for i in range(n) if indeg[i] == 0])
+    done = 0
+    while q:
+        u = q.popleft()
+        done += 1
+        for v in adj[u]:
+            indeg[v] -= 1
+            if indeg[v] == 0:
+                q.append(v)
+    return done &lt; n</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Compute in-degrees.</strong> Edges 1→2→3→1 form a loop. Only node 0 starts with indeg = 0.</li>
+<li><strong>Pop 0.</strong> Decrement indeg[1] from 2 to 1. No neighbor reached 0!</li>
+<li><strong>Queue empty early.</strong> done (1) &lt; n (4): nodes 1, 2, and 3 are stuck in a cycle! Return True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/kahns-algorithm">Kahn's Algorithm</a>. Next: <a href="/dsa-visual/p/shortest-path-ug-unit-weights">Shortest Path in UG with unit weights</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

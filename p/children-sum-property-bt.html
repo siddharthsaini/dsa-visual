@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Check for Children Sum Property Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Check for Children Sum Property, animated step by step with C++, Java and Python code. Return True if every non-leaf node’s value equals the sum of its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/children-sum-property-bt">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Check for Children Sum Property Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Check for Children Sum Property, animated step by step with C++, Java and Python code. Return True if every non-leaf node’s value equals the sum of its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/children-sum-property-bt">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Check for Children Sum Property","description":"Check for Children Sum Property, animated step by step with C++, Java and Python code. Return True if every non-leaf node’s value equals the sum of its…","url":"https://www.siddharthsaini.com/dsa-visual/p/children-sum-property-bt","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Check for Children Sum Property","item":"https://www.siddharthsaini.com/dsa-visual/p/children-sum-property-bt"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Check for Children Sum Property</h1>
+<p>Striver's A2Z · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(height)</p>
+<p>Return <code>True</code> if every non-leaf node’s value equals the sum of its existing children’s values.</p>
+<p>Example: <code>root = [10, 4, 6, 1, 3, 2, 4]</code></p>
+<h2>The easy way</h2>
+<ol><li>Leaves have no children to sum, so they automatically satisfy the rule.</li><li>Add whichever children exist; a missing child contributes 0.</li><li>Reject the whole tree immediately if any internal node disagrees with its child sum.</li></ol>
+<p><strong>Remember:</strong> Empty nodes and leaves always pass. For any internal node, sum its left and right child values (treating null as 0), confirm equality with <code>node.val</code>, and recurse on both subtrees.</p>
+<h2>C++ solution</h2>
+<pre><code>bool isChildrenSum(TreeNode* root) {
+    if (!root) return true;
+    if (!root-&gt;left &amp;&amp; !root-&gt;right) return true;
+    int total = 0;
+    if (root-&gt;left) total += root-&gt;left-&gt;val;
+    if (root-&gt;right) total += root-&gt;right-&gt;val;
+    if (root-&gt;val != total) return false;
+    return isChildrenSum(root-&gt;left) &amp;&amp; isChildrenSum(root-&gt;right);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public boolean isChildrenSum(TreeNode root) {
+    if (root == null) return true;
+    if (root.left == null &amp;&amp; root.right == null) return true;
+    int total = 0;
+    if (root.left != null) total += root.left.val;
+    if (root.right != null) total += root.right.val;
+    if (root.val != total) return false;
+    return isChildrenSum(root.left) &amp;&amp; isChildrenSum(root.right);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isChildrenSum(root):
+    if not root: return True
+    if not root.left and not root.right: return True
+    total = 0
+    if root.left: total += root.left.val
+    if root.right: total += root.right.val
+    if root.val != total: return False
+    return isChildrenSum(root.left) and isChildrenSum(root.right)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Check every internal node.</strong> Each node with children must equal <code>left + right</code>.</li>
+<li><strong>Check 10 == 4 + 6.</strong> Sum of direct children is 10; node value is 10.</li>
+<li><strong>Check 4 == 1 + 3.</strong> Sum of direct children is 4; node value is 4.</li>
+<li><strong>Leaf 1 passes.</strong> 1 has no children, so it satisfies the property.</li>
+<li><strong>Leaf 3 passes.</strong> 3 has no children, so it satisfies the property.</li>
+<li><strong>Check 6 == 2 + 4.</strong> Sum of direct children is 6; node value is 6.</li>
+<li><strong>Leaf 2 passes.</strong> 2 has no children, so it satisfies the property.</li>
+<li><strong>Leaf 4 passes.</strong> 4 has no children, so it satisfies the property.</li>
+<li><strong>Property holds.</strong> Every internal node equals the sum of its direct children → True.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/root-to-node-path-bt">Root to Node Path in Binary Tree</a>. Next: <a href="/dsa-visual/p/burn-binary-tree">Minimum time taken to BURN the Binary Tree from a Node</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

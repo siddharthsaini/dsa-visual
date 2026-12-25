@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Recursive Insertion Sort Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Recursive Insertion Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order using insertion sort where recursion…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/recursive-insertion-sort">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Recursive Insertion Sort Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Recursive Insertion Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order using insertion sort where recursion…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/recursive-insertion-sort">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Recursive Insertion Sort","description":"Recursive Insertion Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order using insertion sort where recursion…","url":"https://www.siddharthsaini.com/dsa-visual/p/recursive-insertion-sort","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Sorting","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Recursive Insertion Sort","item":"https://www.siddharthsaini.com/dsa-visual/p/recursive-insertion-sort"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Sorting</p>
+<h1>Recursive Insertion Sort</h1>
+<p>Striver's A2Z · Easy · Sorting · Time O(n²) · Space O(n) call stack</p>
+<p>Sort an array in ascending order using insertion sort where recursion advances the sorted prefix one element at a time.</p>
+<p>Example: <code>nums = [12, 11, 13, 5, 6]</code></p>
+<h2>The easy way</h2>
+<ol><li>Stop once index i steps past the end of the list.</li><li>Save item i as key and look at index i − 1.</li><li>Shift every bigger item on the left one space right.</li><li>Drop key into the open gap, then recurse on i + 1.</li></ol>
+<p><strong>Remember:</strong> Insert nums[i] into the already-sorted prefix nums[0..i-1] by shifting larger items right, then recursively call ins(i + 1) until i reaches the end.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; recInsertionSort(vector&lt;int&gt;&amp; nums) {
+    function&lt;void(int)&gt; ins = [&amp;](int i) {
+        if (i &gt;= (int)nums.size()) return;
+        int key = nums[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; nums[j] &gt; key) {
+            nums[j + 1] = nums[j];
+            j--;
+        }
+        nums[j + 1] = key;
+        ins(i + 1);
+    };
+    ins(1);
+    return nums;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int[] recInsertionSort(int[] nums) {
+        ins(nums, 1);
+        return nums;
+    }
+    void ins(int[] nums, int i) {
+        if (i &gt;= nums.length) return;
+        int key = nums[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; nums[j] &gt; key) {
+            nums[j + 1] = nums[j];
+            j--;
+        }
+        nums[j + 1] = key;
+        ins(nums, i + 1);
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def recInsertionSort(nums):
+    def ins(i):
+        if i &gt;= len(nums):
+            return
+        key = nums[i]
+        j = i - 1
+        while j &gt;= 0 and nums[j] &gt; key:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = key
+        ins(i + 1)
+    ins(1)
+    return nums</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with ins(1).</strong> Prefix [12] is sorted. Recursion inserts index 1, then 2, 3, 4.</li>
+<li><strong>ins(1): placed 11.</strong> Inserted 11 at index 0. Now recurse with ins(2).</li>
+<li><strong>ins(2): placed 13.</strong> Inserted 13 at index 2. Now recurse with ins(3).</li>
+<li><strong>ins(3): placed 5.</strong> Inserted 5 at index 0. Now recurse with ins(4).</li>
+<li><strong>ins(4): placed 6.</strong> Inserted 6 at index 1. Now recurse with ins(5).</li>
+<li><strong>Base case reached.</strong> i reached len(nums), so every element has been inserted.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/recursive-bubble-sort">Recursive Bubble Sort</a>. Next: <a href="/dsa-visual/p/quick-sort">Quick Sort</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

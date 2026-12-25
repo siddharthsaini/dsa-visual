@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Introduction to Binary Search Tree Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Introduction to Binary Search Tree, animated step by step with C++, Java and Python code. In a BST, every left descendant is strictly smaller and every…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/intro-to-bst">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Introduction to Binary Search Tree Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Introduction to Binary Search Tree, animated step by step with C++, Java and Python code. In a BST, every left descendant is strictly smaller and every…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/intro-to-bst">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Introduction to Binary Search Tree","description":"Introduction to Binary Search Tree, animated step by step with C++, Java and Python code. In a BST, every left descendant is strictly smaller and every…","url":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-bst","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Introduction to Binary Search Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-bst"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Introduction to Binary Search Tree</h1>
+<p>Striver's A2Z · Easy · Step 14 : Binary Search Trees [Concept and Problems] · Time O(n) · Space O(1)</p>
+<p>In a BST, every left descendant is strictly smaller and every right descendant is strictly larger. Given an inorder traversal array nums, return True if it can represent a valid BST.</p>
+<p>Example: <code>nums = [8, 14, 45, 64, 100]</code></p>
+<h2>The easy way</h2>
+<ol><li>Compare each element with the one right before it starting at index 1.</li><li>A valid BST inorder traversal has no drops and no duplicates (&lt;= fails).</li><li>If every pair strictly increases, the traversal matches a valid BST.</li></ol>
+<p><strong>Remember:</strong> Because a BST orders left &lt; node &lt; right, its inorder traversal is always strictly increasing. Simply verify nums[i] &gt; nums[i - 1] for every adjacent pair.</p>
+<h2>C++ solution</h2>
+<pre><code>bool isBSTTraversal(vector&lt;int&gt;&amp; nums) {
+    for (int i = 1; i &lt; (int)nums.size(); i++) {
+        if (nums[i] &lt;= nums[i - 1])
+            return false;
+    }
+    return true;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean isBSTTraversal(int[] nums) {
+    for (int i = 1; i &lt; nums.length; i++) {
+        if (nums[i] &lt;= nums[i - 1])
+            return false;
+    }
+    return true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def isBSTTraversal(nums):
+    for i in range(1, len(nums)):
+        if nums[i] &lt;= nums[i - 1]:
+            return False
+    return True</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>BST property.</strong> Every node satisfies left &lt; node &lt; right, so inorder visits keys in sorted order.</li>
+<li><strong>Check 8 &lt; 14.</strong> 14 &gt; 8, so the strictly increasing invariant holds.</li>
+<li><strong>Check 14 &lt; 45.</strong> 45 &gt; 14, so the strictly increasing invariant holds.</li>
+<li><strong>Check 45 &lt; 64.</strong> 64 &gt; 45, so the strictly increasing invariant holds.</li>
+<li><strong>Check 64 &lt; 100.</strong> 100 &gt; 64, so the strictly increasing invariant holds.</li>
+<li><strong>Valid BST traversal.</strong> All adjacent pairs strictly increase. Return True!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/m-coloring-problem">M Coloring Problem</a>. Next: <a href="/dsa-visual/p/find-min-max-in-bst">Find Min/Max in BST</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

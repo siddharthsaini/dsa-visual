@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find square root of a number in log n Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find square root of a number in log n, animated step by step with C++, Java and Python code. Given a non-negative integer n, return floor(sqrt(n)) using…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/square-root-of-a-number">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find square root of a number in log n Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find square root of a number in log n, animated step by step with C++, Java and Python code. Given a non-negative integer n, return floor(sqrt(n)) using…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/square-root-of-a-number">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find square root of a number in log n","description":"Find square root of a number in log n, animated step by step with C++, Java and Python code. Given a non-negative integer n, return floor(sqrt(n)) using…","url":"https://www.siddharthsaini.com/dsa-visual/p/square-root-of-a-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find square root of a number in log n","item":"https://www.siddharthsaini.com/dsa-visual/p/square-root-of-a-number"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Find square root of a number in log n</h1>
+<p>Striver's A2Z · Easy · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log n) · Space O(1)</p>
+<p>Given a non-negative integer n, return floor(sqrt(n)) using binary search without calling a built-in square root.</p>
+<p>Example: <code>n = 10</code></p>
+<h2>The easy way</h2>
+<ol><li>Search candidate roots from <code>0</code> to <code>n</code> inclusive so <code>n = 0</code> and <code>n = 1</code> work naturally.</li><li>Use <code>&lt;=</code> so perfect squares like <code>n = 36</code> accept <code>mid = 6</code>.</li><li>Record <code>ans = mid</code> every time <code>mid * mid &lt;= n</code> before pushing <code>lo</code> higher.</li><li>If <code>mid * mid &gt; n</code>, discard <code>mid</code> and everything above it.</li></ol>
+<p><strong>Remember:</strong> Binary search the integer answer space [0, n]. Whenever mid * mid &lt;= n, save mid as the best floor root and try a larger candidate.</p>
+<h2>C++ solution</h2>
+<pre><code>int floorSqrt(int n) {
+    long long lo = 0, hi = n, ans = 0;
+    while (lo &lt;= hi) {
+        long long mid = lo + (hi - lo) / 2;
+        if (mid * mid &lt;= n) {
+            ans = mid;
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return (int)ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int floorSqrt(int n) {
+    long lo = 0, hi = n, ans = 0;
+    while (lo &lt;= hi) {
+        long mid = lo + (hi - lo) / 2;
+        if (mid * mid &lt;= n) {
+            ans = mid;
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return (int)ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def floorSqrt(n):
+    lo, hi, ans = 0, n, 0
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        if mid * mid &lt;= n:
+            ans = mid
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Answer space 0..10.</strong> Binary search for the largest integer mid with mid * mid &lt;= 10.</li>
+<li><strong>5² = 25 &gt; 10.</strong> Too big. Drop 5..10 and set hi = 4.</li>
+<li><strong>2² = 4 &lt;= 10.</strong> Valid! Save ans = 2 and search right for a larger root.</li>
+<li><strong>3² = 9 &lt;= 10.</strong> Valid! Save ans = 3 and search right for a larger root.</li>
+<li><strong>4² = 16 &gt; 10.</strong> Too big. Drop 4..4 and set hi = 3.</li>
+<li><strong>floor(sqrt(10)) = 3.</strong> Search finished: 3² = 9 &lt;= 10 &lt; 16.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-array-rotation-count">Find out how many times has an array been rotated</a>. Next: <a href="/dsa-visual/p/nth-root-of-a-number">Find the Nth root of a number using binary search</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

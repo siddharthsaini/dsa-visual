@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find the row with maximum number of 1's Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find the row with maximum number of 1's, animated step by step with C++, Java and Python code. Given a binary matrix where each row is sorted (all 0s…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/row-with-max-1s">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find the row with maximum number of 1's Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find the row with maximum number of 1's, animated step by step with C++, Java and Python code. Given a binary matrix where each row is sorted (all 0s…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/row-with-max-1s">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the row with maximum number of 1's","description":"Find the row with maximum number of 1's, animated step by step with C++, Java and Python code. Given a binary matrix where each row is sorted (all 0s…","url":"https://www.siddharthsaini.com/dsa-visual/p/row-with-max-1s","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find the row with maximum number of 1's","item":"https://www.siddharthsaini.com/dsa-visual/p/row-with-max-1s"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Find the row with maximum number of 1's</h1>
+<p>Striver's A2Z · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(n log m) · Space O(1)</p>
+<p>Given a binary matrix where each row is sorted (all 0s followed by all 1s), return the index of the row with the most 1s, breaking ties by smallest row index. Return -1 if no row has a 1.</p>
+<p>Example: <code>mat = [[0, 0, 1, 1], [0, 1, 1, 1], [0, 0, 0, 0], [0, 0, 0, 1]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Start <code>best = 0</code> and <code>idx = -1</code> so an all-zero matrix correctly returns <code>-1</code>.</li><li>Binary search the earliest column holding a <code>1</code> in row <code>r</code>.</li><li>Because every cell from <code>lo</code> to <code>m - 1</code> is <code>1</code>, the row has <code>m - lo</code> ones.</li><li>Use strict <code>&gt;</code> so ties keep the smallest row index and zero-one rows do not overwrite <code>idx = -1</code>.</li></ol>
+<p><strong>Remember:</strong> For each sorted row, binary search the first 1 (lower bound of 1). The count of 1s is <code>m - firstOne</code>; track the best row index with strict <code>&gt;</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>int rowWithMax1s(vector&lt;vector&lt;int&gt;&gt;&amp; mat) {
+    int n = (int)mat.size(), m = (int)mat[0].size();
+    int best = 0, idx = -1;
+    for (int r = 0; r &lt; n; r++) {
+        int lo = 0, hi = m;
+        while (lo &lt; hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (mat[r][mid] == 1)
+                hi = mid;
+            else
+                lo = mid + 1;
+        }
+        int ones = m - lo;
+        if (ones &gt; best) {
+            best = ones;
+            idx = r;
+        }
+    }
+    return idx;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int rowWithMax1s(int[][] mat) {
+    int n = mat.length, m = mat[0].length;
+    int best = 0, idx = -1;
+    for (int r = 0; r &lt; n; r++) {
+        int lo = 0, hi = m;
+        while (lo &lt; hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (mat[r][mid] == 1)
+                hi = mid;
+            else
+                lo = mid + 1;
+        }
+        int ones = m - lo;
+        if (ones &gt; best) {
+            best = ones;
+            idx = r;
+        }
+    }
+    return idx;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def rowWithMax1s(mat):
+    n, m = len(mat), len(mat[0])
+    best, idx = 0, -1
+    for r in range(n):
+        lo, hi = 0, m
+        while lo &lt; hi:
+            mid = (lo + hi) // 2
+            if mat[r][mid] == 1:
+                hi = mid
+            else:
+                lo = mid + 1
+        ones = m - lo
+        if ones &gt; best:
+            best, idx = ones, r
+    return idx</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Sorted binary rows.</strong> Find the first 1 in each row using binary search, then count m - firstOne.</li>
+<li><strong>Row 0: 2 ones.</strong> First 1 at col 2. New best: row 0 with 2 ones.</li>
+<li><strong>Row 1: 3 ones.</strong> First 1 at col 1. New best: row 1 with 3 ones.</li>
+<li><strong>Row 2: 0 ones.</strong> First 1 at col 4. Does not beat best = 3.</li>
+<li><strong>Row 3: 1 ones.</strong> First 1 at col 3. Does not beat best = 3.</li>
+<li><strong>Answer: row 1.</strong> Row 1 holds the maximum (3) ones.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/kth-element-of-two-sorted-arrays">Kth element of 2 sorted arrays</a>. Next: <a href="/dsa-visual/p/matrix-median">Matrix Median</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

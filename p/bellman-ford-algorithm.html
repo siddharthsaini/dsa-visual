@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Bellman Ford Algorithm Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Bellman Ford Algorithm, animated step by step with C++, Java and Python code. Given a directed graph with n nodes, weighted edges [u, v, w] (which may be…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/bellman-ford-algorithm">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Bellman Ford Algorithm Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Bellman Ford Algorithm, animated step by step with C++, Java and Python code. Given a directed graph with n nodes, weighted edges [u, v, w] (which may be…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/bellman-ford-algorithm">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Bellman Ford Algorithm","description":"Bellman Ford Algorithm, animated step by step with C++, Java and Python code. Given a directed graph with n nodes, weighted edges [u, v, w] (which may be…","url":"https://www.siddharthsaini.com/dsa-visual/p/bellman-ford-algorithm","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Bellman Ford Algorithm","item":"https://www.siddharthsaini.com/dsa-visual/p/bellman-ford-algorithm"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Bellman Ford Algorithm</h1>
+<p>Striver's A2Z · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(VE) · Space O(V)</p>
+<p>Given a directed graph with n nodes, weighted edges [u, v, w] (which may be negative), and a source src, find shortest distances from src to all nodes, or return [-1] if a reachable negative cycle exists.</p>
+<p>Example: <code>n = 4, edges = [[1, 3, 2], [2, 1, -3], [0, 2, 5], [0, 1, 4], [2, 3, 4]], src = 0</code></p>
+<h2>The easy way</h2>
+<ol><li>Repeat edge relaxation n − 1 times because any shortest path without cycles has at most n − 1 edges.</li><li>Only relax from reachable nodes (dist[u] != ∞) to avoid bogus arithmetic on unreachable vertices.</li><li>One extra pass checks for negative cycles: if any distance still shrinks, return [-1].</li></ol>
+<p><strong>Remember:</strong> A simple shortest path uses at most n − 1 edges, so relax every edge n − 1 times. If any edge can still relax on an extra pass, a reachable negative-weight cycle exists.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; bellmanFord(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges, int src) {
+    const int INF = 1e9;
+    vector&lt;int&gt; dist(n, INF);
+    dist[src] = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (auto&amp; e : edges) {
+            int u = e[0], v = e[1], w = e[2];
+            if (dist[u] != INF &amp;&amp; dist[u] + w &lt; dist[v])
+                dist[v] = dist[u] + w;
+        }
+    }
+    for (auto&amp; e : edges) {
+        int u = e[0], v = e[1], w = e[2];
+        if (dist[u] != INF &amp;&amp; dist[u] + w &lt; dist[v])
+            return {-1};
+    }
+    return dist;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int[] bellmanFord(int n, int[][] edges, int src) {
+    int[] dist = new int[n];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int[] e : edges) {
+            int u = e[0], v = e[1], w = e[2];
+            if (dist[u] != Integer.MAX_VALUE &amp;&amp; dist[u] + w &lt; dist[v])
+                dist[v] = dist[u] + w;
+        }
+    }
+    for (int[] e : edges) {
+        int u = e[0], v = e[1], w = e[2];
+        if (dist[u] != Integer.MAX_VALUE &amp;&amp; dist[u] + w &lt; dist[v])
+            return new int[]{-1};
+    }
+    return dist;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def bellmanFord(n, edges, src):
+    dist = [inf] * n
+    dist[src] = 0
+    for _ in range(n - 1):
+        for u, v, w in edges:
+            if dist[u] != inf and dist[u] + w &lt; dist[v]:
+                dist[v] = dist[u] + w
+    for u, v, w in edges:
+        if dist[u] != inf and dist[u] + w &lt; dist[v]:
+            return [-1]
+    return dist</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initialize distances.</strong> dist[0] = 0 and all other nodes are ∞. Edge 2→1 has a negative weight (−3).</li>
+<li><strong>Pass 1 of 3.</strong> Relaxed edges: 0→2: 5, 0→1: 4, 2→3: 9.</li>
+<li><strong>Pass 2 of 3.</strong> Relaxed edges: 1→3: 6, 2→1: 2.</li>
+<li><strong>Pass 3 of 3.</strong> Relaxed edges: 1→3: 4.</li>
+<li><strong>Negative cycle check.</strong> Extra pass finds no edge with dist[u] + w &lt; dist[v]. No negative cycle! Return [0, 2, 5, 4].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/minimum-multiplications-to-reach-end">Minimum Multiplications to Reach End</a>. Next: <a href="/dsa-visual/p/floyd-warshall-algorithm">Floyd Warshall Algorithm</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Remove duplicates from sorted DLL Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Remove duplicates from sorted DLL, animated step by step with C++, Java and Python code. Given a sorted doubly linked list, remove duplicate nodes in-place…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/remove-duplicates-from-sorted-dll">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Remove duplicates from sorted DLL Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Remove duplicates from sorted DLL, animated step by step with C++, Java and Python code. Given a sorted doubly linked list, remove duplicate nodes in-place…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/remove-duplicates-from-sorted-dll">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Remove duplicates from sorted DLL","description":"Remove duplicates from sorted DLL, animated step by step with C++, Java and Python code. Given a sorted doubly linked list, remove duplicate nodes in-place…","url":"https://www.siddharthsaini.com/dsa-visual/p/remove-duplicates-from-sorted-dll","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Remove duplicates from sorted DLL","item":"https://www.siddharthsaini.com/dsa-visual/p/remove-duplicates-from-sorted-dll"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Remove duplicates from sorted DLL</h1>
+<p>Striver's A2Z · Easy · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(1)</p>
+<p>Given a sorted doubly linked list, remove duplicate nodes in-place so each value appears once, keeping both prev and next links valid.</p>
+<p>Example: <code>head = 1 ⇄ 1 ⇄ 1 ⇄ 2 ⇄ 3 ⇄ 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Check both cur and cur.next because we compare adjacent nodes.</li><li>When adjacent values match, skip cur.next by jumping straight to cur.next.next.</li><li>Fix nxt.prev back to cur so backward traversal skips the removed duplicate too.</li></ol>
+<p><strong>Remember:</strong> Whenever cur.val matches cur.next.val, bypass cur.next and re-link nxt.prev back to cur without advancing cur (in case more duplicates follow).</p>
+<h2>C++ solution</h2>
+<pre><code>Node* removeDuplicates(Node* head) {
+    Node* cur = head;
+    while (cur != nullptr &amp;&amp; cur-&gt;next != nullptr) {
+        if (cur-&gt;val == cur-&gt;next-&gt;val) {
+            Node* nxt = cur-&gt;next-&gt;next;
+            cur-&gt;next = nxt;
+            if (nxt != nullptr)
+                nxt-&gt;prev = cur;
+        } else {
+            cur = cur-&gt;next;
+        }
+    }
+    return head;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public Node removeDuplicates(Node head) {
+    Node cur = head;
+    while (cur != null &amp;&amp; cur.next != null) {
+        if (cur.val == cur.next.val) {
+            Node nxt = cur.next.next;
+            cur.next = nxt;
+            if (nxt != null)
+                nxt.prev = cur;
+        } else {
+            cur = cur.next;
+        }
+    }
+    return head;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def removeDuplicates(head):
+    cur = head
+    while cur and cur.next:
+        if cur.val == cur.next.val:
+            nxt = cur.next.next
+            cur.next = nxt
+            if nxt:
+                nxt.prev = cur
+        else:
+            cur = cur.next
+    return head</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at head.</strong> Walk sorted DLL and skip every duplicate next node.</li>
+<li><strong>Skip duplicate 1.</strong> <code>1 == 1</code>: bypass index 1 and rewire <code>prev</code>. Stay on <code>cur</code>.</li>
+<li><strong>Skip duplicate 1.</strong> <code>1 == 1</code>: bypass index 2 and rewire <code>prev</code>. Stay on <code>cur</code>.</li>
+<li><strong>Keep 2.</strong> <code>1 ≠ 2</code>: advance <code>cur</code> to node <code>2</code>.</li>
+<li><strong>Keep 3.</strong> <code>2 ≠ 3</code>: advance <code>cur</code> to node <code>3</code>.</li>
+<li><strong>Skip duplicate 3.</strong> <code>3 == 3</code>: bypass index 5 and rewire <code>prev</code>. Stay on <code>cur</code>.</li>
+<li><strong>Duplicates removed.</strong> Resulting DLL is <code>1 ⇄ 2 ⇄ 3</code> in both directions.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-pairs-with-given-sum-in-dll">Find pairs with given sum in DLL</a>. Next: <a href="/dsa-visual/p/flattening-of-ll">Flattening of LL</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

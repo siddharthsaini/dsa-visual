@@ -63,7 +63,7 @@ function draw() {
   const tools = `<div class="bsay ${done ? 'ok' : g.say ? g.say.kind : ''}" role="status">${done
     ? `<b>✓ You built it.</b> ${note} ${g.misses ? `${g.misses} wrong ${g.misses === 1 ? 'try' : 'tries'} on the way. Do it again and aim for none.` : 'Not one wrong try.'}`
     : g.say ? g.say.html : g.hint ? `<b>Hint.</b> ${fmt(b.lines[g.k][1])}` : g.k ? `<b>Good.</b> ${note}` : '<b>Your turn.</b> Which line comes first? Two of these do not belong.'}</div>
-        ${done ? `<div class="bend"><a class="btn primary" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Now write it on LeetCode ↗</a><button type="button" class="btn ghost" id="bAgain">Build it again</button></div>`
+        ${done ? `<div class="bend"><a class="btn primary" href="${p.nonLc && p.url ? esc(p.url) : `https://leetcode.com/problems/${p.slug}/`}" target="_blank" rel="noopener">${p.nonLc ? 'Practice / Read more ↗' : 'Now write it on LeetCode ↗'}</a><button type="button" class="btn ghost" id="bAgain">Build it again</button></div>`
     : `<div class="tray">${left.map((id) => `<button type="button" data-id="${id}">${esc(textOf(id, src))}</button>`).join('')}</div>
         <button type="button" class="skip" id="bHint">${g.hint ? 'Put the line in for me' : 'Give me a hint'}</button>`}`;
   app.innerHTML = `

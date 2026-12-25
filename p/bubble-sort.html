@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Bubble Sort Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Bubble Sort, animated step by step with C++, Java and Python code. Sort an array of numbers in ascending order by repeatedly swapping adjacent out-of-order…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/bubble-sort">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Bubble Sort Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Bubble Sort, animated step by step with C++, Java and Python code. Sort an array of numbers in ascending order by repeatedly swapping adjacent out-of-order…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/bubble-sort">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Bubble Sort","description":"Bubble Sort, animated step by step with C++, Java and Python code. Sort an array of numbers in ascending order by repeatedly swapping adjacent out-of-order…","url":"https://www.siddharthsaini.com/dsa-visual/p/bubble-sort","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Sorting","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Bubble Sort","item":"https://www.siddharthsaini.com/dsa-visual/p/bubble-sort"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Sorting</p>
+<h1>Bubble Sort</h1>
+<p>Striver's A2Z · Easy · Sorting · Time O(n²) · Space O(1)</p>
+<p>Sort an array of numbers in ascending order by repeatedly swapping adjacent out-of-order pairs.</p>
+<p>Example: <code>nums = [5, 1, 4, 2, 8]</code></p>
+<h2>The easy way</h2>
+<ol><li>Make n − 1 passes across the list.</li><li>On each pass, stop one step earlier because the biggest values are already locked at the end.</li><li>Compare neighbours. If the left one is bigger, swap them so bigger values bubble right.</li></ol>
+<p><strong>Remember:</strong> Each pass walks adjacent pairs left to right and swaps any pair where the left value is bigger. After pass i, the i-th largest value has bubbled to the end.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; bubbleSort(vector&lt;int&gt;&amp; nums) {
+    int n = nums.size();
+    for (int i = 0; i &lt; n - 1; i++) {
+        for (int j = 0; j &lt; n - 1 - i; j++) {
+            if (nums[j] &gt; nums[j + 1]) {
+                swap(nums[j], nums[j + 1]);
+            }
+        }
+    }
+    return nums;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int[] bubbleSort(int[] nums) {
+        int n = nums.length;
+        for (int i = 0; i &lt; n - 1; i++) {
+            for (int j = 0; j &lt; n - 1 - i; j++) {
+                if (nums[j] &gt; nums[j + 1]) {
+                    int tmp = nums[j]; nums[j] = nums[j + 1]; nums[j + 1] = tmp;
+                }
+            }
+        }
+        return nums;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def bubbleSort(nums):
+    n = len(nums)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if nums[j] &gt; nums[j + 1]:
+                nums[j], nums[j + 1] = nums[j + 1], nums[j]
+    return nums</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Unsorted bars.</strong> Adjacent pairs are compared from left to right. The biggest bar bubbles to the end on every pass.</li>
+<li><strong>Swap (5, 1).</strong> Pass 0: 5 &gt; 1, so swap them to push 5 rightward.</li>
+<li><strong>Swap (5, 4).</strong> Pass 0: 5 &gt; 4, so swap them to push 5 rightward.</li>
+<li><strong>Swap (5, 2).</strong> Pass 0: 5 &gt; 2, so swap them to push 5 rightward.</li>
+<li><strong>End of pass 0.</strong> Index 4 now holds 8 in its final spot.</li>
+<li><strong>Swap (4, 2).</strong> Pass 1: 4 &gt; 2, so swap them to push 4 rightward.</li>
+<li><strong>End of pass 1.</strong> Index 3 now holds 5 in its final spot.</li>
+<li><strong>End of pass 2.</strong> Index 2 now holds 4 in its final spot.</li>
+<li><strong>End of pass 3.</strong> Index 1 now holds 2 in its final spot.</li>
+<li><strong>Sorted.</strong> All bars are in ascending order.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/selection-sort">Selection Sort</a>. Next: <a href="/dsa-visual/p/insertion-sort">Insertion Sort</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

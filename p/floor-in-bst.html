@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Floor in a Binary Search Tree Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Floor in a Binary Search Tree, animated step by step with C++, Java and Python code. Given a BST and a target key, return the largest value in the tree that…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/floor-in-bst">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Floor in a Binary Search Tree Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Floor in a Binary Search Tree, animated step by step with C++, Java and Python code. Given a BST and a target key, return the largest value in the tree that…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/floor-in-bst">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Floor in a Binary Search Tree","description":"Floor in a Binary Search Tree, animated step by step with C++, Java and Python code. Given a BST and a target key, return the largest value in the tree that…","url":"https://www.siddharthsaini.com/dsa-visual/p/floor-in-bst","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Floor in a Binary Search Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/floor-in-bst"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Floor in a Binary Search Tree</h1>
+<p>Striver's A2Z · Medium · Step 14 : Binary Search Trees [Concept and Problems] · Time O(height) · Space O(1)</p>
+<p>Given a BST and a target key, return the largest value in the tree that is &lt;= key (or -1 if no such value exists).</p>
+<p>Example: <code>root = [8, 4, 12, 2, 6, 10, 14], key = 7</code></p>
+<h2>The easy way</h2>
+<ol><li>An exact match is always its own floor, so return immediately.</li><li>If cur.val &lt; key, save it as our best floor so far and step right for a closer larger value.</li><li>If cur.val &gt; key, it is too large, so step left.</li></ol>
+<p><strong>Remember:</strong> Mirror of ceil: walk down the BST saving any node with cur.val &lt; key as our best floor candidate, then step right to look for a larger value still &lt;= key.</p>
+<h2>C++ solution</h2>
+<pre><code>int findFloor(TreeNode* root, int key) {
+    int floor = -1;
+    TreeNode* cur = root;
+    while (cur) {
+        if (cur-&gt;val == key)
+            return cur-&gt;val;
+        if (cur-&gt;val &lt; key) {
+            floor = cur-&gt;val;
+            cur = cur-&gt;right;
+        } else {
+            cur = cur-&gt;left;
+        }
+    }
+    return floor;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int findFloor(TreeNode root, int key) {
+    int floor = -1;
+    TreeNode cur = root;
+    while (cur != null) {
+        if (cur.val == key)
+            return cur.val;
+        if (cur.val &lt; key) {
+            floor = cur.val;
+            cur = cur.right;
+        } else {
+            cur = cur.left;
+        }
+    }
+    return floor;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findFloor(root, key):
+    floor = -1
+    cur = root
+    while cur:
+        if cur.val == key:
+            return cur.val
+        if cur.val &lt; key:
+            floor = cur.val
+            cur = cur.right
+        else:
+            cur = cur.left
+    return floor</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at root 8.</strong> Find the largest value &lt;= 7. floor starts at -1.</li>
+<li><strong>8 &gt; 7: go left.</strong> 8 is too large for a floor. Discard the right subtree and go to 4.</li>
+<li><strong>4 &lt; 7: save floor = 4, go right.</strong> 4 &lt;= 7, so record floor = 4 and check 4.right (node 6) for a closer value.</li>
+<li><strong>6 &lt; 7: save floor = 6, go right.</strong> 6 is even closer to 7! Update floor = 6. 6.right is empty.</li>
+<li><strong>Return floor = 6.</strong> Loop ends and returns 6 — the largest key &lt;= 7.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/ceil-in-bst">Ceil in a Binary Search Tree</a>. Next: <a href="/dsa-visual/p/largest-bst-in-binary-tree">Largest BST in Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

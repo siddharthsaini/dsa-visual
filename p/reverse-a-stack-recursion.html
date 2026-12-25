@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Reverse a stack using recursion Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Reverse a stack using recursion, animated step by step with C++, Java and Python code. Reverse a stack in place using only recursion and stack operations…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/reverse-a-stack-recursion">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Reverse a stack using recursion Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Reverse a stack using recursion, animated step by step with C++, Java and Python code. Reverse a stack in place using only recursion and stack operations…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/reverse-a-stack-recursion">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Reverse a stack using recursion","description":"Reverse a stack using recursion, animated step by step with C++, Java and Python code. Reverse a stack in place using only recursion and stack operations…","url":"https://www.siddharthsaini.com/dsa-visual/p/reverse-a-stack-recursion","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Reverse a stack using recursion","item":"https://www.siddharthsaini.com/dsa-visual/p/reverse-a-stack-recursion"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Reverse a stack using recursion</h1>
+<p>Striver's A2Z · Medium · Step 7 : Recursion [PatternWise] · Time O(n^2) · Space O(n)</p>
+<p>Reverse a stack in place using only recursion and stack operations (no extra array or stack).</p>
+<p>Example: <code>stack = [1, 2, 3, 4] (top on right)</code></p>
+<h2>The easy way</h2>
+<ol><li>insertBottom(x) empties the stack recursively, pushes x when empty, then restores every top.</li><li>Pop val and reverse the remaining smaller stack first.</li><li>Slip val under the reversed stack by calling insertBottom(val).</li></ol>
+<p><strong>Remember:</strong> Pop the top element, recursively reverse the rest, then insert the popped element at the very bottom of the stack using another recursive helper.</p>
+<h2>C++ solution</h2>
+<pre><code>void insertBottom(vector&lt;int&gt;&amp; st, int x) {
+    if (st.empty()) {
+        st.push_back(x);
+        return;
+    }
+    int top = st.back(); st.pop_back();
+    insertBottom(st, x);
+    st.push_back(top);
+}
+vector&lt;int&gt; reverseStack(vector&lt;int&gt;&amp; st) {
+    if (st.size() &lt;= 1)
+        return st;
+    int val = st.back(); st.pop_back();
+    reverseStack(st);
+    insertBottom(st, val);
+    return st;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>void insertBottom(Deque&lt;Integer&gt; stack, int x) {
+    if (stack.isEmpty()) {
+        stack.push(x);
+        return;
+    }
+    int top = stack.pop();
+    insertBottom(stack, x);
+    stack.push(top);
+}
+Deque&lt;Integer&gt; reverseStack(Deque&lt;Integer&gt; stack) {
+    if (stack.size() &lt;= 1)
+        return stack;
+    int val = stack.pop();
+    reverseStack(stack);
+    insertBottom(stack, val);
+    return stack;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def reverseStack(stack):
+    def insertBottom(x):
+        if not stack:
+            stack.append(x)
+            return
+        top = stack.pop()
+        insertBottom(x)
+        stack.append(top)
+    if len(stack) &lt;= 1:
+        return stack
+    val = stack.pop()
+    reverseStack(stack)
+    insertBottom(val)
+    return stack</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Reverse [1, 2, 3, 4] so 1 moves to the top and 4 moves to the bottom.</li>
+<li><strong>Pop down to base case.</strong> reverseStack pops 4, 3, and 2 until only [1] remains.</li>
+<li><strong>insertBottom(2) on [1].</strong> Pop 1, push 2 into the empty stack, then restore 1 on top.</li>
+<li><strong>insertBottom(3) on [2, 1].</strong> Pop 1 and 2, push 3 to the bottom, then restore 2 and 1.</li>
+<li><strong>insertBottom(4) on [3, 2, 1].</strong> Pop 1, 2, and 3, push 4 to the bottom, then restore 3, 2, 1.</li>
+<li><strong>Reversed stack.</strong> Done! The stack is fully reversed in place: [4, 3, 2, 1].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/sort-a-stack-recursion">Sort a stack using recursion</a>. Next: <a href="/dsa-visual/p/generate-all-binary-strings">Generate all binary strings</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

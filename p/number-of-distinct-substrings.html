@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Number of Distinct Substrings in a String Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Number of Distinct Substrings in a String, animated step by step with C++, Java and Python code. Count the total number of distinct substrings of a string s…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-substrings">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Number of Distinct Substrings in a String Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Number of Distinct Substrings in a String, animated step by step with C++, Java and Python code. Count the total number of distinct substrings of a string s…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-substrings">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Number of Distinct Substrings in a String","description":"Number of Distinct Substrings in a String, animated step by step with C++, Java and Python code. Count the total number of distinct substrings of a string s…","url":"https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-substrings","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Trie","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Number of Distinct Substrings in a String","item":"https://www.siddharthsaini.com/dsa-visual/p/number-of-distinct-substrings"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Trie</p>
+<h1>Number of Distinct Substrings in a String</h1>
+<p>Striver's A2Z · Medium · Trie · Time O(n²) · Space O(n²)</p>
+<p>Count the total number of distinct substrings of a string s (including the empty substring).</p>
+<p>Example: <code>s = &quot;abab&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Start with an empty trie root and count = 0.</li><li>For each starting index i, start walking from the root again.</li><li>Extend character by character. Every time you create a new node, add 1 to count.</li><li>Return count + 1 to include the empty substring.</li></ol>
+<p><strong>Remember:</strong> Every substring is a prefix of some suffix. Insert every suffix s[i..] into a trie: each brand-new node corresponds to one distinct non-empty substring. Add 1 for the empty string.</p>
+<h2>C++ solution</h2>
+<pre><code>int countDistinctSubstrings(string s) {
+    struct Node { unordered_map&lt;char, Node*&gt; kids; };
+    Node* root = new Node();
+    int count = 0;
+    for (int i = 0; i &lt; (int)s.size(); i++) {
+        Node* node = root;
+        for (int j = i; j &lt; (int)s.size(); j++) {
+            char ch = s[j];
+            if (!node-&gt;kids.count(ch)) {
+                node-&gt;kids[ch] = new Node();
+                count++;
+            }
+            node = node-&gt;kids[ch];
+        }
+    }
+    return count + 1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    static class Node {
+        Node[] kids = new Node[26];
+    }
+    public int countDistinctSubstrings(String s) {
+        Node root = new Node();
+        int count = 0;
+        for (int i = 0; i &lt; s.length(); i++) {
+            Node node = root;
+            for (int j = i; j &lt; s.length(); j++) {
+                int k = s.charAt(j) - 'a';
+                if (node.kids[k] == null) {
+                    node.kids[k] = new Node();
+                    count++;
+                }
+                node = node.kids[k];
+            }
+        }
+        return count + 1;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countDistinctSubstrings(s):
+    root = {}
+    count = 0
+    for i in range(len(s)):
+        node = root
+        for j in range(i, len(s)):
+            ch = s[j]
+            if ch not in node:
+                node[ch] = {}
+                count += 1
+            node = node[ch]
+    return count + 1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty trie.</strong> Each new node we create counts one distinct substring. The root itself stands for &quot;&quot;.</li>
+<li><strong>Suffix &quot;abab&quot;.</strong> Added 4 new nodes (green). Reused duplicates stay blue.</li>
+<li><strong>Suffix &quot;bab&quot;.</strong> Added 3 new nodes (green). Reused duplicates stay blue.</li>
+<li><strong>Suffix &quot;ab&quot;.</strong> All letters of &quot;ab&quot; already existed in the trie — 0 new nodes!</li>
+<li><strong>Suffix &quot;b&quot;.</strong> All letters of &quot;b&quot; already existed in the trie — 0 new nodes!</li>
+<li><strong>Distinct substrings = 8.</strong> 7 non-empty nodes + 1 empty substring &quot;&quot; = 8.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/longest-string-with-all-prefixes">Longest String with All Prefixes</a>. Next: <a href="/dsa-visual/p/count-palindromic-subsequences">Count palindromic subsequence in given string</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

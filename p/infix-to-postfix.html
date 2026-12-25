@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Infix to Postfix Conversion using Stack Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Infix to Postfix Conversion using Stack, animated step by step with C++, Java and Python code. Convert an infix expression s (operands, +, -, *, /, ^, and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/infix-to-postfix">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Infix to Postfix Conversion using Stack Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Infix to Postfix Conversion using Stack, animated step by step with C++, Java and Python code. Convert an infix expression s (operands, +, -, *, /, ^, and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/infix-to-postfix">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Infix to Postfix Conversion using Stack","description":"Infix to Postfix Conversion using Stack, animated step by step with C++, Java and Python code. Convert an infix expression s (operands, +, -, *, /, ^, and…","url":"https://www.siddharthsaini.com/dsa-visual/p/infix-to-postfix","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Infix to Postfix Conversion using Stack","item":"https://www.siddharthsaini.com/dsa-visual/p/infix-to-postfix"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Infix to Postfix Conversion using Stack</h1>
+<p>Striver's A2Z · Medium · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(n)</p>
+<p>Convert an infix expression <code>s</code> (operands, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, and parentheses) into postfix (Reverse Polish) notation.</p>
+<p>Example: <code>s = &quot;a+b*(c^d-e)&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Operands keep their exact relative order, so append them directly to <code>out</code>.</li><li>Parentheses open a temporary wall on the stack; <code>)</code> flushes operators back to <code>(</code> and discards the <code>(</code>.</li><li>Before pushing an operator, pop any stacked operator that binds tighter (or ties if the new op is left-associative).</li><li>At the end of the string, flush whatever operators remain on the stack.</li></ol>
+<p><strong>Remember:</strong> Send operands straight to output. Use a stack for operators: on <code>)</code>, pop until <code>(</code>. On an operator, pop higher-precedence operators (and equal-precedence left-associative ones; keep <code>^</code> right-associative).</p>
+<h2>C++ solution</h2>
+<pre><code>string infixToPostfix(string s) {
+    auto prec = [](char c) {
+        if (c == '^') return 3;
+        if (c == '*' || c == '/') return 2;
+        if (c == '+' || c == '-') return 1;
+        return 0;
+    };
+    stack&lt;char&gt; st;
+    string out;
+    for (char c : s) {
+        if (isalnum(c)) {
+            out.push_back(c);
+        } else if (c == '(') {
+            st.push(c);
+        } else if (c == ')') {
+            while (!st.empty() &amp;&amp; st.top() != '(') {
+                out.push_back(st.top()); st.pop();
+            }
+            st.pop();
+        } else {
+            while (!st.empty() &amp;&amp; st.top() != '(' &amp;&amp; (prec(st.top()) &gt; prec(c) || (prec(st.top()) == prec(c) &amp;&amp; c != '^'))) {
+                out.push_back(st.top()); st.pop();
+            }
+            st.push(c);
+        }
+    }
+    while (!st.empty()) {
+        out.push_back(st.top()); st.pop();
+    }
+    return out;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>String infixToPostfix(String s) {
+    Map&lt;Character, Integer&gt; prec = Map.of('^', 3, '*', 2, '/', 2, '+', 1, '-', 1);
+    Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+    StringBuilder out = new StringBuilder();
+    for (char c : s.toCharArray()) {
+        if (Character.isLetterOrDigit(c)) {
+            out.append(c);
+        } else if (c == '(') {
+            st.push(c);
+        } else if (c == ')') {
+            while (!st.isEmpty() &amp;&amp; st.peek() != '(')
+                out.append(st.pop());
+            st.pop();
+        } else {
+            while (!st.isEmpty() &amp;&amp; st.peek() != '(' &amp;&amp; (prec.getOrDefault(st.peek(), 0) &gt; prec.getOrDefault(c, 0) || (prec.getOrDefault(st.peek(), 0) == prec.getOrDefault(c, 0) &amp;&amp; c != '^')))
+                out.append(st.pop());
+            st.push(c);
+        }
+    }
+    while (!st.isEmpty())
+        out.append(st.pop());
+    return out.toString();
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def infixToPostfix(s):
+    prec = {&quot;^&quot;: 3, &quot;*&quot;: 2, &quot;/&quot;: 2, &quot;+&quot;: 1, &quot;-&quot;: 1}
+    st = []
+    out = []
+    for c in s:
+        if c.isalnum():
+            out.append(c)
+        elif c == &quot;(&quot;:
+            st.append(c)
+        elif c == &quot;)&quot;:
+            while st and st[-1] != &quot;(&quot;:
+                out.append(st.pop())
+            st.pop()
+        else:
+            while st and st[-1] != &quot;(&quot; and (prec.get(st[-1], 0) &gt; prec.get(c, 0) or (prec.get(st[-1], 0) == prec.get(c, 0) and c != &quot;^&quot;)):
+                out.append(st.pop())
+            st.append(c)
+    while st:
+        out.append(st.pop())
+    return &quot;&quot;.join(out)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start: infix tokens.</strong> Scan left to right. Operands go to out; operators wait on st.</li>
+<li><strong>Read 'a' (operand).</strong> Append 'a' straight to out.</li>
+<li><strong>Read '+' (operator).</strong> Push '+' onto the operator stack.</li>
+<li><strong>Read 'b' (operand).</strong> Append 'b' straight to out.</li>
+<li><strong>Read '*' (operator).</strong> Push '*' onto the operator stack.</li>
+<li><strong>Read '('.</strong> Push &quot;(&quot; as a precedence boundary on the stack.</li>
+<li><strong>Read 'c' (operand).</strong> Append 'c' straight to out.</li>
+<li><strong>Read '^' (operator).</strong> Push '^' onto the operator stack.</li>
+<li><strong>Read 'd' (operand).</strong> Append 'd' straight to out.</li>
+<li><strong>Read '-' (operator).</strong> Pop [^] (higher/equal precedence), then push '-'.</li>
+<li><strong>Read 'e' (operand).</strong> Append 'e' straight to out.</li>
+<li><strong>Read ')'.</strong> Pop [-] to out, then discard '('.</li>
+<li><strong>Flush remaining stack.</strong> Pop [*, +] to finish: &quot;abcd^e-*+&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/implement-queue-using-linked-list">Implement queue using Linkedlist</a>. Next: <a href="/dsa-visual/p/prefix-to-infix">Prefix to Infix Conversion</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

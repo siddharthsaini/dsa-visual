@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Longest String with All Prefixes Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Longest String with All Prefixes, animated step by step with C++, Java and Python code. Return the longest word in words such that every non-empty prefix of…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/longest-string-with-all-prefixes">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Longest String with All Prefixes Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Longest String with All Prefixes, animated step by step with C++, Java and Python code. Return the longest word in words such that every non-empty prefix of…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/longest-string-with-all-prefixes">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Longest String with All Prefixes","description":"Longest String with All Prefixes, animated step by step with C++, Java and Python code. Return the longest word in words such that every non-empty prefix of…","url":"https://www.siddharthsaini.com/dsa-visual/p/longest-string-with-all-prefixes","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Trie","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Longest String with All Prefixes","item":"https://www.siddharthsaini.com/dsa-visual/p/longest-string-with-all-prefixes"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Trie</p>
+<h1>Longest String with All Prefixes</h1>
+<p>Striver's A2Z · Hard · Trie · Time O(total characters) · Space O(total characters)</p>
+<p>Return the longest word in words such that every non-empty prefix of it is also present in words. Break ties alphabetically; return &quot;&quot; if none.</p>
+<p>Example: <code>words = [&quot;n&quot;, &quot;ni&quot;, &quot;nin&quot;, &quot;ninj&quot;, &quot;ninja&quot;, &quot;ninga&quot;]</code></p>
+<h2>The easy way</h2>
+<ol><li>Insert every word into a trie and mark the end node of each word.</li><li>Now test every word one by one starting from the root.</li><li>If any letter along its path is NOT marked as a word end, disqualify it.</li><li>Keep the longest valid word, breaking ties by alphabetical order.</li></ol>
+<p><strong>Remember:</strong> Insert every word into a trie marking word endings. Then walk each word down the trie — it is valid only if every single node along its path is marked as an end.</p>
+<h2>C++ solution</h2>
+<pre><code>string completeString(vector&lt;string&gt;&amp; words) {
+    struct Node { unordered_map&lt;char, Node*&gt; kids; bool end = false; };
+    Node* root = new Node();
+    for (auto&amp; w : words) {
+        Node* node = root;
+        for (char ch : w) {
+            if (!node-&gt;kids.count(ch)) node-&gt;kids[ch] = new Node();
+            node = node-&gt;kids[ch];
+        }
+        node-&gt;end = true;
+    }
+    string best = &quot;&quot;;
+    for (auto&amp; w : words) {
+        Node* node = root;
+        bool ok = true;
+        for (char ch : w) {
+            node = node-&gt;kids[ch];
+            if (!node-&gt;end) { ok = false; break; }
+        }
+        if (ok &amp;&amp; (w.size() &gt; best.size() || (w.size() == best.size() &amp;&amp; w &lt; best))) {
+            best = w;
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    static class Node {
+        Node[] kids = new Node[26];
+        boolean end = false;
+    }
+    public String completeString(String[] words) {
+        Node root = new Node();
+        for (String w : words) {
+            Node node = root;
+            for (char ch : w.toCharArray()) {
+                int k = ch - 'a';
+                if (node.kids[k] == null) node.kids[k] = new Node();
+                node = node.kids[k];
+            }
+            node.end = true;
+        }
+        String best = &quot;&quot;;
+        for (String w : words) {
+            Node node = root;
+            boolean ok = true;
+            for (char ch : w.toCharArray()) {
+                node = node.kids[ch - 'a'];
+                if (!node.end) { ok = false; break; }
+            }
+            if (ok &amp;&amp; (w.length() &gt; best.length() || (w.length() == best.length() &amp;&amp; w.compareTo(best) &lt; 0))) {
+                best = w;
+            }
+        }
+        return best;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def completeString(words):
+    root = {&quot;kids&quot;: {}, &quot;end&quot;: False}
+    for w in words:
+        node = root
+        for ch in w:
+            if ch not in node[&quot;kids&quot;]:
+                node[&quot;kids&quot;][ch] = {&quot;kids&quot;: {}, &quot;end&quot;: False}
+            node = node[&quot;kids&quot;][ch]
+        node[&quot;end&quot;] = True
+    best = &quot;&quot;
+    for w in words:
+        node = root
+        ok = True
+        for ch in w:
+            node = node[&quot;kids&quot;][ch]
+            if not node[&quot;end&quot;]:
+                ok = False
+                break
+        if ok and (len(w) &gt; len(best) or (len(w) == len(best) and w &lt; best)):
+            best = w
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty trie.</strong> We will insert every word into the trie, then check which paths have a ring on every single node.</li>
+<li><strong>Trie built.</strong> Notice &quot;n → i → n → j → a&quot; has a ring on every node, while &quot;ninga&quot; skips the ring on &quot;g&quot;.</li>
+<li><strong>Check &quot;ninja&quot;.</strong> Every prefix of &quot;ninja&quot; is marked as an end. Update best = &quot;ninja&quot;.</li>
+<li><strong>Check &quot;ninga&quot;.</strong> Stopped at &quot;g&quot; — missing end ring! Disqualified.</li>
+<li><strong>Answer: &quot;ninja&quot;.</strong> &quot;ninja&quot; is the longest word with every single prefix present in words.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/implement-trie-2">Implement Trie - 2 (Prefix Tree)</a>. Next: <a href="/dsa-visual/p/number-of-distinct-substrings">Number of Distinct Substrings in a String</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

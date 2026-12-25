@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count Digits Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Count Digits, animated step by step with C++, Java and Python code. Given a non-negative integer, count how many base-10 digits it has.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-digits">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Count Digits Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Count Digits, animated step by step with C++, Java and Python code. Given a non-negative integer, count how many base-10 digits it has.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-digits">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count Digits","description":"Count Digits, animated step by step with C++, Java and Python code. Given a non-negative integer, count how many base-10 digits it has.","url":"https://www.siddharthsaini.com/dsa-visual/p/count-digits","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count Digits","item":"https://www.siddharthsaini.com/dsa-visual/p/count-digits"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>Count Digits</h1>
+<p>Striver's A2Z · Easy · Step 1 : Learn the basics · Time O(log₁₀ n) · Space O(1)</p>
+<p>Given a non-negative integer, count how many base-10 digits it has.</p>
+<p>Example: <code>n = 4567</code></p>
+<h2>The easy way</h2>
+<ol><li>If the number is 0, stop right away and answer 1.</li><li>Otherwise keep going while the number is still above 0.</li><li>Each round chops off the last digit by dividing by 10 and adds 1 to the count.</li><li>When nothing is left, the count is how many digits we had.</li></ol>
+<p><strong>Remember:</strong> Zero has one digit by definition. Otherwise repeatedly divide by 10 to peel off the last digit and bump the counter.</p>
+<h2>C++ solution</h2>
+<pre><code>int countDigits(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    int count = 0;
+    while (n &gt; 0) {
+        n /= 10;
+        count++;
+    }
+    return count;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int countDigits(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    int count = 0;
+    while (n &gt; 0) {
+        n /= 10;
+        count++;
+    }
+    return count;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countDigits(n):
+    if n == 0:
+        return 1
+    count = 0
+    while n &gt; 0:
+        n //= 10
+        count += 1
+    return count</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with n = 4567.</strong> We peel off one digit at a time by dividing by 10 until <code>n</code> hits 0.</li>
+<li><strong>Drop digit 7.</strong> 4567 // 10 = 456. We peeled off 7, so <code>count</code> becomes 1.</li>
+<li><strong>Drop digit 6.</strong> 456 // 10 = 45. We peeled off 6, so <code>count</code> becomes 2.</li>
+<li><strong>Drop digit 5.</strong> 45 // 10 = 4. We peeled off 5, so <code>count</code> becomes 3.</li>
+<li><strong>Drop digit 4.</strong> 4 // 10 = 0. We peeled off 4, so <code>count</code> becomes 4.</li>
+<li><strong>All digits counted.</strong> <code>n</code> is now 0, so the loop stops. The answer is 4.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/count-square-submatrices-with-all-ones">Count Square Submatrices with All Ones</a>. Next: <a href="/dsa-visual/p/gcd-or-hcf">GCD Or HCF</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

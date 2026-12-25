@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Next Smaller Element Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Next Smaller Element, animated step by step with C++, Java and Python code. For each element nums[i], find the nearest strictly smaller element to its left…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/next-smaller-element">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Next Smaller Element Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Next Smaller Element, animated step by step with C++, Java and Python code. For each element nums[i], find the nearest strictly smaller element to its left…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/next-smaller-element">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Next Smaller Element","description":"Next Smaller Element, animated step by step with C++, Java and Python code. For each element nums[i], find the nearest strictly smaller element to its left…","url":"https://www.siddharthsaini.com/dsa-visual/p/next-smaller-element","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Next Smaller Element","item":"https://www.siddharthsaini.com/dsa-visual/p/next-smaller-element"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Next Smaller Element</h1>
+<p>Striver's A2Z · Easy · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(n)</p>
+<p>For each element <code>nums[i]</code>, find the nearest strictly smaller element to its left (<code>-1</code> if none exists).</p>
+<p>Example: <code>nums = [4, 5, 2, 10, 8]</code></p>
+<h2>The easy way</h2>
+<ol><li>Maintain a stack of candidate values in strictly increasing order from bottom to top.</li><li>Any earlier value <code>&gt;= x</code> can never be the nearest strictly smaller value for <code>x</code> or anything after it, so pop it.</li><li>Whatever stays on top is the answer (or <code>-1</code> if the stack emptied out).</li><li>Push <code>x</code> because it might be the nearest smaller element for later items.</li></ol>
+<p><strong>Remember:</strong> Keep a strictly increasing monotonic stack of earlier values. For each <code>x</code>, pop every stacked value <code>&gt;= x</code>; the new top is the nearest smaller element on the left.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; nearestSmaller(vector&lt;int&gt;&amp; nums) {
+    stack&lt;int&gt; st;
+    vector&lt;int&gt; ans;
+    for (int x : nums) {
+        while (!st.empty() &amp;&amp; st.top() &gt;= x)
+            st.pop();
+        if (!st.empty())
+            ans.push_back(st.top());
+        else
+            ans.push_back(-1);
+        st.push(x);
+    }
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] nearestSmaller(int[] nums) {
+    Deque&lt;Integer&gt; st = new ArrayDeque&lt;&gt;();
+    int[] ans = new int[nums.length];
+    for (int i = 0; i &lt; nums.length; i++) {
+        int x = nums[i];
+        while (!st.isEmpty() &amp;&amp; st.peek() &gt;= x)
+            st.pop();
+        if (!st.isEmpty())
+            ans[i] = st.peek();
+        else
+            ans[i] = -1;
+        st.push(x);
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def nearestSmaller(nums):
+    st = []
+    ans = []
+    for x in nums:
+        while st and st[-1] &gt;= x:
+            st.pop()
+        if st:
+            ans.append(st[-1])
+        else:
+            ans.append(-1)
+        st.append(x)
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start: empty stack.</strong> st will hold a strictly increasing sequence of candidate smaller values.</li>
+<li><strong>i=0, x=4 -&gt; -1.</strong> Nothing &gt;= 4 to pop. Answer is -1, then push 4.</li>
+<li><strong>i=1, x=5 -&gt; 4.</strong> Nothing &gt;= 5 to pop. Answer is 4, then push 5.</li>
+<li><strong>i=2, x=2 -&gt; -1.</strong> Pop [5, 4] (&gt;= 2). Answer is -1, then push 2.</li>
+<li><strong>i=3, x=10 -&gt; 2.</strong> Nothing &gt;= 10 to pop. Answer is 2, then push 10.</li>
+<li><strong>i=4, x=8 -&gt; 2.</strong> Pop [10] (&gt;= 8). Answer is 2, then push 8.</li>
+<li><strong>Done!.</strong> Nearest smaller elements to the left: [-1, 4, -1, 2, 2].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/infix-to-prefix">Convert Infix To Prefix Notation</a>. Next: <a href="/dsa-visual/p/number-of-nges-to-right">Number of NGEs to the right</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

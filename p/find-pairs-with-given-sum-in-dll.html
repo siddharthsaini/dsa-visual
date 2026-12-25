@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find pairs with given sum in DLL Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find pairs with given sum in DLL, animated step by step with C++, Java and Python code. Given a sorted doubly linked list with distinct values and a target…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/find-pairs-with-given-sum-in-dll">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find pairs with given sum in DLL Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find pairs with given sum in DLL, animated step by step with C++, Java and Python code. Given a sorted doubly linked list with distinct values and a target…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/find-pairs-with-given-sum-in-dll">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find pairs with given sum in DLL","description":"Find pairs with given sum in DLL, animated step by step with C++, Java and Python code. Given a sorted doubly linked list with distinct values and a target…","url":"https://www.siddharthsaini.com/dsa-visual/p/find-pairs-with-given-sum-in-dll","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find pairs with given sum in DLL","item":"https://www.siddharthsaini.com/dsa-visual/p/find-pairs-with-given-sum-in-dll"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Find pairs with given sum in DLL</h1>
+<p>Striver's A2Z · Easy · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(1)</p>
+<p>Given a sorted doubly linked list with distinct values and a target sum, return all pairs [a, b] whose sum equals target.</p>
+<p>Example: <code>head = 1 ⇄ 2 ⇄ 4 ⇄ 5 ⇄ 6 ⇄ 8 ⇄ 9, target = 7</code></p>
+<h2>The easy way</h2>
+<ol><li>Walk right to the last node (tail) first so we have both ends of the sorted DLL.</li><li>Stop as soon as left and right meet or cross each other.</li><li>Sum too small → move left forward; sum too big → move right backward via prev.</li></ol>
+<p><strong>Remember:</strong> Place left at head and right at tail using next. Squeeze inward using left.next and right.prev just like sorted-array two pointers.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;vector&lt;int&gt;&gt; findPairsWithGivenSum(Node* head, int target) {
+    vector&lt;vector&lt;int&gt;&gt; res;
+    if (head == nullptr)
+        return res;
+    Node* left = head;
+    Node* right = head;
+    while (right-&gt;next != nullptr)
+        right = right-&gt;next;
+    while (left != right &amp;&amp; right-&gt;next != left) {
+        int total = left-&gt;val + right-&gt;val;
+        if (total == target) {
+            res.push_back({left-&gt;val, right-&gt;val});
+            left = left-&gt;next;
+            right = right-&gt;prev;
+        } else if (total &lt; target) {
+            left = left-&gt;next;
+        } else {
+            right = right-&gt;prev;
+        }
+    }
+    return res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;List&lt;Integer&gt;&gt; findPairsWithGivenSum(Node head, int target) {
+    List&lt;List&lt;Integer&gt;&gt; res = new ArrayList&lt;&gt;();
+    if (head == null)
+        return res;
+    Node left = head;
+    Node right = head;
+    while (right.next != null)
+        right = right.next;
+    while (left != right &amp;&amp; right.next != left) {
+        int total = left.val + right.val;
+        if (total == target) {
+            res.add(Arrays.asList(left.val, right.val));
+            left = left.next;
+            right = right.prev;
+        } else if (total &lt; target) {
+            left = left.next;
+        } else {
+            right = right.prev;
+        }
+    }
+    return res;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findPairsWithGivenSum(head, target):
+    res = []
+    if not head:
+        return res
+    left = head
+    right = head
+    while right.next:
+        right = right.next
+    while left is not right and right.next is not left:
+        total = left.val + right.val
+        if total == target:
+            res.append([left.val, right.val])
+            left = left.next
+            right = right.prev
+        elif total &lt; target:
+            left = left.next
+        else:
+            right = right.prev
+    return res</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Place left and right.</strong> <code>left</code> at head (<code>1</code>), walk <code>right</code> to tail (<code>9</code>).</li>
+<li><strong>1 + 9 = 10 &gt; 7.</strong> Too big — move <code>right</code> back via <code>prev</code>.</li>
+<li><strong>1 + 8 = 9 &gt; 7.</strong> Too big — move <code>right</code> back via <code>prev</code>.</li>
+<li><strong>Match 1 + 6 = 7.</strong> Save <code>[1, 6]</code> and move both pointers inward.</li>
+<li><strong>Match 2 + 5 = 7.</strong> Save <code>[2, 5]</code> and move both pointers inward.</li>
+<li><strong>Pointers met.</strong> Done! Found pairs: <code>[[1, 6], [2, 5]]</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/delete-all-occurrences-of-key-in-dll">Delete all occurrences of a key in DLL</a>. Next: <a href="/dsa-visual/p/remove-duplicates-from-sorted-dll">Remove duplicates from sorted DLL</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

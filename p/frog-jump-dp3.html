@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Frog Jump(DP-3) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Frog Jump(DP-3), animated step by step with C++, Java and Python code. A frog starts at stair 0 and wants to reach stair n − 1. From stair i it can jump to…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/frog-jump-dp3">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Frog Jump(DP-3) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Frog Jump(DP-3), animated step by step with C++, Java and Python code. A frog starts at stair 0 and wants to reach stair n − 1. From stair i it can jump to…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/frog-jump-dp3">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Frog Jump(DP-3)","description":"Frog Jump(DP-3), animated step by step with C++, Java and Python code. A frog starts at stair 0 and wants to reach stair n − 1. From stair i it can jump to…","url":"https://www.siddharthsaini.com/dsa-visual/p/frog-jump-dp3","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Frog Jump(DP-3)","item":"https://www.siddharthsaini.com/dsa-visual/p/frog-jump-dp3"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Frog Jump(DP-3)</h1>
+<p>Striver's A2Z · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n) · Space O(n)</p>
+<p>A frog starts at stair 0 and wants to reach stair n − 1. From stair i it can jump to i + 1 or i + 2 paying |h[i] − h[j]| energy. Find the minimum total energy.</p>
+<p>Example: <code>heights = [10, 30, 40, 20, 50]</code></p>
+<h2>The easy way</h2>
+<ol><li>Create dp[0..n-1] where dp[0] = 0 energy at the start.</li><li>Compute the cost of jumping 1 stair from i - 1.</li><li>When i &gt; 1, compute the cost of jumping 2 stairs from i - 2.</li><li>Keep the smaller cost in dp[i] and return dp[n - 1].</li></ol>
+<p><strong>Remember:</strong> Minimum energy to reach stair i is the cheaper of arriving from stair i − 1 or from stair i − 2, adding the height difference of that last jump.</p>
+<h2>C++ solution</h2>
+<pre><code>int frogJump(vector&lt;int&gt;&amp; heights) {
+    int n = heights.size();
+    vector&lt;int&gt; dp(n, 0);
+    for (int i = 1; i &lt; n; i++) {
+        int one = dp[i - 1] + abs(heights[i] - heights[i - 1]);
+        int two = i &gt; 1 ? dp[i - 2] + abs(heights[i] - heights[i - 2]) : INT_MAX;
+        dp[i] = min(one, two);
+    }
+    return dp[n - 1];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int frogJump(int[] heights) {
+    int n = heights.length;
+    int[] dp = new int[n];
+    for (int i = 1; i &lt; n; i++) {
+        int one = dp[i - 1] + Math.abs(heights[i] - heights[i - 1]);
+        int two = i &gt; 1 ? dp[i - 2] + Math.abs(heights[i] - heights[i - 2]) : Integer.MAX_VALUE;
+        dp[i] = Math.min(one, two);
+    }
+    return dp[n - 1];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def frogJump(heights):
+    n = len(heights)
+    dp = [0] * n
+    for i in range(1, n):
+        one = dp[i - 1] + abs(heights[i] - heights[i - 1])
+        two = dp[i - 2] + abs(heights[i] - heights[i - 2]) if i &gt; 1 else inf
+        dp[i] = min(one, two)
+    return dp[n - 1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at stair 0.</strong> Energy at stair 0 is <code>dp[0] = 0</code>. From each stair we can jump 1 or 2 steps ahead.</li>
+<li><strong>Reach stair 1 (h=30).</strong> 1-step: 20. Best from stair 0 -&gt; dp[1] = 20.</li>
+<li><strong>Reach stair 2 (h=40).</strong> 1-step: 30, 2-step: 30. Best from stair 1 -&gt; dp[2] = 30.</li>
+<li><strong>Reach stair 3 (h=20).</strong> 1-step: 50, 2-step: 30. Best from stair 1 -&gt; dp[3] = 30.</li>
+<li><strong>Reach stair 4 (h=50).</strong> 1-step: 60, 2-step: 40. Best from stair 2 -&gt; dp[4] = 40.</li>
+<li><strong>Reached the end.</strong> Minimum total energy to reach stair 4 is 40.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/dp-introduction">Dynamic Programming Introduction</a>. Next: <a href="/dsa-visual/p/frog-jump-k-distances-dp4">Frog Jump with k distances(DP-4)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

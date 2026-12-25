@@ -3,6 +3,7 @@
 
 export const A2Z_STEPS = [
   'Step 1 : Learn the basics',
+  'Step 2 : Learn Important Sorting Techniques',
   'Step 3 : Solve Problems on Arrays [Easy -> Medium -> Hard]',
   'Step 4 : Binary Search [1D, 2D Arrays, Search Space]',
   'Step 5 : Strings [Basic and Medium]',
@@ -21,7 +22,25 @@ export const A2Z_STEPS = [
   'Step 18 : Strings',
 ];
 
-const S = A2Z_STEPS;
+const S = [
+  A2Z_STEPS[0],
+  A2Z_STEPS[2],
+  A2Z_STEPS[3],
+  A2Z_STEPS[4],
+  A2Z_STEPS[5],
+  A2Z_STEPS[6],
+  A2Z_STEPS[7],
+  A2Z_STEPS[8],
+  A2Z_STEPS[9],
+  A2Z_STEPS[10],
+  A2Z_STEPS[11],
+  A2Z_STEPS[12],
+  A2Z_STEPS[13],
+  A2Z_STEPS[14],
+  A2Z_STEPS[15],
+  A2Z_STEPS[16],
+  A2Z_STEPS[17],
+];
 // [n, slug, codolioTitle, diff, step]
 const RAW = [
   // Step 1 : Learn the basics (7)

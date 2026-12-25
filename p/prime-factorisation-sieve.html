@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find Prime Factorisation of a Number using Sieve Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find Prime Factorisation of a Number using Sieve, animated step by step with C++, Java and Python code. Given an integer n &gt;= 2, build a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/prime-factorisation-sieve">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find Prime Factorisation of a Number using Sieve Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find Prime Factorisation of a Number using Sieve, animated step by step with C++, Java and Python code. Given an integer n &gt;= 2, build a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/prime-factorisation-sieve">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find Prime Factorisation of a Number using Sieve","description":"Find Prime Factorisation of a Number using Sieve, animated step by step with C++, Java and Python code. Given an integer n >= 2, build a…","url":"https://www.siddharthsaini.com/dsa-visual/p/prime-factorisation-sieve","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 8 : Bit Manipulation [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find Prime Factorisation of a Number using Sieve","item":"https://www.siddharthsaini.com/dsa-visual/p/prime-factorisation-sieve"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 8 : Bit Manipulation [Concepts &amp; Problems]</p>
+<h1>Find Prime Factorisation of a Number using Sieve</h1>
+<p>Striver's A2Z · Medium · Step 8 : Bit Manipulation [Concepts &amp; Problems] · Time O(n log log n) · Space O(n)</p>
+<p>Given an integer n &gt;= 2, build a smallest-prime-factor (SPF) sieve up to n and return the full prime factorisation of n with multiplicity in ascending order.</p>
+<p>Example: <code>n = 12</code></p>
+<h2>The easy way</h2>
+<ol><li>Initially assume every number is its own smallest prime factor (<code>spf[i] = i</code>).</li><li>Only overwrite <code>spf[m]</code> if it has not been marked yet, so the smallest prime wins.</li><li>Read <code>spf[n]</code> and append it, then divide <code>n</code> by <code>spf[n]</code> until <code>n</code> drops to <code>1</code>.</li></ol>
+<p><strong>Remember:</strong> Initialize <code>spf[i] = i</code>. For each prime <code>p &lt;= sqrt(n)</code>, mark every multiple <code>m &gt;= p^2</code> that still has <code>spf[m] == m</code> with <code>p</code>. Then repeatedly append <code>spf[n]</code> and divide <code>n //= spf[n]</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; primeFactorSieve(int n) {
+    vector&lt;int&gt; spf(n + 1);
+    for (int i = 0; i &lt;= n; i++) spf[i] = i;
+    int p = 2;
+    while (p * p &lt;= n) {
+        if (spf[p] == p) {
+            for (int m = p * p; m &lt;= n; m += p) {
+                if (spf[m] == m) {
+                    spf[m] = p;
+                }
+            }
+        }
+        p++;
+    }
+    vector&lt;int&gt; ans;
+    while (n &gt; 1) {
+        ans.push_back(spf[n]);
+        n /= spf[n];
+    }
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; primeFactorSieve(int n) {
+    int[] spf = new int[n + 1];
+    for (int i = 0; i &lt;= n; i++) spf[i] = i;
+    int p = 2;
+    while (p * p &lt;= n) {
+        if (spf[p] == p) {
+            for (int m = p * p; m &lt;= n; m += p) {
+                if (spf[m] == m) {
+                    spf[m] = p;
+                }
+            }
+        }
+        p++;
+    }
+    List&lt;Integer&gt; ans = new ArrayList&lt;&gt;();
+    while (n &gt; 1) {
+        ans.add(spf[n]);
+        n /= spf[n];
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def primeFactorSieve(n):
+    spf = [i for i in range(n + 1)]
+    p = 2
+    while p * p &lt;= n:
+        if spf[p] == p:
+            for m in range(p * p, n + 1, p):
+                if spf[m] == m:
+                    spf[m] = p
+        p += 1
+    ans = []
+    while n &gt; 1:
+        ans.append(spf[n])
+        n = n // spf[n]
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initialize SPF table.</strong> Set <code>spf[i] = i</code> for <code>0..12</code>. Each slot starts claiming itself as its smallest prime factor.</li>
+<li><strong>Mark multiples of 2.</strong> <code>2</code> is prime. Unmarked multiples starting at <code>4</code> record <code>spf[m] = 2</code>.</li>
+<li><strong>Mark multiples of 3.</strong> <code>3</code> is prime. Unmarked multiples starting at <code>9</code> record <code>spf[m] = 3</code>.</li>
+<li><strong>Extract spf[12] = 2.</strong> Append <code>2</code> and divide <code>12 // 2 = 6</code>.</li>
+<li><strong>Extract spf[6] = 2.</strong> Append <code>2</code> and divide <code>6 // 2 = 3</code>.</li>
+<li><strong>Extract spf[3] = 3.</strong> Append <code>3</code> and divide <code>3 // 3 = 1</code>.</li>
+<li><strong>Done.</strong> Prime factorisation of <code>12</code>: <code>[2, 2, 3]</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/all-divisors-of-a-number">All Divisors of a Number</a>. Next: <a href="/dsa-visual/p/implement-stack-using-arrays">Implement Stack using Arrays</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

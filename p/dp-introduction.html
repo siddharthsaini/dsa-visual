@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Dynamic Programming Introduction Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Dynamic Programming Introduction, animated step by step with C++, Java and Python code. Compute the n-th Fibonacci number without repeating subproblems by…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/dp-introduction">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Dynamic Programming Introduction Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Dynamic Programming Introduction, animated step by step with C++, Java and Python code. Compute the n-th Fibonacci number without repeating subproblems by…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/dp-introduction">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Dynamic Programming Introduction","description":"Dynamic Programming Introduction, animated step by step with C++, Java and Python code. Compute the n-th Fibonacci number without repeating subproblems by…","url":"https://www.siddharthsaini.com/dsa-visual/p/dp-introduction","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Dynamic Programming Introduction","item":"https://www.siddharthsaini.com/dsa-visual/p/dp-introduction"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Dynamic Programming Introduction</h1>
+<p>Striver's A2Z · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n) · Space O(n)</p>
+<p>Compute the n-th Fibonacci number without repeating subproblems by storing previously solved values in a DP table.</p>
+<p>Example: <code>n = 6</code></p>
+<h2>The easy way</h2>
+<ol><li>Return n directly for base cases 0 and 1.</li><li>Create dp of size n + 1 initialized to 0 and seed dp[1] = 1.</li><li>Fill each cell bottom-up by adding the two previous cells.</li><li>Return dp[n].</li></ol>
+<p><strong>Remember:</strong> Naive recursion recomputes the same fib(k) exponentially many times. Tabulation fills dp[0..n] bottom-up so every state is computed once from dp[i − 1] and dp[i − 2].</p>
+<h2>C++ solution</h2>
+<pre><code>int fibDP(int n) {
+    if (n &lt;= 1) return n;
+    vector&lt;int&gt; dp(n + 1, 0);
+    dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = dp[i - 1] + dp[i - 2];
+    }
+    return dp[n];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int fibDP(int n) {
+    if (n &lt;= 1) return n;
+    int[] dp = new int[n + 1];
+    dp[1] = 1;
+    for (int i = 2; i &lt;= n; i++) {
+        dp[i] = dp[i - 1] + dp[i - 2];
+    }
+    return dp[n];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def fibDP(n):
+    if n &lt;= 1:
+        return n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed base cases.</strong> Start with <code>dp[0] = 0</code> and <code>dp[1] = 1</code>. Every later cell reuses earlier ones.</li>
+<li><strong>Compute dp[2].</strong> dp[1] (1) + dp[0] (0) = 1.</li>
+<li><strong>Compute dp[3].</strong> dp[2] (1) + dp[1] (1) = 2.</li>
+<li><strong>Compute dp[4].</strong> dp[3] (2) + dp[2] (1) = 3.</li>
+<li><strong>Compute dp[5].</strong> dp[4] (3) + dp[3] (2) = 5.</li>
+<li><strong>Compute dp[6].</strong> dp[5] (5) + dp[4] (3) = 8.</li>
+<li><strong>Done.</strong> fib(6) = 8 computed in O(n) with no repeated calls.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/kosarajus-algorithm">Kosaraju's Algorithm</a>. Next: <a href="/dsa-visual/p/frog-jump-dp3">Frog Jump(DP-3)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

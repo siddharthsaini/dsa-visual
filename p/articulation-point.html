@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Articulation Point Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Articulation Point, animated step by step with C++, Java and Python code. Given an undirected graph with n nodes, return all articulation points (cut…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/articulation-point">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Articulation Point Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Articulation Point, animated step by step with C++, Java and Python code. Given an undirected graph with n nodes, return all articulation points (cut…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/articulation-point">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Articulation Point","description":"Articulation Point, animated step by step with C++, Java and Python code. Given an undirected graph with n nodes, return all articulation points (cut…","url":"https://www.siddharthsaini.com/dsa-visual/p/articulation-point","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Articulation Point","item":"https://www.siddharthsaini.com/dsa-visual/p/articulation-point"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Articulation Point</h1>
+<p>Striver's A2Z · Hard · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V + E)</p>
+<p>Given an undirected graph with n nodes, return all articulation points (cut vertices whose removal increases the number of connected components) in sorted order, or [-1] if none exist.</p>
+<p>Example: <code>n = 5, edges = [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4]]</code></p>
+<h2>The easy way</h2>
+<ol><li>tin[u] records when u is first visited; low[u] records the earliest tin reachable from u’s subtree.</li><li>If child v cannot reach strictly above u (low[v] &gt;= tin[u]), removing u disconnects v’s subtree.</li><li>For a back edge, compare against tin[v] (not low[v]) because we cannot climb past an ancestor via a removed vertex.</li><li>The DFS root is a cut vertex only when it has 2 or more separate DFS tree children.</li></ol>
+<p><strong>Remember:</strong> Run Tarjan DFS tracking discovery time tin[u] and lowest reachable time low[u]. A non-root u is an articulation point if some DFS child v has low[v] &gt;= tin[u]. A DFS root is one if it has more than 1 DFS tree child.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; articulationPoints(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;int&gt;&gt; adj(n);
+    for (auto&amp; e : edges) {
+        adj[e[0]].push_back(e[1]);
+        adj[e[1]].push_back(e[0]);
+    }
+    vector&lt;int&gt; tin(n, -1), low(n, -1);
+    vector&lt;bool&gt; mark(n, false);
+    int timer = 0;
+    function&lt;void(int, int)&gt; dfs = [&amp;](int u, int p) {
+        tin[u] = low[u] = timer++;
+        int child = 0;
+        for (int v : adj[u]) {
+            if (v == p) continue;
+            if (tin[v] == -1) {
+                dfs(v, u);
+                low[u] = min(low[u], low[v]);
+                if (low[v] &gt;= tin[u] &amp;&amp; p != -1) mark[u] = true;
+                child++;
+            } else {
+                low[u] = min(low[u], tin[v]);
+            }
+        }
+        if (p == -1 &amp;&amp; child &gt; 1) mark[u] = true;
+    };
+    for (int i = 0; i &lt; n; i++)
+        if (tin[i] == -1) dfs(i, -1);
+    vector&lt;int&gt; res;
+    for (int i = 0; i &lt; n; i++) if (mark[i]) res.push_back(i);
+    return res.empty() ? vector&lt;int&gt;{-1} : res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int[] articulationPoints(int n, int[][] edges) {
+    List&lt;Integer&gt;[] adj = new ArrayList[n];
+    for (int i = 0; i &lt; n; i++) adj[i] = new ArrayList&lt;&gt;();
+    for (int[] e : edges) {
+        adj[e[0]].add(e[1]);
+        adj[e[1]].add(e[0]);
+    }
+    int[] tin = new int[n], low = new int[n], timer = {0};
+    Arrays.fill(tin, -1); Arrays.fill(low, -1);
+    boolean[] mark = new boolean[n];
+    for (int i = 0; i &lt; n; i++)
+        if (tin[i] == -1) dfs(i, -1, adj, tin, low, mark, timer);
+    List&lt;Integer&gt; res = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) if (mark[i]) res.add(i);
+    if (res.isEmpty()) return new int[]{-1};
+    return res.stream().mapToInt(Integer::intValue).toArray();
+}
+void dfs(int u, int p, List&lt;Integer&gt;[] adj, int[] tin, int[] low, boolean[] mark, int[] timer) {
+    tin[u] = low[u] = timer[0]++;
+    int child = 0;
+    for (int v : adj[u]) {
+        if (v == p) continue;
+        if (tin[v] == -1) {
+            dfs(v, u, adj, tin, low, mark, timer);
+            low[u] = Math.min(low[u], low[v]);
+            if (low[v] &gt;= tin[u] &amp;&amp; p != -1) mark[u] = true;
+            child++;
+        } else {
+            low[u] = Math.min(low[u], tin[v]);
+        }
+    }
+    if (p == -1 &amp;&amp; child &gt; 1) mark[u] = true;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def articulationPoints(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    tin = [-1] * n
+    low = [-1] * n
+    mark = [False] * n
+    timer = [0]
+    def dfs(u, p):
+        tin[u] = low[u] = timer[0]
+        timer[0] += 1
+        child = 0
+        for v in adj[u]:
+            if v == p:
+                continue
+            if tin[v] == -1:
+                dfs(v, u)
+                low[u] = min(low[u], low[v])
+                if low[v] &gt;= tin[u] and p != -1:
+                    mark[u] = True
+                child += 1
+            else:
+                low[u] = min(low[u], tin[v])
+        if p == -1 and child &gt; 1:
+            mark[u] = True
+    for i in range(n):
+        if tin[i] == -1:
+            dfs(i, -1)
+    res = [i for i in range(n) if mark[i]]
+    return res if res else [-1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start DFS at 0.</strong> Set tin[0] = low[0] = 0. Edges are labeled as tree or back edges during DFS.</li>
+<li><strong>Visit 1 then 2.</strong> Tree edges 0→1→2 set tin/low to (1,1) and (2,2).</li>
+<li><strong>Back edge 2 → 0.</strong> 2 reaches ancestor 0 (tin = 0), so low[2] = 0 propagates up to low[1] = 0.</li>
+<li><strong>Explore 1 → 3 → 4.</strong> No back edge leaves {3, 4}. low[4] = 4 &gt;= tin[3] = 3, so mark 3!</li>
+<li><strong>Back at 1 (child 3).</strong> low[3] = 3 &gt;= tin[1] = 1, so mark 1! Root 0 has only 1 DFS child, so 0 is not marked.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/kruskals-algorithm">Kruskal's Algorithm</a>. Next: <a href="/dsa-visual/p/kosarajus-algorithm">Kosaraju's Algorithm</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

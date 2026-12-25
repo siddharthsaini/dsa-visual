@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Replace each array element by its corresponding rank Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Replace each array element by its corresponding rank, animated step by step with C++, Java and Python code. Replace each element in nums with its 1-based…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/replace-elements-by-rank">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Replace each array element by its corresponding rank Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Replace each array element by its corresponding rank, animated step by step with C++, Java and Python code. Replace each element in nums with its 1-based…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/replace-elements-by-rank">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Replace each array element by its corresponding rank","description":"Replace each array element by its corresponding rank, animated step by step with C++, Java and Python code. Replace each element in nums with its 1-based…","url":"https://www.siddharthsaini.com/dsa-visual/p/replace-elements-by-rank","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Replace each array element by its corresponding rank","item":"https://www.siddharthsaini.com/dsa-visual/p/replace-elements-by-rank"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Replace each array element by its corresponding rank</h1>
+<p>Striver's A2Z · Medium · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(n log n) · Space O(n)</p>
+<p>Replace each element in nums with its 1-based rank among the distinct values (equal elements share the same rank).</p>
+<p>Example: <code>nums = [20, 15, 26, 2, 98, 6]</code></p>
+<h2>The easy way</h2>
+<ol><li>Store (value, index) in the min-heap so values come out sorted while preserving where each belongs.</li><li>Only increment rank when a strictly larger value is popped; duplicates keep the same rank.</li><li>Write the assigned rank back to the original index in res.</li></ol>
+<p><strong>Remember:</strong> Push (value, index) pairs into a min-heap. Pop in ascending order, bumping rank only when the value increases.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; replaceByRank(vector&lt;int&gt;&amp; nums) {
+    priority_queue&lt;pair&lt;int, int&gt;, vector&lt;pair&lt;int, int&gt;&gt;, greater&lt;pair&lt;int, int&gt;&gt;&gt; heap;
+    for (int i = 0; i &lt; (int)nums.size(); i++) {
+        heap.push({nums[i], i});
+    }
+    vector&lt;int&gt; res(nums.size(), 0);
+    int rank = 0;
+    bool hasPrev = false; int prev = 0;
+    while (!heap.empty()) {
+        auto [val, idx] = heap.top(); heap.pop();
+        if (!hasPrev || val != prev) {
+            rank++;
+            prev = val; hasPrev = true;
+        }
+        res[idx] = rank;
+    }
+    return res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] replaceByRank(int[] nums) {
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; Integer.compare(a[0], b[0]));
+    for (int i = 0; i &lt; nums.length; i++) {
+        heap.add(new int[]{nums[i], i});
+    }
+    int[] res = new int[nums.length];
+    int rank = 0;
+    Integer prev = null;
+    while (!heap.isEmpty()) {
+        int[] top = heap.poll();
+        int val = top[0], idx = top[1];
+        if (prev == null || val != prev) {
+            rank++;
+            prev = val;
+        }
+        res[idx] = rank;
+    }
+    return res;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def replaceByRank(nums):
+    heap = []
+    for i, x in enumerate(nums):
+        heappush(heap, (x, i))
+    res = [0] * len(nums)
+    rank = 0
+    prev = None
+    while heap:
+        val, idx = heappop(heap)
+        if val != prev:
+            rank += 1
+            prev = val
+        res[idx] = rank
+    return res</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed min-heap.</strong> Push each (value, index) into the min-heap.</li>
+<li><strong>Heap ready.</strong> All 6 values sit in the min-heap. Root is smallest: 2.</li>
+<li><strong>Rank 2 → 1.</strong> Pop smallest value 2 (from index 3) and write rank 1 to res[3].</li>
+<li><strong>Rank 6 → 2.</strong> Pop smallest value 6 (from index 5) and write rank 2 to res[5].</li>
+<li><strong>Rank 15 → 3.</strong> Pop smallest value 15 (from index 1) and write rank 3 to res[1].</li>
+<li><strong>Rank 20 → 4.</strong> Pop smallest value 20 (from index 0) and write rank 4 to res[0].</li>
+<li><strong>Rank 26 → 5.</strong> Pop smallest value 26 (from index 2) and write rank 5 to res[2].</li>
+<li><strong>Rank 98 → 6.</strong> Pop smallest value 98 (from index 4) and write rank 6 to res[4].</li>
+<li><strong>Done.</strong> Every element has been replaced by its 1-based rank: [4, 3, 5, 1, 6, 2].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/kth-smallest-element-in-array">Kth smallest element in an array (use priority queue)</a>. Next: <a href="/dsa-visual/p/connect-n-ropes-min-cost">Connect n ropes with minimal cost</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

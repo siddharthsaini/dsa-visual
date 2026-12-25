@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Fractional Knapsack Problem Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Fractional Knapsack Problem, animated step by step with C++, Java and Python code. Given item values, weights, and knapsack capacity cap, return the maximum…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/fractional-knapsack">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Fractional Knapsack Problem Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Fractional Knapsack Problem, animated step by step with C++, Java and Python code. Given item values, weights, and knapsack capacity cap, return the maximum…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/fractional-knapsack">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Fractional Knapsack Problem","description":"Fractional Knapsack Problem, animated step by step with C++, Java and Python code. Given item values, weights, and knapsack capacity cap, return the maximum…","url":"https://www.siddharthsaini.com/dsa-visual/p/fractional-knapsack","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Fractional Knapsack Problem","item":"https://www.siddharthsaini.com/dsa-visual/p/fractional-knapsack"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Fractional Knapsack Problem</h1>
+<p>Striver's A2Z · Medium · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n log n) · Space O(n)</p>
+<p>Given item values, weights, and knapsack capacity cap, return the maximum total value when fractions of items may be taken.</p>
+<p>Example: <code>values = [60, 100, 120], weights = [10, 20, 30], cap = 50</code></p>
+<h2>The easy way</h2>
+<ol><li>Sort items by value per unit weight (ratio) highest first so every kilogram earns as much value as possible.</li><li>If the full item fits in the remaining capacity, take all of it.</li><li>Otherwise slice just enough of this item to fill the remaining capacity and stop.</li></ol>
+<p><strong>Remember:</strong> Sort items by value-to-weight ratio descending. Take whole items while they fit, then take a fraction of the next item to fill remaining capacity.</p>
+<h2>C++ solution</h2>
+<pre><code>double fractionalKnapsack(vector&lt;int&gt;&amp; values, vector&lt;int&gt;&amp; weights, int cap) {
+    vector&lt;tuple&lt;double, int, int&gt;&gt; items;
+    for (int i = 0; i &lt; (int)values.size(); i++) {
+        items.push_back({(double)values[i] / weights[i], values[i], weights[i]});
+    }
+    sort(items.begin(), items.end(), [](auto&amp; a, auto&amp; b) { return get&lt;0&gt;(a) &gt; get&lt;0&gt;(b); });
+    double total = 0;
+    for (auto [ratio, val, wt] : items) {
+        if (wt &lt;= cap) {
+            total += val;
+            cap -= wt;
+        } else {
+            total += ratio * cap;
+            break;
+        }
+    }
+    return round(total * 100.0) / 100.0;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>double fractionalKnapsack(int[] values, int[] weights, int cap) {
+    double[][] items = new double[values.length][3];
+    for (int i = 0; i &lt; values.length; i++) {
+        items[i] = new double[]{(double) values[i] / weights[i], values[i], weights[i]};
+    }
+    Arrays.sort(items, (a, b) -&gt; Double.compare(b[0], a[0]));
+    double total = 0;
+    for (double[] it : items) {
+        double ratio = it[0], val = it[1], wt = it[2];
+        if (wt &lt;= cap) {
+            total += val;
+            cap -= wt;
+        } else {
+            total += ratio * cap;
+            break;
+        }
+    }
+    return Math.round(total * 100.0) / 100.0;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def fractionalKnapsack(values, weights, cap):
+    items = []
+    for i in range(len(values)):
+        items.append((values[i] / weights[i], values[i], weights[i]))
+    items.sort(key=lambda x: x[0], reverse=True)
+    total = 0
+    for ratio, val, wt in items:
+        if wt &lt;= cap:
+            total += val
+            cap -= wt
+        else:
+            total += ratio * cap
+            break
+    return round(total, 2)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Sort by ratio.</strong> Sort items by value/weight descending: 6, 5, 4.</li>
+<li><strong>Take full item 0.</strong> Weight 10 &lt;= cap: take all of item 0 (+60). Remaining cap = 40.</li>
+<li><strong>Take full item 1.</strong> Weight 20 &lt;= cap: take all of item 1 (+100). Remaining cap = 20.</li>
+<li><strong>Take 20/30 of item 2.</strong> Only 20 capacity left. Take ratio 4 * 20 = 80 and stop.</li>
+<li><strong>Done.</strong> Knapsack full. Maximum total value = 240.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/maximum-sum-combination">Maximum Sum Combination</a>. Next: <a href="/dsa-visual/p/greedy-minimum-coins">Greedy algorithm to find minimum number of coins</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

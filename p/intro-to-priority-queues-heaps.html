@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Introduction to Priority Queues using Binary Heaps Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Introduction to Priority Queues using Binary Heaps, animated step by step with C++, Java and Python code. Insert all elements of nums into a max-priority…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/intro-to-priority-queues-heaps">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Introduction to Priority Queues using Binary Heaps Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Introduction to Priority Queues using Binary Heaps, animated step by step with C++, Java and Python code. Insert all elements of nums into a max-priority…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/intro-to-priority-queues-heaps">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Introduction to Priority Queues using Binary Heaps","description":"Introduction to Priority Queues using Binary Heaps, animated step by step with C++, Java and Python code. Insert all elements of nums into a max-priority…","url":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-priority-queues-heaps","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Introduction to Priority Queues using Binary Heaps","item":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-priority-queues-heaps"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Introduction to Priority Queues using Binary Heaps</h1>
+<p>Striver's A2Z · Easy · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(n log n) · Space O(n)</p>
+<p>Insert all elements of nums into a max-priority queue backed by a binary heap and return them extracted in descending priority order.</p>
+<p>Example: <code>nums = [4, 2, 8, 1, 5]</code></p>
+<h2>The easy way</h2>
+<ol><li>Push each value negated so the largest original number sits at the top of the min-heap.</li><li>Pop the minimum negated value and negate it back to recover the highest-priority element.</li><li>Append each extracted element in descending order until the heap is empty.</li></ol>
+<p><strong>Remember:</strong> A binary max-heap keeps the highest-priority item at index 0. Negate values to turn Python's min-heap into a max-priority queue.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; pqOrder(vector&lt;int&gt;&amp; nums) {
+    priority_queue&lt;int&gt; heap;
+    for (int x : nums) {
+        heap.push(x);
+    }
+    vector&lt;int&gt; out;
+    while (!heap.empty()) {
+        int top = heap.top(); heap.pop();
+        out.push_back(top);
+    }
+    return out;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>List&lt;Integer&gt; pqOrder(int[] nums) {
+    PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(Collections.reverseOrder());
+    for (int x : nums) {
+        heap.add(x);
+    }
+    List&lt;Integer&gt; out = new ArrayList&lt;&gt;();
+    while (!heap.isEmpty()) {
+        int top = heap.poll();
+        out.add(top);
+    }
+    return out;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def pqOrder(nums):
+    heap = []
+    for x in nums:
+        heappush(heap, -x)
+    out = []
+    while heap:
+        top = -heappop(heap)
+        out.append(top)
+    return out</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Build a max-priority queue by pushing each number into the binary heap.</li>
+<li><strong>Push 4.</strong> Insert 4 and sift up so every parent is &gt;= its children. Root is 4.</li>
+<li><strong>Push 2.</strong> Insert 2 and sift up so every parent is &gt;= its children. Root is 4.</li>
+<li><strong>Push 8.</strong> Insert 8 and sift up so every parent is &gt;= its children. Root is 8.</li>
+<li><strong>Push 1.</strong> Insert 1 and sift up so every parent is &gt;= its children. Root is 8.</li>
+<li><strong>Push 5.</strong> Insert 5 and sift up so every parent is &gt;= its children. Root is 8.</li>
+<li><strong>Extract 8.</strong> Remove max 8 from the root and sift the last leaf down.</li>
+<li><strong>Extract 5.</strong> Remove max 5 from the root and sift the last leaf down.</li>
+<li><strong>Extract 4.</strong> Remove max 4 from the root and sift the last leaf down.</li>
+<li><strong>Extract 2.</strong> Remove max 2 from the root and sift the last leaf down.</li>
+<li><strong>Extract 1.</strong> Remove max 1 from the root and sift the last leaf down.</li>
+<li><strong>Done.</strong> All elements extracted in descending priority order: [8, 5, 4, 2, 1].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/the-celebrity-problem">The Celebrity Problem</a>. Next: <a href="/dsa-visual/p/min-max-heap-implementation">Min Heap and Max Heap Implementation</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

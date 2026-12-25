@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Kosaraju's Algorithm Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Kosaraju's Algorithm, animated step by step with C++, Java and Python code. Given a directed graph with n nodes, count the number of Strongly Connected…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/kosarajus-algorithm">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Kosaraju's Algorithm Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Kosaraju's Algorithm, animated step by step with C++, Java and Python code. Given a directed graph with n nodes, count the number of Strongly Connected…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/kosarajus-algorithm">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Kosaraju's Algorithm","description":"Kosaraju's Algorithm, animated step by step with C++, Java and Python code. Given a directed graph with n nodes, count the number of Strongly Connected…","url":"https://www.siddharthsaini.com/dsa-visual/p/kosarajus-algorithm","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Kosaraju's Algorithm","item":"https://www.siddharthsaini.com/dsa-visual/p/kosarajus-algorithm"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Kosaraju's Algorithm</h1>
+<p>Striver's A2Z · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V + E)</p>
+<p>Given a directed graph with n nodes, count the number of Strongly Connected Components (SCCs) using Kosaraju's two-pass DFS algorithm.</p>
+<p>Example: <code>n = 5, edges = [[0, 1], [1, 2], [2, 0], [1, 3], [3, 4]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Build the transposed graph by reversing every directed edge u → v into v → u.</li><li>Push each vertex to order only after all its outgoing DFS calls finish.</li><li>Reset seen before running the second DFS pass on the reversed graph.</li><li>Walk order backwards so the sink-side bridges cannot leak into other SCCs.</li></ol>
+<p><strong>Remember:</strong> Pass 1 runs DFS on the original graph and records vertices in finishing order. Pass 2 reverses every edge and runs DFS in reverse finishing order; each DFS call visits exactly one SCC.</p>
+<h2>C++ solution</h2>
+<pre><code>int kosaraju(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;int&gt;&gt; adj(n), rev(n);
+    for (auto&amp; e : edges) {
+        adj[e[0]].push_back(e[1]);
+        rev[e[1]].push_back(e[0]);
+    }
+    vector&lt;bool&gt; seen(n, false);
+    vector&lt;int&gt; order;
+    function&lt;void(int)&gt; dfs1 = [&amp;](int u) {
+        seen[u] = true;
+        for (int v : adj[u])
+            if (!seen[v]) dfs1(v);
+        order.push_back(u);
+    };
+    function&lt;void(int)&gt; dfs2 = [&amp;](int u) {
+        seen[u] = true;
+        for (int v : rev[u])
+            if (!seen[v]) dfs2(v);
+    };
+    for (int i = 0; i &lt; n; i++)
+        if (!seen[i]) dfs1(i);
+    seen.assign(n, false);
+    int count = 0;
+    for (int i = n - 1; i &gt;= 0; i--) {
+        int u = order[i];
+        if (!seen[u]) {
+            count++;
+            dfs2(u);
+        }
+    }
+    return count;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int kosaraju(int n, int[][] edges) {
+    List&lt;Integer&gt;[] adj = new ArrayList[n];
+    List&lt;Integer&gt;[] rev = new ArrayList[n];
+    for (int i = 0; i &lt; n; i++) { adj[i] = new ArrayList&lt;&gt;(); rev[i] = new ArrayList&lt;&gt;(); }
+    for (int[] e : edges) {
+        adj[e[0]].add(e[1]);
+        rev[e[1]].add(e[0]);
+    }
+    boolean[] seen = new boolean[n];
+    List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++)
+        if (!seen[i]) dfs1(i, adj, seen, order);
+    Arrays.fill(seen, false);
+    int count = 0;
+    for (int i = n - 1; i &gt;= 0; i--) {
+        int u = order.get(i);
+        if (!seen[u]) {
+            count++;
+            dfs2(u, rev, seen);
+        }
+    }
+    return count;
+}
+void dfs1(int u, List&lt;Integer&gt;[] adj, boolean[] seen, List&lt;Integer&gt; order) {
+    seen[u] = true;
+    for (int v : adj[u])
+        if (!seen[v]) dfs1(v, adj, seen, order);
+    order.add(u);
+}
+void dfs2(int u, List&lt;Integer&gt;[] rev, boolean[] seen) {
+    seen[u] = true;
+    for (int v : rev[u])
+        if (!seen[v]) dfs2(v, rev, seen);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def kosaraju(n, edges):
+    adj = [[] for _ in range(n)]
+    rev = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        rev[v].append(u)
+    seen = [False] * n
+    order = []
+    def dfs1(u):
+        seen[u] = True
+        for v in adj[u]:
+            if not seen[v]:
+                dfs1(v)
+        order.append(u)
+    def dfs2(u):
+        seen[u] = True
+        for v in rev[u]:
+            if not seen[v]:
+                dfs2(v)
+    for i in range(n):
+        if not seen[i]:
+            dfs1(i)
+    seen = [False] * n
+    count = 0
+    for u in reversed(order):
+        if not seen[u]:
+            count += 1
+            dfs2(u)
+    return count</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Pass 1: original graph.</strong> Run DFS from node 0 to compute finishing times.</li>
+<li><strong>Finishing order recorded.</strong> 4 finishes first, then 3, 2, 1, and 0 last: order = [4, 3, 2, 1, 0].</li>
+<li><strong>Reverse all edges &amp; reset seen.</strong> Flip every u → v into v → u. Iterate order in reverse: 0, 1, 2, 3, 4.</li>
+<li><strong>SCC 1: {0, 1, 2}.</strong> dfs2(0) visits 0 → 2 → 1 and stops (edge 3→1 points inward from 3, so it is blocked!).</li>
+<li><strong>SCC 2: {3}.</strong> dfs2(3) finds neighbor 1 already visited, so {3} is its own SCC.</li>
+<li><strong>SCC 3: {4}.</strong> dfs2(4) finds neighbor 3 already visited, so {4} is the third SCC. Total = 3!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/articulation-point">Articulation Point</a>. Next: <a href="/dsa-visual/p/dp-introduction">Dynamic Programming Introduction</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

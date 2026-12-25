@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement Lower Bound Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Implement Lower Bound, animated step by step with C++, Java and Python code. Given a sorted array of integers and a target x, return the smallest index i…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/implement-lower-bound">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Implement Lower Bound Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Implement Lower Bound, animated step by step with C++, Java and Python code. Given a sorted array of integers and a target x, return the smallest index i…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/implement-lower-bound">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Lower Bound","description":"Implement Lower Bound, animated step by step with C++, Java and Python code. Given a sorted array of integers and a target x, return the smallest index i…","url":"https://www.siddharthsaini.com/dsa-visual/p/implement-lower-bound","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Implement Lower Bound","item":"https://www.siddharthsaini.com/dsa-visual/p/implement-lower-bound"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Implement Lower Bound</h1>
+<p>Striver's A2Z · Easy · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log n) · Space O(1)</p>
+<p>Given a sorted array of integers and a target x, return the smallest index i where nums[i] &gt;= x, or len(nums) if every element is smaller than x.</p>
+<p>Example: <code>nums = [1, 2, 2, 3, 5, 7], x = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Set <code>lo = 0</code> and <code>hi = len(nums)</code> so &quot;past the end&quot; is a valid answer when every item is too small.</li><li>When <code>nums[mid] &gt;= x</code>, <code>mid</code> is a valid answer, or an earlier index might be.</li><li>Keep <code>mid</code> inside the window by pulling <code>hi</code> down to <code>mid</code>.</li><li>When <code>nums[mid] &lt; x</code>, neither <code>mid</code> nor anything left of it can work, so jump <code>lo</code> to <code>mid + 1</code>.</li></ol>
+<p><strong>Remember:</strong> Search candidate indices from 0 through len(nums). Whenever nums[mid] &gt;= x, mid could be the answer so keep it by setting hi = mid; otherwise discard up to mid.</p>
+<h2>C++ solution</h2>
+<pre><code>int lowerBound(vector&lt;int&gt;&amp; nums, int x) {
+    int lo = 0, hi = (int)nums.size();
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt;= x)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int lowerBound(int[] nums, int x) {
+    int lo = 0, hi = nums.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt;= x)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def lowerBound(nums, x):
+    lo, hi = 0, len(nums)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if nums[mid] &gt;= x:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Full search range.</strong> Find the first index where nums[i] &gt;= 2. Setting hi = 6 covers &quot;past the end&quot;.</li>
+<li><strong>nums[3] = 3 &gt;= 2.</strong> Valid candidate. Keep mid by setting hi = 3.</li>
+<li><strong>nums[1] = 2 &gt;= 2.</strong> Valid candidate. Keep mid by setting hi = 1.</li>
+<li><strong>nums[0] = 1 &lt; 2.</strong> Too small. Drop indices 0..0 and move lo = 1.</li>
+<li><strong>Lower bound is 1.</strong> lo == hi == 1, the earliest index with value 2 &gt;= 2.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/count-inversions">Count Inversions</a>. Next: <a href="/dsa-visual/p/implement-upper-bound">Implement Upper Bound</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

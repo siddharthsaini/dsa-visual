@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Check if the i-th bit is set or not Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Check if the i-th bit is set or not, animated step by step with C++, Java and Python code. Given a non-negative integer n and a 0-based bit position i…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/check-ith-bit-set">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Check if the i-th bit is set or not Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Check if the i-th bit is set or not, animated step by step with C++, Java and Python code. Given a non-negative integer n and a 0-based bit position i…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/check-ith-bit-set">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Check if the i-th bit is set or not","description":"Check if the i-th bit is set or not, animated step by step with C++, Java and Python code. Given a non-negative integer n and a 0-based bit position i…","url":"https://www.siddharthsaini.com/dsa-visual/p/check-ith-bit-set","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 8 : Bit Manipulation [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Check if the i-th bit is set or not","item":"https://www.siddharthsaini.com/dsa-visual/p/check-ith-bit-set"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 8 : Bit Manipulation [Concepts &amp; Problems]</p>
+<h1>Check if the i-th bit is set or not</h1>
+<p>Striver's A2Z · Easy · Step 8 : Bit Manipulation [Concepts &amp; Problems] · Time O(1) · Space O(1)</p>
+<p>Given a non-negative integer n and a 0-based bit position i, return True if bit i of n is 1, otherwise False.</p>
+<p>Example: <code>n = 13, i = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Create a mask that has a <code>1</code> only at position <code>i</code> using <code>1 &lt;&lt; i</code>.</li><li>If <code>n &amp; mask</code> is non-zero, bit <code>i</code> of <code>n</code> must be <code>1</code>.</li></ol>
+<p><strong>Remember:</strong> Left-shift <code>1</code> by <code>i</code> to isolate bit <code>i</code>, then check whether <code>(n &amp; mask) != 0</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>bool checkIthBit(int n, int i) {
+    int mask = 1 &lt;&lt; i;
+    return (n &amp; mask) != 0;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public boolean checkIthBit(int n, int i) {
+    int mask = 1 &lt;&lt; i;
+    return (n &amp; mask) != 0;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def checkIthBit(n, i):
+    mask = 1 &lt;&lt; i
+    return (n &amp; mask) != 0</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Inspect n in binary.</strong> <code>n = 13</code> is <code>1101</code>. We want to check bit <code>i = 2</code> (counting from 0 on the right).</li>
+<li><strong>Build mask.</strong> Shift <code>1</code> left by <code>2</code>: <code>mask = 4</code> (<code>0100</code>).</li>
+<li><strong>AND and compare to 0.</strong> <code>13 &amp; 4 = 4</code>, which is non-zero, so bit <code>2</code> is set -&gt; <code>True</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/intro-to-bit-manipulation">Introduction to Bit Manipulation (Theory)</a>. Next: <a href="/dsa-visual/p/check-if-number-is-odd">Check if a number is odd or not</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

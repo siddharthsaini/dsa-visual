@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>All Divisors of a Number Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="All Divisors of a Number, animated step by step with C++, Java and Python code. Given a positive integer n, return all positive divisors of n in ascending…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/all-divisors-of-a-number">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="All Divisors of a Number Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="All Divisors of a Number, animated step by step with C++, Java and Python code. Given a positive integer n, return all positive divisors of n in ascending…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/all-divisors-of-a-number">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"All Divisors of a Number","description":"All Divisors of a Number, animated step by step with C++, Java and Python code. Given a positive integer n, return all positive divisors of n in ascending…","url":"https://www.siddharthsaini.com/dsa-visual/p/all-divisors-of-a-number","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 8 : Bit Manipulation [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"All Divisors of a Number","item":"https://www.siddharthsaini.com/dsa-visual/p/all-divisors-of-a-number"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 8 : Bit Manipulation [Concepts &amp; Problems]</p>
+<h1>All Divisors of a Number</h1>
+<p>Striver's A2Z · Easy · Step 8 : Bit Manipulation [Concepts &amp; Problems] · Time O(√n) · Space O(√n)</p>
+<p>Given a positive integer n, return all positive divisors of n in ascending order.</p>
+<p>Example: <code>n = 36</code></p>
+<h2>The easy way</h2>
+<ol><li>Only loop <code>d</code> from <code>1</code> to <code>sqrt(n)</code>. Every divisor pair has one side <code>&lt;= sqrt(n)</code>.</li><li>If <code>n</code> is a perfect square (<code>d == n // d</code>), skip adding the duplicate partner.</li><li><code>large</code> was collected from biggest down to smallest, so reverse it before appending.</li></ol>
+<p><strong>Remember:</strong> Divisors come in pairs <code>(d, n // d)</code> mirrored around <code>sqrt(n)</code>. Collect small ones in <code>small</code>, large ones in <code>large</code>, avoid duplicating <code>sqrt(n)</code>, reverse <code>large</code>, and concatenate.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; allDivisors(int n) {
+    vector&lt;int&gt; small;
+    vector&lt;int&gt; large;
+    int d = 1;
+    while (d * d &lt;= n) {
+        if (n % d == 0) {
+            small.push_back(d);
+            if (d != n / d) {
+                large.push_back(n / d);
+            }
+        }
+        d++;
+    }
+    reverse(large.begin(), large.end());
+    small.insert(small.end(), large.begin(), large.end());
+    return small;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; allDivisors(int n) {
+    List&lt;Integer&gt; small = new ArrayList&lt;&gt;();
+    List&lt;Integer&gt; large = new ArrayList&lt;&gt;();
+    int d = 1;
+    while (d * d &lt;= n) {
+        if (n % d == 0) {
+            small.add(d);
+            if (d != n / d) {
+                large.add(n / d);
+            }
+        }
+        d++;
+    }
+    Collections.reverse(large);
+    small.addAll(large);
+    return small;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def allDivisors(n):
+    small = []
+    large = []
+    d = 1
+    while d * d &lt;= n:
+        if n % d == 0:
+            small.append(d)
+            if d != n // d:
+                large.append(n // d)
+        d += 1
+    large.reverse()
+    return small + large</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Find all divisors of <code>n = 36</code> by checking pairs <code>(d, n // d)</code> up to <code>sqrt(36) = 6</code>.</li>
+<li><strong>Pair (1, 36).</strong> <code>1</code> divides <code>36</code>. Push <code>1</code> to <code>small</code> and <code>36</code> to <code>large</code>.</li>
+<li><strong>Pair (2, 18).</strong> <code>2</code> divides <code>36</code>. Push <code>2</code> to <code>small</code> and <code>18</code> to <code>large</code>.</li>
+<li><strong>Pair (3, 12).</strong> <code>3</code> divides <code>36</code>. Push <code>3</code> to <code>small</code> and <code>12</code> to <code>large</code>.</li>
+<li><strong>Pair (4, 9).</strong> <code>4</code> divides <code>36</code>. Push <code>4</code> to <code>small</code> and <code>9</code> to <code>large</code>.</li>
+<li><strong>Square root 6.</strong> <code>6 == 36 // 6</code>. Add <code>6</code> only once to avoid a duplicate.</li>
+<li><strong>Reverse large.</strong> Flip <code>large</code> from descending to ascending: <code>[9, 12, 18, 36]</code>.</li>
+<li><strong>Join both halves.</strong> All divisors of <code>36</code>: <code>[1, 2, 3, 4, 6, 9, 12, 18, 36]</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/print-prime-factors">Print Prime Factors of a Number</a>. Next: <a href="/dsa-visual/p/prime-factorisation-sieve">Find Prime Factorisation of a Number using Sieve</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

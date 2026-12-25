@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count Inversions Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Count Inversions, animated step by step with C++, Java and Python code. Count the number of inversion pairs (i, j) such that i &lt; j and nums[i] &gt; nums[j].">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-inversions">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Count Inversions Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Count Inversions, animated step by step with C++, Java and Python code. Count the number of inversion pairs (i, j) such that i &lt; j and nums[i] &gt; nums[j].">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-inversions">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count Inversions","description":"Count Inversions, animated step by step with C++, Java and Python code. Count the number of inversion pairs (i, j) such that i \u003c j and nums[i] > nums[j].","url":"https://www.siddharthsaini.com/dsa-visual/p/count-inversions","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 3 : Solve Problems on Arrays [Easy -> Medium -> Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count Inversions","item":"https://www.siddharthsaini.com/dsa-visual/p/count-inversions"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 3 : Solve Problems on Arrays [Easy -&gt; Medium -&gt; Hard]</p>
+<h1>Count Inversions</h1>
+<p>Striver's A2Z · Medium · Step 3 : Solve Problems on Arrays [Easy -&gt; Medium -&gt; Hard] · Time O(n log n) · Space O(n)</p>
+<p>Count the number of inversion pairs (i, j) such that i &lt; j and nums[i] &gt; nums[j].</p>
+<p>Example: <code>nums = [5, 3, 2, 4, 1]</code></p>
+<h2>The easy way</h2>
+<ol><li>Split the array in half and recursively count inversions inside each sorted half.</li><li>When nums[j] jumps ahead of nums[i], it also jumps ahead of every element in nums[i..mid], adding mid - i + 1 inversions at once.</li><li>Copy the merged tmp slice back into nums[lo..hi] so parent merges receive sorted halves.</li></ol>
+<p><strong>Remember:</strong> Piggyback on merge sort. Whenever a right-half element nums[j] is smaller than left-half nums[i], because the left half is sorted, ALL remaining elements nums[i..mid] form inversions with nums[j].</p>
+<h2>C++ solution</h2>
+<pre><code>long long sortCount(vector&lt;int&gt;&amp; nums, int lo, int hi) {
+    if (lo &gt;= hi) return 0;
+    int mid = lo + (hi - lo) / 2;
+    long long inv = sortCount(nums, lo, mid) + sortCount(nums, mid + 1, hi);
+    vector&lt;int&gt; tmp;
+    int i = lo, j = mid + 1;
+    while (i &lt;= mid &amp;&amp; j &lt;= hi) {
+        if (nums[i] &lt;= nums[j]) {
+            tmp.push_back(nums[i++]);
+        } else {
+            tmp.push_back(nums[j++]);
+            inv += mid - i + 1;
+        }
+    }
+    while (i &lt;= mid) tmp.push_back(nums[i++]);
+    while (j &lt;= hi) tmp.push_back(nums[j++]);
+    for (int k = 0; k &lt; (int)tmp.size(); k++) {
+        nums[lo + k] = tmp[k];
+    }
+    return inv;
+}
+long long countInversions(vector&lt;int&gt;&amp; nums) {
+    return sortCount(nums, 0, (int)nums.size() - 1);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>private long sortCount(int[] nums, int lo, int hi) {
+    if (lo &gt;= hi) return 0;
+    int mid = lo + (hi - lo) / 2;
+    long inv = sortCount(nums, lo, mid) + sortCount(nums, mid + 1, hi);
+    int[] tmp = new int[hi - lo + 1];
+    int i = lo, j = mid + 1, p = 0;
+    while (i &lt;= mid &amp;&amp; j &lt;= hi) {
+        if (nums[i] &lt;= nums[j]) {
+            tmp[p++] = nums[i++];
+        } else {
+            tmp[p++] = nums[j++];
+            inv += mid - i + 1;
+        }
+    }
+    while (i &lt;= mid) tmp[p++] = nums[i++];
+    while (j &lt;= hi) tmp[p++] = nums[j++];
+    for (int k = 0; k &lt; tmp.length; k++) {
+        nums[lo + k] = tmp[k];
+    }
+    return inv;
+}
+public long countInversions(int[] nums) {
+    return sortCount(nums, 0, nums.length - 1);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countInversions(nums):
+    def sortCount(lo, hi):
+        if lo &gt;= hi:
+            return 0
+        mid = (lo + hi) // 2
+        inv = sortCount(lo, mid) + sortCount(mid + 1, hi)
+        tmp = []
+        i = lo
+        j = mid + 1
+        while i &lt;= mid and j &lt;= hi:
+            if nums[i] &lt;= nums[j]:
+                tmp.append(nums[i])
+                i += 1
+            else:
+                tmp.append(nums[j])
+                inv += mid - i + 1
+                j += 1
+        while i &lt;= mid:
+            tmp.append(nums[i])
+            i += 1
+        while j &lt;= hi:
+            tmp.append(nums[j])
+            j += 1
+        for k in range(len(tmp)):
+            nums[lo + k] = tmp[k]
+        return inv
+    return sortCount(0, len(nums) - 1)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start unsorted bars.</strong> Brute force checks all pairs in O(n²). Merge sort counts cross-inversions in O(n log n).</li>
+<li><strong>3 jumps past 1.</strong> Left [5] are all &gt; 3. Add 1 inversion.</li>
+<li><strong>Merged [0..1].</strong> Write back sorted slice [3, 5]. Running total = 1.</li>
+<li><strong>2 jumps past 2.</strong> Left [3, 5] are all &gt; 2. Add 2 inversions.</li>
+<li><strong>Merged [0..2].</strong> Write back sorted slice [2, 3, 5]. Running total = 3.</li>
+<li><strong>1 jumps past 1.</strong> Left [4] are all &gt; 1. Add 1 inversion.</li>
+<li><strong>Merged [3..4].</strong> Write back sorted slice [1, 4]. Running total = 4.</li>
+<li><strong>1 jumps past 3.</strong> Left [2, 3, 5] are all &gt; 1. Add 3 inversions.</li>
+<li><strong>4 jumps past 1.</strong> Left [5] are all &gt; 4. Add 1 inversion.</li>
+<li><strong>Merged [0..4].</strong> Write back sorted slice [1, 2, 3, 4, 5]. Running total = 8.</li>
+<li><strong>Inversions counted.</strong> Sorted array with 8 total inversions found.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-repeating-and-missing-number">Find the repeating and missing number</a>. Next: <a href="/dsa-visual/p/implement-lower-bound">Implement Lower Bound</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

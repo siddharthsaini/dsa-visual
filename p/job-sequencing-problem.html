@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Job sequencing Problem Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Job sequencing Problem, animated step by step with C++, Java and Python code. Each job [deadline, profit] takes 1 unit of time and must finish by its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/job-sequencing-problem">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Job sequencing Problem Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Job sequencing Problem, animated step by step with C++, Java and Python code. Each job [deadline, profit] takes 1 unit of time and must finish by its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/job-sequencing-problem">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Job sequencing Problem","description":"Job sequencing Problem, animated step by step with C++, Java and Python code. Each job [deadline, profit] takes 1 unit of time and must finish by its…","url":"https://www.siddharthsaini.com/dsa-visual/p/job-sequencing-problem","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Job sequencing Problem","item":"https://www.siddharthsaini.com/dsa-visual/p/job-sequencing-problem"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Job sequencing Problem</h1>
+<p>Striver's A2Z · Medium · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n log n + n * maxD) · Space O(maxD)</p>
+<p>Each job [deadline, profit] takes 1 unit of time and must finish by its deadline. Return [jobsDone, maxProfit].</p>
+<p>Example: <code>jobs = [[4, 20], [1, 10], [1, 40], [1, 30]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Always try the highest-profit jobs first.</li><li>Scan backwards from deadline d down to slot 1 so we schedule as late as possible.</li><li>Claim the first free slot found, update count and profit, and break so the job is not placed twice.</li></ol>
+<p><strong>Remember:</strong> Sort jobs by profit descending. Place each job in the latest free slot on or before its deadline so earlier slots stay open for tighter jobs.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; jobSequencing(vector&lt;vector&lt;int&gt;&gt;&amp; jobs) {
+    vector&lt;vector&lt;int&gt;&gt; order = jobs;
+    sort(order.begin(), order.end(), [](auto&amp; a, auto&amp; b) { return a[1] &gt; b[1]; });
+    int maxD = 0;
+    for (auto&amp; j : order) maxD = max(maxD, j[0]);
+    vector&lt;int&gt; slots(maxD + 1, 0);
+    int count = 0;
+    int profit = 0;
+    for (auto&amp; j : order) {
+        int d = j[0], p = j[1];
+        for (int t = d; t &gt;= 1; t--) {
+            if (slots[t] == 0) {
+                slots[t] = p;
+                count++;
+                profit += p;
+                break;
+            }
+        }
+    }
+    return {count, profit};
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] jobSequencing(int[][] jobs) {
+    int[][] order = jobs.clone();
+    Arrays.sort(order, (a, b) -&gt; b[1] - a[1]);
+    int maxD = 0;
+    for (int[] j : order) maxD = Math.max(maxD, j[0]);
+    int[] slots = new int[maxD + 1];
+    int count = 0;
+    int profit = 0;
+    for (int[] j : order) {
+        int d = j[0], p = j[1];
+        for (int t = d; t &gt;= 1; t--) {
+            if (slots[t] == 0) {
+                slots[t] = p;
+                count++;
+                profit += p;
+                break;
+            }
+        }
+    }
+    return new int[]{count, profit};
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def jobSequencing(jobs):
+    order = sorted(jobs, key=lambda x: x[1], reverse=True)
+    maxD = max(j[0] for j in order)
+    slots = [0] * (maxD + 1)
+    count = 0
+    profit = 0
+    for d, p in order:
+        for t in range(d, 0, -1):
+            if slots[t] == 0:
+                slots[t] = p
+                count += 1
+                profit += p
+                break
+    return [count, profit]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Sort by profit.</strong> Sort jobs descending by profit: $40, $30, $20, $10. Slots 1..4 are free.</li>
+<li><strong>Place d1:$40 at slot 1.</strong> Latest free slot &lt;= 1 is 1. Add profit 40 (total 40).</li>
+<li><strong>Skip d1:$30.</strong> No free slot in 1..1. Skip this job.</li>
+<li><strong>Place d4:$20 at slot 4.</strong> Latest free slot &lt;= 4 is 4. Add profit 20 (total 60).</li>
+<li><strong>Skip d1:$10.</strong> No free slot in 1..1. Skip this job.</li>
+<li><strong>Done.</strong> Scheduled 2 jobs for maximum profit 60.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/minimum-railway-platforms">Minimum number of platforms required for a railway</a>. Next: <a href="/dsa-visual/p/shortest-job-first-scheduling">Program for Shortest Job First (or SJF) CPU Scheduling</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

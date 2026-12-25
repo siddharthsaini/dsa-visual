@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Length of Loop in LL Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Length of Loop in LL, animated step by step with C++, Java and Python code. Return the number of nodes inside the cycle of a singly linked list, or 0 if the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/length-of-loop-in-ll">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Length of Loop in LL Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Length of Loop in LL, animated step by step with C++, Java and Python code. Return the number of nodes inside the cycle of a singly linked list, or 0 if the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/length-of-loop-in-ll">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Length of Loop in LL","description":"Length of Loop in LL, animated step by step with C++, Java and Python code. Return the number of nodes inside the cycle of a singly linked list, or 0 if the…","url":"https://www.siddharthsaini.com/dsa-visual/p/length-of-loop-in-ll","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Length of Loop in LL","item":"https://www.siddharthsaini.com/dsa-visual/p/length-of-loop-in-ll"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Length of Loop in LL</h1>
+<p>Striver's A2Z · Medium · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(1)</p>
+<p>Return the number of nodes inside the cycle of a singly linked list, or 0 if the list has no cycle.</p>
+<p>Example: <code>head = 1 → 2 → 3 → 4 → 5 (tail loops back to 2)</code></p>
+<h2>The easy way</h2>
+<ol><li>Run slow by 1 step and fast by 2 steps until they meet or fast hits None.</li><li>Once they collide, start count at 1 for the meeting node itself.</li><li>Walk cur around the cycle until it returns to slow, counting each step.</li></ol>
+<p><strong>Remember:</strong> Use slow (+1) and fast (+2) pointers to detect a meeting node inside the loop. Then walk one full lap from slow back to slow while counting.</p>
+<h2>C++ solution</h2>
+<pre><code>int countNodesInLoop(ListNode* head) {
+    ListNode* slow = head;
+    ListNode* fast = head;
+    while (fast != nullptr &amp;&amp; fast-&gt;next != nullptr) {
+        slow = slow-&gt;next;
+        fast = fast-&gt;next-&gt;next;
+        if (slow == fast) {
+            int count = 1;
+            ListNode* cur = slow-&gt;next;
+            while (cur != slow) {
+                count++;
+                cur = cur-&gt;next;
+            }
+            return count;
+        }
+    }
+    return 0;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int countNodesInLoop(ListNode head) {
+    ListNode slow = head;
+    ListNode fast = head;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) {
+            int count = 1;
+            ListNode cur = slow.next;
+            while (cur != slow) {
+                count++;
+                cur = cur.next;
+            }
+            return count;
+        }
+    }
+    return 0;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countNodesInLoop(head):
+    slow = head
+    fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            count = 1
+            cur = slow.next
+            while cur is not slow:
+                count += 1
+                cur = cur.next
+            return count
+    return 0</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Detect the loop.</strong> Tail <code>5</code> points back to node <code>2</code>. Start <code>slow</code> and <code>fast</code> at <code>1</code>.</li>
+<li><strong>Tortoise +1, Hare +2.</strong> <code>slow</code> → 2, <code>fast</code> → 3.</li>
+<li><strong>Tortoise +1, Hare +2.</strong> <code>slow</code> → 3, <code>fast</code> → 5.</li>
+<li><strong>Tortoise +1, Hare +2.</strong> <code>slow</code> → 4, <code>fast</code> → 3.</li>
+<li><strong>Collision inside loop!.</strong> Both met at node <code>5</code>. Now measure one full lap.</li>
+<li><strong>Start counting.</strong> Fix <code>slow</code> at <code>5</code>, start <code>cur = 2</code> with <code>count = 1</code>.</li>
+<li><strong>Lap step 2.</strong> Node <code>2</code> is in the loop → <code>count = 2</code>.</li>
+<li><strong>Lap step 3.</strong> Node <code>3</code> is in the loop → <code>count = 3</code>.</li>
+<li><strong>Lap step 4.</strong> Node <code>4</code> is in the loop → <code>count = 4</code>.</li>
+<li><strong>Loop length found.</strong> <code>cur</code> returned to <code>slow</code>. Total nodes in cycle: <code>4</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/reverse-a-dll">Reverse a DLL</a>. Next: <a href="/dsa-visual/p/sort-ll-0-1-2">Sort a LL of 0's 1's and 2's by changing links</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

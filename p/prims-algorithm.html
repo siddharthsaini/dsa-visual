@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Prim's Algorithm Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Prim's Algorithm, animated step by step with C++, Java and Python code. Compute the total weight of a connected undirected weighted graph's Minimum Spanning…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/prims-algorithm">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Prim's Algorithm Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Prim's Algorithm, animated step by step with C++, Java and Python code. Compute the total weight of a connected undirected weighted graph's Minimum Spanning…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/prims-algorithm">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Prim's Algorithm","description":"Prim's Algorithm, animated step by step with C++, Java and Python code. Compute the total weight of a connected undirected weighted graph's Minimum Spanning…","url":"https://www.siddharthsaini.com/dsa-visual/p/prims-algorithm","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Prim's Algorithm","item":"https://www.siddharthsaini.com/dsa-visual/p/prims-algorithm"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Prim's Algorithm</h1>
+<p>Striver's A2Z · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(E log V) · Space O(V + E)</p>
+<p>Compute the total weight of a connected undirected weighted graph's Minimum Spanning Tree using Prim's algorithm with a min-heap.</p>
+<p>Example: <code>n = 5, edges = [[0, 1, 2], [0, 3, 6], [1, 2, 3], [1, 3, 8], [1, 4, 5], [2, 4, 7]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Push (0, 0) so the first node joins the tree with zero edge cost.</li><li>Always pop the lightest crossing edge available in the min-heap.</li><li>If u is already in the MST, skip this edge so we never form a cycle.</li><li>Push edges to every unvisited neighbor of u into the heap.</li></ol>
+<p><strong>Remember:</strong> Grow one tree from node 0. Keep candidate edges (weight, node) in a min-heap so each pop picks the cheapest edge leading to an unvisited node in O(E log V).</p>
+<h2>C++ solution</h2>
+<pre><code>int primMST(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;pair&lt;int, int&gt;&gt;&gt; adj(n);
+    for (auto&amp; e : edges) {
+        adj[e[0]].push_back({e[1], e[2]});
+        adj[e[1]].push_back({e[0], e[2]});
+    }
+    vector&lt;bool&gt; seen(n, false);
+    priority_queue&lt;pair&lt;int, int&gt;, vector&lt;pair&lt;int, int&gt;&gt;, greater&lt;&gt;&gt; pq;
+    pq.push({0, 0});
+    int total = 0;
+    while (!pq.empty()) {
+        auto [w, u] = pq.top(); pq.pop();
+        if (seen[u]) continue;
+        seen[u] = true;
+        total += w;
+        for (auto [v, ew] : adj[u]) {
+            if (!seen[v]) pq.push({ew, v});
+        }
+    }
+    return total;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int primMST(int n, int[][] edges) {
+    List&lt;int[]&gt;[] adj = new ArrayList[n];
+    for (int i = 0; i &lt; n; i++) adj[i] = new ArrayList&lt;&gt;();
+    for (int[] e : edges) {
+        adj[e[0]].add(new int[]{e[1], e[2]});
+        adj[e[1]].add(new int[]{e[0], e[2]});
+    }
+    boolean[] seen = new boolean[n];
+    PriorityQueue&lt;int[]&gt; pq = new PriorityQueue&lt;&gt;((a, b) -&gt; a[0] - b[0]);
+    pq.offer(new int[]{0, 0});
+    int total = 0;
+    while (!pq.isEmpty()) {
+        int[] cur = pq.poll();
+        int w = cur[0], u = cur[1];
+        if (seen[u]) continue;
+        seen[u] = true;
+        total += w;
+        for (int[] nxt : adj[u]) {
+            if (!seen[nxt[0]]) pq.offer(new int[]{nxt[1], nxt[0]});
+        }
+    }
+    return total;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def primMST(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v, w in edges:
+        adj[u].append((v, w))
+        adj[v].append((u, w))
+    seen = [False] * n
+    pq = [(0, 0)]
+    total = 0
+    while pq:
+        w, u = heappop(pq)
+        if seen[u]:
+            continue
+        seen[u] = True
+        total += w
+        for v, ew in adj[u]:
+            if not seen[v]:
+                heappush(pq, (ew, v))
+    return total</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start Prim's at node 0.</strong> Push (0, 0) into the min-heap. Total MST weight starts at 0.</li>
+<li><strong>Add node 0 (+0).</strong> Popped (0, 0). Total = 0. Push edges to unvisited neighbors.</li>
+<li><strong>Add node 1 (+2).</strong> Popped (2, 1). Total = 2. Push edges to unvisited neighbors.</li>
+<li><strong>Add node 2 (+3).</strong> Popped (3, 2). Total = 5. Push edges to unvisited neighbors.</li>
+<li><strong>Add node 4 (+5).</strong> Popped (5, 4). Total = 10. Push edges to unvisited neighbors.</li>
+<li><strong>Add node 3 (+6).</strong> Popped (6, 3). Total = 16. Push edges to unvisited neighbors.</li>
+<li><strong>Skip (7, 4).</strong> Node 4 is already in the MST, so edge weight 7 would form a cycle.</li>
+<li><strong>Skip (8, 3).</strong> Node 3 is already in the MST, so edge weight 8 would form a cycle.</li>
+<li><strong>MST finished.</strong> Heap is empty. MST edges sum to 2 + 3 + 5 + 6 = 16.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/minimum-spanning-tree">Minimum Spanning Tree</a>. Next: <a href="/dsa-visual/p/disjoint-set-union-by-rank">Disjoint Set (Union by Rank)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

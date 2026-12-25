@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count Subsets with Sum K (DP - 17) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Count Subsets with Sum K (DP - 17), animated step by step with C++, Java and Python code. Count how many subsets of an array of non-negative integers add up…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-subsets-with-sum-k-dp17">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Count Subsets with Sum K (DP - 17) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Count Subsets with Sum K (DP - 17), animated step by step with C++, Java and Python code. Count how many subsets of an array of non-negative integers add up…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-subsets-with-sum-k-dp17">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count Subsets with Sum K (DP - 17)","description":"Count Subsets with Sum K (DP - 17), animated step by step with C++, Java and Python code. Count how many subsets of an array of non-negative integers add up…","url":"https://www.siddharthsaini.com/dsa-visual/p/count-subsets-with-sum-k-dp17","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count Subsets with Sum K (DP - 17)","item":"https://www.siddharthsaini.com/dsa-visual/p/count-subsets-with-sum-k-dp17"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Count Subsets with Sum K (DP - 17)</h1>
+<p>Striver's A2Z · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n · target) · Space O(n · target)</p>
+<p>Count how many subsets of an array of non-negative integers add up to exactly target.</p>
+<p>Example: <code>nums = [1, 2, 2, 3], target = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>With 0 items, there is exactly 1 subset summing to 0 (the empty set).</li><li>Loop s starting from 0 so zeros double the subset counts properly.</li><li>Add skip ways and take ways together.</li><li>Return dp[n][target].</li></ol>
+<p><strong>Remember:</strong> Same state as Subset Sum, but replace boolean OR with integer addition: dp[i][s] = skip + take. Starting s at 0 also handles zeros correctly.</p>
+<h2>C++ solution</h2>
+<pre><code>int countSubsets(vector&lt;int&gt;&amp; nums, int target) {
+    int n = nums.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n + 1, vector&lt;int&gt;(target + 1, 0));
+    dp[0][0] = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        int x = nums[i - 1];
+        for (int s = 0; s &lt;= target; s++) {
+            int skip = dp[i - 1][s];
+            int take = (x &lt;= s) ? dp[i - 1][s - x] : 0;
+            dp[i][s] = skip + take;
+        }
+    }
+    return dp[n][target];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int countSubsets(int[] nums, int target) {
+    int n = nums.length;
+    int[][] dp = new int[n + 1][target + 1];
+    dp[0][0] = 1;
+    for (int i = 1; i &lt;= n; i++) {
+        int x = nums[i - 1];
+        for (int s = 0; s &lt;= target; s++) {
+            int skip = dp[i - 1][s];
+            int take = (x &lt;= s) ? dp[i - 1][s - x] : 0;
+            dp[i][s] = skip + take;
+        }
+    }
+    return dp[n][target];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countSubsets(nums, target):
+    n = len(nums)
+    dp = [[0] * (target + 1) for _ in range(n + 1)]
+    dp[0][0] = 1
+    for i in range(1, n + 1):
+        x = nums[i - 1]
+        for s in range(target + 1):
+            skip = dp[i - 1][s]
+            take = dp[i - 1][s - x] if x &lt;= s else 0
+            dp[i][s] = skip + take
+    return dp[n][target]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed dp[0][0] = 1.</strong> One empty subset makes sum 0 before considering any element.</li>
+<li><strong>Process item 1.</strong> Row 1: each cell adds skip (above) + take (above, left by 1).</li>
+<li><strong>Process item 2.</strong> Row 2: each cell adds skip (above) + take (above, left by 2).</li>
+<li><strong>Process item 2.</strong> Row 3: each cell adds skip (above) + take (above, left by 2).</li>
+<li><strong>Process item 3.</strong> Row 4: each cell adds skip (above) + take (above, left by 3).</li>
+<li><strong>Count complete.</strong> There are 3 subsets summing to 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/subset-sum-equal-to-target-dp14">Subset sum equal to target (DP- 14)</a>. Next: <a href="/dsa-visual/p/count-partitions-given-diff-dp18">Count Partitions with Given Difference (DP - 18)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

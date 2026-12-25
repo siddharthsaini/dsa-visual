@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find the length of the linkedlist (learn traversal) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find the length of the linkedlist (learn traversal), animated step by step with C++, Java and Python code. Count and return the total number of nodes in a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/length-of-linked-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find the length of the linkedlist (learn traversal) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find the length of the linkedlist (learn traversal), animated step by step with C++, Java and Python code. Count and return the total number of nodes in a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/length-of-linked-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find the length of the linkedlist (learn traversal)","description":"Find the length of the linkedlist (learn traversal), animated step by step with C++, Java and Python code. Count and return the total number of nodes in a…","url":"https://www.siddharthsaini.com/dsa-visual/p/length-of-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find the length of the linkedlist (learn traversal)","item":"https://www.siddharthsaini.com/dsa-visual/p/length-of-linked-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Find the length of the linkedlist (learn traversal)</h1>
+<p>Striver's A2Z · Basic · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(1)</p>
+<p>Count and return the total number of nodes in a singly linked list.</p>
+<p>Example: <code>head = 1 → 2 → 3 → 4 → 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Start count at 0 before visiting any nodes.</li><li>Walk node by node until cur runs past the tail (None).</li><li>Add 1 for every node visited, then move cur to cur.next.</li></ol>
+<p><strong>Remember:</strong> Start a counter at 0 and walk a pointer from head until it becomes None, incrementing the counter at each node.</p>
+<h2>C++ solution</h2>
+<pre><code>int lengthOfLL(ListNode* head) {
+    int count = 0;
+    ListNode* cur = head;
+    while (cur != nullptr) {
+        count++;
+        cur = cur-&gt;next;
+    }
+    return count;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int lengthOfLL(ListNode head) {
+    int count = 0;
+    ListNode cur = head;
+    while (cur != null) {
+        count++;
+        cur = cur.next;
+    }
+    return count;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def lengthOfLL(head):
+    count = 0
+    cur = head
+    while cur:
+        count += 1
+        cur = cur.next
+    return count</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at head.</strong> Set <code>count = 0</code> and <code>cur = head</code> (node <code>1</code>).</li>
+<li><strong>Visit node 1.</strong> Increment <code>count</code> to 1, then step to <code>cur.next</code>.</li>
+<li><strong>Visit node 2.</strong> Increment <code>count</code> to 2, then step to <code>cur.next</code>.</li>
+<li><strong>Visit node 3.</strong> Increment <code>count</code> to 3, then step to <code>cur.next</code>.</li>
+<li><strong>Visit node 4.</strong> Increment <code>count</code> to 4, then step to <code>cur.next</code>.</li>
+<li><strong>Visit node 5.</strong> Increment <code>count</code> to 5, then step to <code>cur.next</code>.</li>
+<li><strong>Reached None.</strong> <code>cur</code> fell off the end. Return <code>count = 5</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/insert-node-in-linked-list">Inserting a node in LinkedList</a>. Next: <a href="/dsa-visual/p/search-element-in-ll">Search an element in the LL</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

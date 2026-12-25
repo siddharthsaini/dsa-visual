@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count occurrences of a number in a sorted array with duplicates Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Count occurrences of a number in a sorted array with duplicates, animated step by step with C++, Java and Python code. Given a sorted array that may contain…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-occurrences-in-sorted-array">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Count occurrences of a number in a sorted array with duplicates Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Count occurrences of a number in a sorted array with duplicates, animated step by step with C++, Java and Python code. Given a sorted array that may contain…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-occurrences-in-sorted-array">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count occurrences of a number in a sorted array with duplicates","description":"Count occurrences of a number in a sorted array with duplicates, animated step by step with C++, Java and Python code. Given a sorted array that may contain…","url":"https://www.siddharthsaini.com/dsa-visual/p/count-occurrences-in-sorted-array","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count occurrences of a number in a sorted array with duplicates","item":"https://www.siddharthsaini.com/dsa-visual/p/count-occurrences-in-sorted-array"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Count occurrences of a number in a sorted array with duplicates</h1>
+<p>Striver's A2Z · Easy · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(log n) · Space O(1)</p>
+<p>Given a sorted array that may contain duplicates and a target x, count how many times x appears in O(log n) time.</p>
+<p>Example: <code>nums = [1, 1, 2, 2, 2, 2, 3], x = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>First search uses <code>&gt;= x</code> to land on <code>first</code>, the start of the <code>x</code> block.</li><li>The second search starts at <code>first</code> since no copy of <code>x</code> can lie before it.</li><li>Second search uses strict <code>&gt; x</code> to land one slot past the last copy of <code>x</code>.</li><li>Subtracting <code>first</code> from the upper bound gives the exact number of occurrences (0 if absent).</li></ol>
+<p><strong>Remember:</strong> Find the lower bound (first index &gt;= x) and the upper bound (first index &gt; x). Their difference is the exact count of x.</p>
+<h2>C++ solution</h2>
+<pre><code>int countOccurrences(vector&lt;int&gt;&amp; nums, int x) {
+    int lo = 0, hi = (int)nums.size();
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt;= x)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    int first = lo;
+    lo = first; hi = (int)nums.size();
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt; x)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo - first;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int countOccurrences(int[] nums, int x) {
+    int lo = 0, hi = nums.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt;= x)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    int first = lo;
+    lo = first; hi = nums.length;
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        if (nums[mid] &gt; x)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo - first;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countOccurrences(nums, x):
+    lo, hi = 0, len(nums)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if nums[mid] &gt;= x:
+            hi = mid
+        else:
+            lo = mid + 1
+    first = lo
+    lo, hi = first, len(nums)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        if nums[mid] &gt; x:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo - first</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Pass 1: lower bound.</strong> Locate the first index where nums[i] &gt;= 2.</li>
+<li><strong>nums[3] = 2 &gt;= 2.</strong> Move hi down to 3.</li>
+<li><strong>nums[1] = 1 &lt; 2.</strong> Move lo up to 2.</li>
+<li><strong>nums[2] = 2 &gt;= 2.</strong> Move hi down to 2.</li>
+<li><strong>first = 2.</strong> Now find the first index strictly greater than 2, starting from index 2.</li>
+<li><strong>nums[4] = 2 &lt;= 2.</strong> Still &lt;= 2. Push lo to 5.</li>
+<li><strong>nums[6] = 3 &gt; 2.</strong> Strictly larger! Pull hi down to 6.</li>
+<li><strong>nums[5] = 2 &lt;= 2.</strong> Still &lt;= 2. Push lo to 6.</li>
+<li><strong>Count = 6 - 2 = 4.</strong> The block [2, 6) holds 4 copies of 2.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/floor-ceil-in-sorted-array">Floor/Ceil in Sorted Array</a>. Next: <a href="/dsa-visual/p/find-array-rotation-count">Find out how many times has an array been rotated</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Book Allocation Problem Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Book Allocation Problem, animated step by step with C++, Java and Python code. Allocate contiguous books to m students so every student gets at least one…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/book-allocation-problem">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Book Allocation Problem Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Book Allocation Problem, animated step by step with C++, Java and Python code. Allocate contiguous books to m students so every student gets at least one…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/book-allocation-problem">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Book Allocation Problem","description":"Book Allocation Problem, animated step by step with C++, Java and Python code. Allocate contiguous books to m students so every student gets at least one…","url":"https://www.siddharthsaini.com/dsa-visual/p/book-allocation-problem","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Book Allocation Problem","item":"https://www.siddharthsaini.com/dsa-visual/p/book-allocation-problem"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Book Allocation Problem</h1>
+<p>Striver's A2Z · Medium · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(n log(sum)) · Space O(1)</p>
+<p>Allocate contiguous books to m students so every student gets at least one book and the maximum pages assigned to any student is minimized. Return -1 if m &gt; len(pages).</p>
+<p>Example: <code>pages = [12, 34, 67, 90], m = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>If there are more students than books, some student gets zero books, so return <code>-1</code>.</li><li>The cap must be at least <code>max(pages)</code> (one book cannot be split) and at most <code>sum(pages)</code>.</li><li>When the next book overflows <code>mid</code>, start a new student carrying that book.</li><li>Using <code>&lt;= m</code> accepts caps that need fewer students too, since books can always be split further.</li></ol>
+<p><strong>Remember:</strong> Binary search the page cap <code>mid</code> from <code>max(pages)</code> to <code>sum(pages)</code>. Greedily pack books onto the current student until adding the next book would exceed <code>mid</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>int allocateBooks(vector&lt;int&gt;&amp; pages, int m) {
+    if (m &gt; (int)pages.size())
+        return -1;
+    int lo = *max_element(pages.begin(), pages.end());
+    int hi = accumulate(pages.begin(), pages.end(), 0);
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int students = 1, cur = 0;
+        for (int p : pages) {
+            if (cur + p &gt; mid) {
+                students++;
+                cur = p;
+            } else {
+                cur += p;
+            }
+        }
+        if (students &lt;= m)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int allocateBooks(int[] pages, int m) {
+    if (m &gt; pages.length)
+        return -1;
+    int lo = 0, hi = 0;
+    for (int p : pages) { lo = Math.max(lo, p); hi += p; }
+    while (lo &lt; hi) {
+        int mid = lo + (hi - lo) / 2;
+        int students = 1, cur = 0;
+        for (int p : pages) {
+            if (cur + p &gt; mid) {
+                students++;
+                cur = p;
+            } else {
+                cur += p;
+            }
+        }
+        if (students &lt;= m)
+            hi = mid;
+        else
+            lo = mid + 1;
+    }
+    return lo;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def allocateBooks(pages, m):
+    if m &gt; len(pages):
+        return -1
+    lo, hi = max(pages), sum(pages)
+    while lo &lt; hi:
+        mid = (lo + hi) // 2
+        students, cur = 1, 0
+        for p in pages:
+            if cur + p &gt; mid:
+                students += 1
+                cur = p
+            else:
+                cur += p
+        if students &lt;= m:
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Page cap range.</strong> Assign contiguous books to 2 students. Search cap in [90, 203].</li>
+<li><strong>Cap 146: 2 students.</strong> Fits within 2 students. Try smaller cap: hi = 146.</li>
+<li><strong>Cap 118: 2 students.</strong> Fits within 2 students. Try smaller cap: hi = 118.</li>
+<li><strong>Cap 104: 3 students.</strong> Needs more than 2 students. Raise lo = 105.</li>
+<li><strong>Cap 111: 3 students.</strong> Needs more than 2 students. Raise lo = 112.</li>
+<li><strong>Cap 115: 2 students.</strong> Fits within 2 students. Try smaller cap: hi = 115.</li>
+<li><strong>Cap 113: 2 students.</strong> Fits within 2 students. Try smaller cap: hi = 113.</li>
+<li><strong>Cap 112: 3 students.</strong> Needs more than 2 students. Raise lo = 113.</li>
+<li><strong>Minimum max pages = 113.</strong> Optimal split: [12, 34, 67] = 113 and [90] = 90.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/aggressive-cows">Aggressive Cows</a>. Next: <a href="/dsa-visual/p/painters-partition">Painter's partition</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

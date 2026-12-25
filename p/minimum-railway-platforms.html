@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum number of platforms required for a railway Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Minimum number of platforms required for a railway, animated step by step with C++, Java and Python code. Given train intervals [arrival, departure], return…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-railway-platforms">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Minimum number of platforms required for a railway Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Minimum number of platforms required for a railway, animated step by step with C++, Java and Python code. Given train intervals [arrival, departure], return…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-railway-platforms">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum number of platforms required for a railway","description":"Minimum number of platforms required for a railway, animated step by step with C++, Java and Python code. Given train intervals [arrival, departure], return…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-railway-platforms","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum number of platforms required for a railway","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-railway-platforms"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>Minimum number of platforms required for a railway</h1>
+<p>Striver's A2Z · Medium · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n log n) · Space O(n)</p>
+<p>Given train intervals [arrival, departure], return the minimum number of railway platforms needed so no train waits (if one arrives when another departs, they need separate platforms).</p>
+<p>Example: <code>trains = [[1, 3], [2, 5], [2, 4], [4, 7], [6, 8]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Only event order matters for counting simultaneous trains, so arrivals and departures can be sorted independently.</li><li>Use &lt;= because a train arriving at the exact departure time still needs its own platform.</li><li>When the earliest departure happens before the next arrival, one platform becomes free.</li></ol>
+<p><strong>Remember:</strong> Sort arrival times and departure times separately. Sweep with two pointers: increment platforms on arrival &lt;= departure, else free one on departure.</p>
+<h2>C++ solution</h2>
+<pre><code>int minPlatforms(vector&lt;vector&lt;int&gt;&gt;&amp; trains) {
+    vector&lt;int&gt; arrs, deps;
+    for (auto&amp; t : trains) { arrs.push_back(t[0]); deps.push_back(t[1]); }
+    sort(arrs.begin(), arrs.end());
+    sort(deps.begin(), deps.end());
+    int i = 0, j = 0, cur = 0, best = 0;
+    while (i &lt; (int)arrs.size()) {
+        if (arrs[i] &lt;= deps[j]) {
+            cur++;
+            if (cur &gt; best) {
+                best = cur;
+            }
+            i++;
+        } else {
+            cur--;
+            j++;
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int minPlatforms(int[][] trains) {
+    int n = trains.length;
+    int[] arrs = new int[n], deps = new int[n];
+    for (int k = 0; k &lt; n; k++) { arrs[k] = trains[k][0]; deps[k] = trains[k][1]; }
+    Arrays.sort(arrs);
+    Arrays.sort(deps);
+    int i = 0, j = 0, cur = 0, best = 0;
+    while (i &lt; n) {
+        if (arrs[i] &lt;= deps[j]) {
+            cur++;
+            if (cur &gt; best) {
+                best = cur;
+            }
+            i++;
+        } else {
+            cur--;
+            j++;
+        }
+    }
+    return best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minPlatforms(trains):
+    arrs = sorted([t[0] for t in trains])
+    deps = sorted([t[1] for t in trains])
+    i = 0
+    j = 0
+    cur = 0
+    best = 0
+    while i &lt; len(arrs):
+        if arrs[i] &lt;= deps[j]:
+            cur += 1
+            if cur &gt; best:
+                best = cur
+            i += 1
+        else:
+            cur -= 1
+            j += 1
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start.</strong> Track sorted arrival and departure sweeps over the train intervals.</li>
+<li><strong>Arrival at 1.</strong> arr 1 &lt;= dep 3: occupy a platform → cur = 1, best = 1.</li>
+<li><strong>Arrival at 2.</strong> arr 2 &lt;= dep 3: occupy a platform → cur = 2, best = 2.</li>
+<li><strong>Arrival at 2.</strong> arr 2 &lt;= dep 3: occupy a platform → cur = 3, best = 3.</li>
+<li><strong>Departure at 3.</strong> dep 3 &lt; next arr 4: free one platform → cur = 2, best = 3.</li>
+<li><strong>Arrival at 4.</strong> arr 4 &lt;= dep 4: occupy a platform → cur = 3, best = 3.</li>
+<li><strong>Departure at 4.</strong> dep 4 &lt; next arr 6: free one platform → cur = 2, best = 3.</li>
+<li><strong>Departure at 5.</strong> dep 5 &lt; next arr 6: free one platform → cur = 1, best = 3.</li>
+<li><strong>Arrival at 6.</strong> arr 6 &lt;= dep 7: occupy a platform → cur = 2, best = 3.</li>
+<li><strong>Done.</strong> Peak simultaneous platforms required = 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/n-meetings-in-one-room">N meetings in one room</a>. Next: <a href="/dsa-visual/p/job-sequencing-problem">Job sequencing Problem</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@ const cpp = (p) => cppLines(p).map((l) => l.text).join('\n').trimEnd();
 const java = (p) => javaLines(p).map((l) => l.text).join('\n').trimEnd();
 const cut = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…');
 
-const HOME_DESC = 'All 75 LeetCode 75 problems and 251 unique Striver A2Z DSA problems as animated, step-by-step walkthroughs. Plain-English explanations with C++, Java and Python solutions. Free, no sign-up.';
+const HOME_DESC = 'All 75 LeetCode 75 problems and 420 Striver A2Z DSA entries (251 LeetCode + 169 non-LeetCode) as animated, step-by-step walkthroughs. Plain-English explanations with C++, Java and Python solutions. Free, no sign-up.';
 const desc = (p) => cut(`${p.title}, animated step by step with C++, Java and Python code. ${plain(p.ask)}`, 158);
 
 function head({ title, description, path, type, data }) {
@@ -27,7 +27,7 @@ function head({ title, description, path, type, data }) {
   <link rel="canonical" href="${SITE}${path}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="${type}">
-  <meta property="og:site_name" content="Leet 75, Step by Step">
+  <meta property="og:site_name" content="DSA Visual">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${SITE}${path}">
@@ -54,11 +54,11 @@ function page(meta, body) {
 fs.mkdirSync(new URL('p/', root), { recursive: true });
 EVERY.forEach((p, i) => {
   const prev = EVERY[i - 1], next = EVERY[i + 1], steps = stepsOf(p);
-  const sheetLabel = p.sheet === 'a2z' ? "Striver's A2Z DSA" : 'Leet 75, Step by Step';
+  const label = p.nonLc ? p.title : `${p.title} (LeetCode ${p.n})`;
   const data = [
-    { '@type': 'LearningResource', name: `${p.title} (LeetCode ${p.n})`, description: desc(p), url: url(p), inLanguage: 'en', isAccessibleForFree: true,
+    { '@type': 'LearningResource', name: label, description: desc(p), url: url(p), inLanguage: 'en', isAccessibleForFree: true,
       learningResourceType: 'Interactive walkthrough', educationalLevel: p.diff, teaches: p.topic, image: `${SITE}/og.png`,
-      isPartOf: { '@type': 'WebSite', name: sheetLabel, url: SITE + '/' } },
+      isPartOf: { '@type': 'WebSite', name: 'DSA Visual', url: SITE + '/' } },
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'All problems', item: SITE + '/' },
       { '@type': 'ListItem', position: 2, name: p.title, item: url(p) }] },
@@ -67,7 +67,7 @@ EVERY.forEach((p, i) => {
 <article class="doc">
 <p><a href="${link('/')}">All problems</a> / ${esc(p.topic)}</p>
 <h1>${esc(p.title)}</h1>
-<p>LeetCode ${p.n} · ${p.diff} · ${esc(p.topic)} · Time ${esc(p.time)} · Space ${esc(p.space)}</p>
+<p>${p.nonLc ? "Striver's A2Z" : `LeetCode ${p.n}`} · ${p.diff} · ${esc(p.topic)} · Time ${esc(p.time)} · Space ${esc(p.space)}</p>
 <p>${fmt(p.ask)}</p>
 <p>Example: <code>${esc(p.input)}</code></p>
 <h2>The easy way</h2>
@@ -90,7 +90,7 @@ EVERY.forEach((p, i) => {
 const topics = TOPICS.map((t) => [t, ALL.filter((p) => p.topic === t)]).filter(([, ps]) => ps.length);
 const a2zSteps = A2Z_STEPS.map((s) => [s, A2Z_ALL.filter((e) => e.step === s)]).filter(([, ps]) => ps.length);
 write('index.html', page({ title: HOME_TITLE, description: HOME_DESC, path: '/', type: 'website', data: [
-  { '@type': 'WebSite', name: 'Leet 75, Step by Step', url: SITE + '/', description: HOME_DESC, inLanguage: 'en' },
+  { '@type': 'WebSite', name: 'DSA Visual', url: SITE + '/', description: HOME_DESC, inLanguage: 'en' },
   { '@type': 'ItemList', name: 'LeetCode 75 problems', numberOfItems: ALL.length, itemListElement: ALL.map((p) => ({ '@type': 'ListItem', position: p.pos, name: p.title, url: url(p) })) },
   { '@type': 'ItemList', name: "Striver's A2Z DSA Sheet", numberOfItems: A2Z_ALL.length, itemListElement: A2Z_ALL.map((e) => ({ '@type': 'ListItem', position: e.pos, name: e.title, url: url(e.p) })) },
 ] }, `
@@ -101,7 +101,7 @@ write('index.html', page({ title: HOME_TITLE, description: HOME_DESC, path: '/',
 <h2>LeetCode 75</h2>
 ${topics.map(([t, ps]) => `<h3>${esc(t)}</h3>\n<ul>${ps.map((p) => `<li><a href="${link('/p/' + p.slug)}">${esc(p.title)}</a> (LeetCode ${p.n}, ${p.diff})</li>`).join('')}</ul>`).join('\n')}
 <h2>Striver's A2Z DSA Sheet</h2>
-${a2zSteps.map(([s, ps]) => `<h3>${esc(s)}</h3>\n<ul>${ps.map((e) => `<li><a href="${link('/p/' + e.slug)}">${esc(e.title)}</a> (LeetCode ${e.n}, ${e.diff})</li>`).join('')}</ul>`).join('\n')}
+${a2zSteps.map(([s, ps]) => `<h3>${esc(s)}</h3>\n<ul>${ps.map((e) => `<li><a href="${link('/p/' + e.slug)}">${esc(e.title)}</a> (${e.nonLc ? "A2Z, " : `LeetCode ${e.n}, `}${e.diff})</li>`).join('')}</ul>`).join('\n')}
 </div>`));
 
 // ---------- Spot the pattern ----------
@@ -123,9 +123,9 @@ ${TOPICS.filter((t) => SPOT.some((z) => z.t === t)).map((t) => `<h2>${esc(t)}</h
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[SITE + '/', SITE + '/spot', ...EVERY.map(url)].map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 
-const intro = `# Leet 75 & Striver's A2Z, Step by Step\n\n> ${HOME_DESC}\n\nEach lesson has a short plain-English explanation, a C++, Java and Python solution, time and space complexity, and a step-by-step run of an example. Add \`#4\` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.\n`;
-write('llms.txt', `${intro}\nEverything in one file: ${SITE}/llms-full.txt\n\nPractice choosing a pattern: ${SITE}/spot\n\n# LeetCode 75\n\n${topics.map(([t, ps]) => `## ${t}\n\n${ps.map((p) => `- [${p.title}](${url(p)}): LeetCode ${p.n}, ${p.diff}. ${plain(p.idea)}`).join('\n')}`).join('\n\n')}\n\n# Striver's A2Z DSA Sheet\n\n${a2zSteps.map(([s, ps]) => `## ${s}\n\n${ps.map((e) => `- [${e.title}](${url(e.p)}): LeetCode ${e.n}, ${e.diff}. ${plain(e.p.idea)}`).join('\n')}`).join('\n\n')}\n`);
-write('llms-full.txt', `${intro}\n${EVERY.map((p) => `## ${p.title} (LeetCode ${p.n})
+const intro = `# DSA Visual, Step by Step\n\n> ${HOME_DESC}\n\nEach lesson has a short plain-English explanation, a C++, Java and Python solution, time and space complexity, and a step-by-step run of an example. Add \`#4\` to a lesson address to open its fourth step. An independent study aid, not affiliated with LeetCode.\n`;
+write('llms.txt', `${intro}\nEverything in one file: ${SITE}/llms-full.txt\n\nPractice choosing a pattern: ${SITE}/spot\n\n# LeetCode 75\n\n${topics.map(([t, ps]) => `## ${t}\n\n${ps.map((p) => `- [${p.title}](${url(p)}): LeetCode ${p.n}, ${p.diff}. ${plain(p.idea)}`).join('\n')}`).join('\n\n')}\n\n# Striver's A2Z DSA Sheet\n\n${a2zSteps.map(([s, ps]) => `## ${s}\n\n${ps.map((e) => `- [${e.title}](${url(e.p)}): ${e.nonLc ? "A2Z" : `LeetCode ${e.n}`}, ${e.diff}. ${plain(e.p.idea)}`).join('\n')}`).join('\n\n')}\n`);
+write('llms-full.txt', `${intro}\n${EVERY.map((p) => `## ${p.title}${p.nonLc ? '' : ` (LeetCode ${p.n})`}
 
 Page: ${url(p)}
 Topic: ${p.topic}. Difficulty: ${p.diff}. Time: ${p.time}. Space: ${p.space}.

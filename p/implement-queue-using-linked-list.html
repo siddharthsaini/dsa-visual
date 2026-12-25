@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement queue using Linkedlist Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Implement queue using Linkedlist, animated step by step with C++, Java and Python code. Build an unbounded FIFO queue (push, pop, front, isEmpty) using a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-linked-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Implement queue using Linkedlist Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Implement queue using Linkedlist, animated step by step with C++, Java and Python code. Build an unbounded FIFO queue (push, pop, front, isEmpty) using a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-linked-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement queue using Linkedlist","description":"Implement queue using Linkedlist, animated step by step with C++, Java and Python code. Build an unbounded FIFO queue (push, pop, front, isEmpty) using a…","url":"https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Implement queue using Linkedlist","item":"https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-linked-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Implement queue using Linkedlist</h1>
+<p>Striver's A2Z · Basic · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(1) per operation · Space O(n)</p>
+<p>Build an unbounded FIFO queue (<code>push</code>, <code>pop</code>, <code>front</code>, <code>isEmpty</code>) using a singly linked list with <code>head</code> and <code>tail</code> pointers.</p>
+<p>Example: <code>push(10), push(20), pop(), pop(), push(30), front(), pop(), isEmpty()</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep both <code>head</code> (oldest node) and <code>tail</code> (newest node) so pushes and pops are both O(1).</li><li>When empty, set both <code>head</code> and <code>tail</code> to the new node. Otherwise chain <code>tail.next = node</code> and move <code>tail</code>.</li><li>When popping the last node makes <code>head</code> become <code>None</code>, also reset <code>tail = None</code> so the next push starts cleanly.</li><li>Because we keep <code>size</code>, <code>isEmpty</code> is a single comparison.</li></ol>
+<p><strong>Remember:</strong> Insert new nodes at <code>tail</code> and remove from <code>head</code>. When removing the last node leaves <code>head == None</code>, reset <code>tail = None</code> too.</p>
+<h2>C++ solution</h2>
+<pre><code>class LinkedQueue {
+    struct Node {
+        int val;
+        Node* next;
+        Node(int v) : val(v), next(nullptr) {}
+    };
+    Node* head = nullptr;
+    Node* tail = nullptr;
+    int size = 0;
+public:
+    void push(int x) {
+        Node* node = new Node(x);
+        if (!tail) {
+            head = node;
+            tail = node;
+        } else {
+            tail-&gt;next = node;
+            tail = node;
+        }
+        size++;
+    }
+    int pop() {
+        if (!head)
+            return -1;
+        int val = head-&gt;val;
+        Node* tmp = head;
+        head = head-&gt;next;
+        delete tmp;
+        if (!head)
+            tail = nullptr;
+        size--;
+        return val;
+    }
+    int front() {
+        if (!head)
+            return -1;
+        return head-&gt;val;
+    }
+    bool isEmpty() {
+        return size == 0;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class LinkedQueue {
+    class Node {
+        int val;
+        Node next;
+        Node(int v) { val = v; }
+    }
+    Node head = null;
+    Node tail = null;
+    int size = 0;
+    void push(int x) {
+        Node node = new Node(x);
+        if (tail == null) {
+            head = node;
+            tail = node;
+        } else {
+            tail.next = node;
+            tail = node;
+        }
+        size++;
+    }
+    int pop() {
+        if (head == null)
+            return -1;
+        int val = head.val;
+        head = head.next;
+        if (head == null)
+            tail = null;
+        size--;
+        return val;
+    }
+    int front() {
+        if (head == null)
+            return -1;
+        return head.val;
+    }
+    boolean isEmpty() {
+        return size == 0;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class LinkedQueue:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self.size = 0
+    def push(self, x):
+        node = Node()
+        node.val = x
+        if self.tail is None:
+            self.head = node
+            self.tail = node
+        else:
+            self.tail.next = node
+            self.tail = node
+        self.size += 1
+    def pop(self):
+        if self.head is None:
+            return -1
+        val = self.head.val
+        self.head = self.head.next
+        if self.head is None:
+            self.tail = None
+        self.size -= 1
+        return val
+    def front(self):
+        if self.head is None:
+            return -1
+        return self.head.val
+    def isEmpty(self):
+        return self.size == 0
+
+class Node:
+    def __init__(self):
+        self.val = 0
+        self.next = None</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty queue.</strong> head = None, tail = None, size = 0.</li>
+<li><strong>push(10).</strong> Queue was empty, so both head and tail point to node(10).</li>
+<li><strong>push(20).</strong> Link tail.next -&gt; 20 and advance tail to 20.</li>
+<li><strong>pop() -&gt; 10.</strong> Read head (10) and advance head to 20. Now head and tail both point to 20.</li>
+<li><strong>pop() -&gt; 20 (reset tail).</strong> head becomes None, so we also set tail = None to avoid a dangling tail.</li>
+<li><strong>push(30).</strong> Because tail was reset to None, push sets both head and tail to 30.</li>
+<li><strong>front() -&gt; 30.</strong> Return head.val = 30 without changing pointers.</li>
+<li><strong>pop() -&gt; 30, isEmpty() -&gt; True.</strong> Both pointers return to None and size reaches 0.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/implement-stack-using-linked-list">Implement stack using Linkedlist</a>. Next: <a href="/dsa-visual/p/infix-to-postfix">Infix to Postfix Conversion using Stack</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

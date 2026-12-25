@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Convert Infix To Prefix Notation Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Convert Infix To Prefix Notation, animated step by step with C++, Java and Python code. Convert an infix expression s into prefix (Polish) notation.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/infix-to-prefix">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Convert Infix To Prefix Notation Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Convert Infix To Prefix Notation, animated step by step with C++, Java and Python code. Convert an infix expression s into prefix (Polish) notation.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/infix-to-prefix">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Convert Infix To Prefix Notation","description":"Convert Infix To Prefix Notation, animated step by step with C++, Java and Python code. Convert an infix expression s into prefix (Polish) notation.","url":"https://www.siddharthsaini.com/dsa-visual/p/infix-to-prefix","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Convert Infix To Prefix Notation","item":"https://www.siddharthsaini.com/dsa-visual/p/infix-to-prefix"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Convert Infix To Prefix Notation</h1>
+<p>Striver's A2Z · Medium · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(n) · Space O(n)</p>
+<p>Convert an infix expression <code>s</code> into prefix (Polish) notation.</p>
+<p>Example: <code>s = &quot;a+b*(c-d)&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Reverse the infix string and flip <code>(</code> into <code>)</code> and <code>)</code> into <code>(</code> so bracket nesting stays valid.</li><li>Run postfix conversion, flipping the tie-break: pop ties only for <code>^</code>, and use strictly higher <code>&gt;</code> for <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>.</li><li>Reverse the produced postfix output to get the exact prefix notation.</li></ol>
+<p><strong>Remember:</strong> Reverse <code>s</code> and swap <code>(</code> with <code>)</code>. Run infix-to-postfix with the associativity rule flipped (pop strictly higher precedence for left-associative ops; pop <code>&gt;=</code> for <code>^</code>). Reverse the result.</p>
+<h2>C++ solution</h2>
+<pre><code>string infixToPrefix(string s) {
+    auto prec = [](char c) {
+        if (c == '^') return 3;
+        if (c == '*' || c == '/') return 2;
+        if (c == '+' || c == '-') return 1;
+        return 0;
+    };
+    string rev;
+    for (int i = (int)s.size() - 1; i &gt;= 0; i--) {
+        if (s[i] == '(') rev.push_back(')');
+        else if (s[i] == ')') rev.push_back('(');
+        else rev.push_back(s[i]);
+    }
+    stack&lt;char&gt; st;
+    string out;
+    for (char c : rev) {
+        if (isalnum(c)) {
+            out.push_back(c);
+        } else if (c == '(') {
+            st.push(c);
+        } else if (c == ')') {
+            while (!st.empty() &amp;&amp; st.top() != '(') {
+                out.push_back(st.top()); st.pop();
+            }
+            st.pop();
+        } else {
+            while (!st.empty() &amp;&amp; st.top() != '(' &amp;&amp; (prec(st.top()) &gt; prec(c) || (prec(st.top()) == prec(c) &amp;&amp; c == '^'))) {
+                out.push_back(st.top()); st.pop();
+            }
+            st.push(c);
+        }
+    }
+    while (!st.empty()) {
+        out.push_back(st.top()); st.pop();
+    }
+    reverse(out.begin(), out.end());
+    return out;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>String infixToPrefix(String s) {
+    Map&lt;Character, Integer&gt; prec = Map.of('^', 3, '*', 2, '/', 2, '+', 1, '-', 1);
+    StringBuilder rev = new StringBuilder();
+    for (int i = s.length() - 1; i &gt;= 0; i--) {
+        char c = s.charAt(i);
+        if (c == '(') rev.append(')');
+        else if (c == ')') rev.append('(');
+        else rev.append(c);
+    }
+    Deque&lt;Character&gt; st = new ArrayDeque&lt;&gt;();
+    StringBuilder out = new StringBuilder();
+    for (char c : rev.toString().toCharArray()) {
+        if (Character.isLetterOrDigit(c)) {
+            out.append(c);
+        } else if (c == '(') {
+            st.push(c);
+        } else if (c == ')') {
+            while (!st.isEmpty() &amp;&amp; st.peek() != '(')
+                out.append(st.pop());
+            st.pop();
+        } else {
+            while (!st.isEmpty() &amp;&amp; st.peek() != '(' &amp;&amp; (prec.getOrDefault(st.peek(), 0) &gt; prec.getOrDefault(c, 0) || (prec.getOrDefault(st.peek(), 0) == prec.getOrDefault(c, 0) &amp;&amp; c == '^')))
+                out.append(st.pop());
+            st.push(c);
+        }
+    }
+    while (!st.isEmpty())
+        out.append(st.pop());
+    return out.reverse().toString();
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def infixToPrefix(s):
+    prec = {&quot;^&quot;: 3, &quot;*&quot;: 2, &quot;/&quot;: 2, &quot;+&quot;: 1, &quot;-&quot;: 1}
+    rev = []
+    for c in reversed(s):
+        if c == &quot;(&quot;:
+            rev.append(&quot;)&quot;)
+        elif c == &quot;)&quot;:
+            rev.append(&quot;(&quot;)
+        else:
+            rev.append(c)
+    st = []
+    out = []
+    for c in rev:
+        if c.isalnum():
+            out.append(c)
+        elif c == &quot;(&quot;:
+            st.append(c)
+        elif c == &quot;)&quot;:
+            while st and st[-1] != &quot;(&quot;:
+                out.append(st.pop())
+            st.pop()
+        else:
+            while st and st[-1] != &quot;(&quot; and (prec.get(st[-1], 0) &gt; prec.get(c, 0) or (prec.get(st[-1], 0) == prec.get(c, 0) and c == &quot;^&quot;)):
+                out.append(st.pop())
+            st.append(c)
+    while st:
+        out.append(st.pop())
+    out.reverse()
+    return &quot;&quot;.join(out)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Step 1: reverse &amp; swap brackets.</strong> &quot;a+b*(c-d)&quot; becomes &quot;(d-c)*b+a&quot;.</li>
+<li><strong>Read '('.</strong> Push &quot;(&quot; boundary onto st.</li>
+<li><strong>Read 'd' (operand).</strong> Append 'd' to out.</li>
+<li><strong>Read '-' (operator).</strong> Push '-' onto st.</li>
+<li><strong>Read 'c' (operand).</strong> Append 'c' to out.</li>
+<li><strong>Read ')'.</strong> Pop [-] to out and discard '('.</li>
+<li><strong>Read '*' (operator).</strong> Push '*' onto st.</li>
+<li><strong>Read 'b' (operand).</strong> Append 'b' to out.</li>
+<li><strong>Read '+' (operator).</strong> Pop [*], then push '+'.</li>
+<li><strong>Read 'a' (operand).</strong> Append 'a' to out.</li>
+<li><strong>Step 2: flush stack.</strong> Intermediate output before reverse is &quot;dc-b*a+&quot;.</li>
+<li><strong>Step 3: reverse output.</strong> Reversing &quot;dc-b*a+&quot; gives prefix &quot;+a*b-cd&quot;.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/postfix-to-infix">Postfix to Infix</a>. Next: <a href="/dsa-visual/p/next-smaller-element">Next Smaller Element</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

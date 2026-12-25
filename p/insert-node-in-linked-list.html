@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Inserting a node in LinkedList Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Inserting a node in LinkedList, animated step by step with C++, Java and Python code. Insert a new node with value val at the front (head) of a singly…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/insert-node-in-linked-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Inserting a node in LinkedList Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Inserting a node in LinkedList, animated step by step with C++, Java and Python code. Insert a new node with value val at the front (head) of a singly…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/insert-node-in-linked-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Inserting a node in LinkedList","description":"Inserting a node in LinkedList, animated step by step with C++, Java and Python code. Insert a new node with value val at the front (head) of a singly…","url":"https://www.siddharthsaini.com/dsa-visual/p/insert-node-in-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Inserting a node in LinkedList","item":"https://www.siddharthsaini.com/dsa-visual/p/insert-node-in-linked-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Inserting a node in LinkedList</h1>
+<p>Striver's A2Z · Basic · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(1) · Space O(1)</p>
+<p>Insert a new node with value val at the front (head) of a singly linked list and return the new head.</p>
+<p>Example: <code>head = 2 → 3 → 4, val = 1</code></p>
+<h2>The easy way</h2>
+<ol><li>Build a fresh node holding val.</li><li>Connect the new node in front of the old head.</li><li>Return the new node because it is now the first node.</li></ol>
+<p><strong>Remember:</strong> Create the new node, point its next arrow at the current head, and return the new node as the updated head.</p>
+<h2>C++ solution</h2>
+<pre><code>ListNode* insertAtHead(ListNode* head, int val) {
+    ListNode* node = new ListNode(val);
+    node-&gt;next = head;
+    return node;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public ListNode insertAtHead(ListNode head, int val) {
+    ListNode node = new ListNode(val);
+    node.next = head;
+    return node;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def insertAtHead(head, val):
+    node = ListNode(val)
+    node.next = head
+    return node</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Existing list.</strong> We want to prepend value <code>1</code> in front of <code>head</code> (node <code>2</code>).</li>
+<li><strong>Allocate new node.</strong> Create a detached node holding <code>1</code>.</li>
+<li><strong>Point node.next to head.</strong> Set <code>node.next = head</code> so <code>1</code> connects to <code>2 → 3 → 4</code>.</li>
+<li><strong>Return new head.</strong> Return <code>node</code> as the updated head in O(1) time.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/intro-to-singly-linked-list">Introduction to LinkedList, learn about struct, and how is node represented</a>. Next: <a href="/dsa-visual/p/length-of-linked-list">Find the length of the linkedlist (learn traversal)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

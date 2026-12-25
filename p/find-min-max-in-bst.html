@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Find Min/Max in BST Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Find Min/Max in BST, animated step by step with C++, Java and Python code. Return [minVal, maxVal] for a binary search tree (or [] if the tree is empty).">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/find-min-max-in-bst">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Find Min/Max in BST Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Find Min/Max in BST, animated step by step with C++, Java and Python code. Return [minVal, maxVal] for a binary search tree (or [] if the tree is empty).">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/find-min-max-in-bst">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Find Min/Max in BST","description":"Find Min/Max in BST, animated step by step with C++, Java and Python code. Return [minVal, maxVal] for a binary search tree (or [] if the tree is empty).","url":"https://www.siddharthsaini.com/dsa-visual/p/find-min-max-in-bst","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Find Min/Max in BST","item":"https://www.siddharthsaini.com/dsa-visual/p/find-min-max-in-bst"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Find Min/Max in BST</h1>
+<p>Striver's A2Z · Basic · Step 14 : Binary Search Trees [Concept and Problems] · Time O(height) · Space O(1)</p>
+<p>Return [minVal, maxVal] for a binary search tree (or [] if the tree is empty).</p>
+<p>Example: <code>root = [8, 4, 12, 2, 6, 10, 14]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep walking left until cur.left is empty — that node holds the minimum.</li><li>Save the minimum in lo and reset cur back to root.</li><li>Keep walking right until cur.right is empty — that node holds the maximum.</li></ol>
+<p><strong>Remember:</strong> In a BST, smaller values always lie to the left and larger values always lie to the right. Follow left pointers to the end for the minimum, and right pointers to the end for the maximum.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; minMaxBST(TreeNode* root) {
+    if (!root)
+        return {};
+    TreeNode* cur = root;
+    while (cur-&gt;left)
+        cur = cur-&gt;left;
+    int lo = cur-&gt;val;
+    cur = root;
+    while (cur-&gt;right)
+        cur = cur-&gt;right;
+    return {lo, cur-&gt;val};
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int[] minMaxBST(TreeNode root) {
+    if (root == null)
+        return new int[0];
+    TreeNode cur = root;
+    while (cur.left != null)
+        cur = cur.left;
+    int lo = cur.val;
+    cur = root;
+    while (cur.right != null)
+        cur = cur.right;
+    return new int[] {lo, cur.val};
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minMaxBST(root):
+    if not root:
+        return []
+    cur = root
+    while cur.left:
+        cur = cur.left
+    lo = cur.val
+    cur = root
+    while cur.right:
+        cur = cur.right
+    return [lo, cur.val]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at root 8.</strong> Find the minimum on the far left and the maximum on the far right.</li>
+<li><strong>Go left to 4.</strong> 8 has a left child, so move left to 4.</li>
+<li><strong>Minimum found: 2.</strong> 4.left is 2, and 2.left is empty. Save lo = 2.</li>
+<li><strong>Reset to root 8.</strong> Start again from root to search rightward for the maximum.</li>
+<li><strong>Go right to 12 → 14.</strong> Follow right links: 8 → 12 → 14. 14.right is empty.</li>
+<li><strong>Return [2, 14].</strong> Done! Minimum is 2 and maximum is 14.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/intro-to-bst">Introduction to Binary Search Tree</a>. Next: <a href="/dsa-visual/p/ceil-in-bst">Ceil in a Binary Search Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

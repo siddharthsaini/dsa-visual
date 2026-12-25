@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>3-d DP : Ninja and his friends (DP-13) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="3-d DP : Ninja and his friends (DP-13), animated step by step with C++, Java and Python code. Two friends start at top corners (0, 0) and (0, C − 1) of a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/ninja-and-his-friends-dp13">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="3-d DP : Ninja and his friends (DP-13) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="3-d DP : Ninja and his friends (DP-13), animated step by step with C++, Java and Python code. Two friends start at top corners (0, 0) and (0, C − 1) of a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/ninja-and-his-friends-dp13">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"3-d DP : Ninja and his friends (DP-13)","description":"3-d DP : Ninja and his friends (DP-13), animated step by step with C++, Java and Python code. Two friends start at top corners (0, 0) and (0, C − 1) of a…","url":"https://www.siddharthsaini.com/dsa-visual/p/ninja-and-his-friends-dp13","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"3-d DP : Ninja and his friends (DP-13)","item":"https://www.siddharthsaini.com/dsa-visual/p/ninja-and-his-friends-dp13"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>3-d DP : Ninja and his friends (DP-13)</h1>
+<p>Striver's A2Z · Hard · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(R · C²) · Space O(C²)</p>
+<p>Two friends start at top corners (0, 0) and (0, C − 1) of a grid. Each step both move down 1 row and left, straight, or right by 1 column. If they land on the same cell, count it once. Maximize total chocolates collected.</p>
+<p>Example: <code>grid = [[2, 3, 1], [3, 4, 2], [1, 2, 5]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Seed the bottom row: if j1 == j2 collect once, otherwise add both cells.</li><li>Move upward row by row; compute today’s chocolates val for pair (j1, j2).</li><li>Try all 9 next-row column pairs (j1+d1, j2+d2) and keep the maximum total.</li><li>The friends start at (0, 0) and (0, C - 1), so return dp[0][C - 1].</li></ol>
+<p><strong>Remember:</strong> Both friends are always on the same row r, so state is (r, j1, j2). Fill bottom-up using a 2D table dp[j1][j2] for the current row and transition from the 9 move pairs on row r + 1.</p>
+<h2>C++ solution</h2>
+<pre><code>int cherryPickup(vector&lt;vector&lt;int&gt;&gt;&amp; g) {
+    int R = g.size(), C = g[0].size();
+    vector&lt;vector&lt;int&gt;&gt; dp(C, vector&lt;int&gt;(C, 0));
+    for (int j1 = 0; j1 &lt; C; j1++) {
+        for (int j2 = 0; j2 &lt; C; j2++) {
+            dp[j1][j2] = (j1 == j2) ? g[R - 1][j1] : g[R - 1][j1] + g[R - 1][j2];
+        }
+    }
+    for (int r = R - 2; r &gt;= 0; r--) {
+        vector&lt;vector&lt;int&gt;&gt; nxt(C, vector&lt;int&gt;(C, 0));
+        for (int j1 = 0; j1 &lt; C; j1++) {
+            for (int j2 = 0; j2 &lt; C; j2++) {
+                int val = (j1 == j2) ? g[r][j1] : g[r][j1] + g[r][j2];
+                int best = -1;
+                for (int d1 = -1; d1 &lt;= 1; d1++) {
+                    for (int d2 = -1; d2 &lt;= 1; d2++) {
+                        int nj1 = j1 + d1, nj2 = j2 + d2;
+                        if (nj1 &gt;= 0 &amp;&amp; nj1 &lt; C &amp;&amp; nj2 &gt;= 0 &amp;&amp; nj2 &lt; C) {
+                            best = max(best, val + dp[nj1][nj2]);
+                        }
+                    }
+                }
+                nxt[j1][j2] = best;
+            }
+        }
+        dp = nxt;
+    }
+    return dp[0][C - 1];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int cherryPickup(int[][] g) {
+    int R = g.length, C = g[0].length;
+    int[][] dp = new int[C][C];
+    for (int j1 = 0; j1 &lt; C; j1++) {
+        for (int j2 = 0; j2 &lt; C; j2++) {
+            dp[j1][j2] = (j1 == j2) ? g[R - 1][j1] : g[R - 1][j1] + g[R - 1][j2];
+        }
+    }
+    for (int r = R - 2; r &gt;= 0; r--) {
+        int[][] nxt = new int[C][C];
+        for (int j1 = 0; j1 &lt; C; j1++) {
+            for (int j2 = 0; j2 &lt; C; j2++) {
+                int val = (j1 == j2) ? g[r][j1] : g[r][j1] + g[r][j2];
+                int best = -1;
+                for (int d1 = -1; d1 &lt;= 1; d1++) {
+                    for (int d2 = -1; d2 &lt;= 1; d2++) {
+                        int nj1 = j1 + d1, nj2 = j2 + d2;
+                        if (nj1 &gt;= 0 &amp;&amp; nj1 &lt; C &amp;&amp; nj2 &gt;= 0 &amp;&amp; nj2 &lt; C) {
+                            best = Math.max(best, val + dp[nj1][nj2]);
+                        }
+                    }
+                }
+                nxt[j1][j2] = best;
+            }
+        }
+        dp = nxt;
+    }
+    return dp[0][C - 1];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def cherryPickup(g):
+    R, C = len(g), len(g[0])
+    dp = [[0] * C for _ in range(C)]
+    for j1 in range(C):
+        for j2 in range(C):
+            dp[j1][j2] = g[R - 1][j1] if j1 == j2 else g[R - 1][j1] + g[R - 1][j2]
+    for r in range(R - 2, -1, -1):
+        nxt = [[0] * C for _ in range(C)]
+        for j1 in range(C):
+            for j2 in range(C):
+                val = g[r][j1] if j1 == j2 else g[r][j1] + g[r][j2]
+                best = -1
+                for d1 in (-1, 0, 1):
+                    for d2 in (-1, 0, 1):
+                        nj1, nj2 = j1 + d1, j2 + d2
+                        if 0 &lt;= nj1 &lt; C and 0 &lt;= nj2 &lt; C:
+                            best = max(best, val + dp[nj1][nj2])
+                nxt[j1][j2] = best
+        dp = nxt
+    return dp[0][C - 1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed bottom row (r = 2).</strong> For each pair (j1, j2), same cell counts once; different cells add both values.</li>
+<li><strong>Fold row 1.</strong> Each dp[j1][j2] picks the best of 9 transitions into row 2.</li>
+<li><strong>Fold row 0.</strong> Each dp[j1][j2] picks the best of 9 transitions into row 1.</li>
+<li><strong>Top corners result.</strong> Starting at (0, 0) and (0, 2) yields dp[0][2] = 17.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/ninjas-training-dp7">Ninja's Training (DP 7)</a>. Next: <a href="/dsa-visual/p/subset-sum-equal-to-target-dp14">Subset sum equal to target (DP- 14)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

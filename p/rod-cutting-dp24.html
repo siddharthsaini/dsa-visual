@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Rod Cutting Problem | (DP - 24) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Rod Cutting Problem | (DP - 24), animated step by step with C++, Java and Python code. A rod of length n can be cut into integer pieces. Piece length k…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/rod-cutting-dp24">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Rod Cutting Problem | (DP - 24) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Rod Cutting Problem | (DP - 24), animated step by step with C++, Java and Python code. A rod of length n can be cut into integer pieces. Piece length k…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/rod-cutting-dp24">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Rod Cutting Problem | (DP - 24)","description":"Rod Cutting Problem | (DP - 24), animated step by step with C++, Java and Python code. A rod of length n can be cut into integer pieces. Piece length k…","url":"https://www.siddharthsaini.com/dsa-visual/p/rod-cutting-dp24","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Rod Cutting Problem | (DP - 24)","item":"https://www.siddharthsaini.com/dsa-visual/p/rod-cutting-dp24"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Rod Cutting Problem | (DP - 24)</h1>
+<p>Striver's A2Z · Medium · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n²) · Space O(n)</p>
+<p>A rod of length n can be cut into integer pieces. Piece length k sells for prices[k − 1]. Maximize total revenue.</p>
+<p>Example: <code>prices = [2, 5, 7, 8, 10]</code></p>
+<h2>The easy way</h2>
+<ol><li>A rod of length 0 yields revenue 0, so start dp[0] = 0.</li><li>For each rod length, try every possible first piece size cut = 1..length.</li><li>Add that piece’s price to the optimal revenue of the remaining length - cut.</li><li>Return dp[n].</li></ol>
+<p><strong>Remember:</strong> This is Unbounded Knapsack in disguise: capacity is rod length n, piece sizes are 1..n. dp[L] tries every first cut k from 1 to L and takes max(prices[k − 1] + dp[L − k]).</p>
+<h2>C++ solution</h2>
+<pre><code>int rodCutting(vector&lt;int&gt;&amp; prices) {
+    int n = prices.size();
+    vector&lt;int&gt; dp(n + 1, 0);
+    for (int length = 1; length &lt;= n; length++) {
+        int best = 0;
+        for (int cut = 1; cut &lt;= length; cut++) {
+            best = max(best, prices[cut - 1] + dp[length - cut]);
+        }
+        dp[length] = best;
+    }
+    return dp[n];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int rodCutting(int[] prices) {
+    int n = prices.length;
+    int[] dp = new int[n + 1];
+    for (int length = 1; length &lt;= n; length++) {
+        int best = 0;
+        for (int cut = 1; cut &lt;= length; cut++) {
+            best = Math.max(best, prices[cut - 1] + dp[length - cut]);
+        }
+        dp[length] = best;
+    }
+    return dp[n];
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def rodCutting(prices):
+    n = len(prices)
+    dp = [0] * (n + 1)
+    for length in range(1, n + 1):
+        best = 0
+        for cut in range(1, length + 1):
+            best = max(best, prices[cut - 1] + dp[length - cut])
+        dp[length] = best
+    return dp[n]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed dp[0] = 0.</strong> For each length L, try cutting off a piece of size k (1..L) and reuse <code>dp[L − k]</code>.</li>
+<li><strong>Length 1.</strong> Best first cut k=1: prices[0] (2) + dp[0] (0) = 2.</li>
+<li><strong>Length 2.</strong> Best first cut k=2: prices[1] (5) + dp[0] (0) = 5.</li>
+<li><strong>Length 3.</strong> Best first cut k=1: prices[0] (2) + dp[2] (5) = 7.</li>
+<li><strong>Length 4.</strong> Best first cut k=2: prices[1] (5) + dp[2] (5) = 10.</li>
+<li><strong>Length 5.</strong> Best first cut k=1: prices[0] (2) + dp[4] (10) = 12.</li>
+<li><strong>Best revenue.</strong> Maximum revenue for rod of length 5 is 12.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/unbounded-knapsack-dp23">Unbounded Knapsack (DP - 23)</a>. Next: <a href="/dsa-visual/p/print-longest-common-subsequence-dp26">Print Longest Common Subsequence | (DP - 26)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

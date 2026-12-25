@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Matrix Chain Multiplication|(DP-48) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Matrix Chain Multiplication|(DP-48), animated step by step with C++, Java and Python code. Matrix Ai has dimensions dims[i − 1] × dims[i]. Use top-down…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/matrix-chain-multiplication-dp48">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Matrix Chain Multiplication|(DP-48) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Matrix Chain Multiplication|(DP-48), animated step by step with C++, Java and Python code. Matrix Ai has dimensions dims[i − 1] × dims[i]. Use top-down…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/matrix-chain-multiplication-dp48">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Matrix Chain Multiplication|(DP-48)","description":"Matrix Chain Multiplication|(DP-48), animated step by step with C++, Java and Python code. Matrix Ai has dimensions dims[i − 1] × dims[i]. Use top-down…","url":"https://www.siddharthsaini.com/dsa-visual/p/matrix-chain-multiplication-dp48","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 16 : Dynamic Programming [Patterns and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Matrix Chain Multiplication|(DP-48)","item":"https://www.siddharthsaini.com/dsa-visual/p/matrix-chain-multiplication-dp48"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 16 : Dynamic Programming [Patterns and Problems]</p>
+<h1>Matrix Chain Multiplication|(DP-48)</h1>
+<p>Striver's A2Z · Hard · Step 16 : Dynamic Programming [Patterns and Problems] · Time O(n³) · Space O(n²)</p>
+<p>Matrix Ai has dimensions dims[i − 1] × dims[i]. Use top-down memoized DP to find the minimum scalar multiplications needed to multiply the chain.</p>
+<p>Example: <code>dims = [10, 20, 30, 40]</code></p>
+<h2>The easy way</h2>
+<ol><li>A single matrix (i == j) needs 0 multiplications.</li><li>Return dp[i][j] right away when already solved.</li><li>Split [i, j] at k: add left cost, right cost, and merge cost dims[i−1]·dims[k]·dims[j].</li><li>Call solve(1, n - 1) covering all n - 1 matrices.</li></ol>
+<p><strong>Remember:</strong> Split interval [i, j] at every partition point k (i ≤ k &lt; j). Cost is solve(i, k) + solve(k + 1, j) + dims[i − 1] · dims[k] · dims[j]. Memoize in dp[i][j].</p>
+<h2>C++ solution</h2>
+<pre><code>int mcmMemo(vector&lt;int&gt;&amp; dims) {
+    int n = dims.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n, vector&lt;int&gt;(n, -1));
+    function&lt;int(int,int)&gt; solve = [&amp;](int i, int j) {
+        if (i == j) return 0;
+        if (dp[i][j] != -1) return dp[i][j];
+        int best = INT_MAX;
+        for (int k = i; k &lt; j; k++) {
+            int cost = dims[i - 1] * dims[k] * dims[j] + solve(i, k) + solve(k + 1, j);
+            best = min(best, cost);
+        }
+        return dp[i][j] = best;
+    };
+    return solve(1, n - 1);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int mcmMemo(int[] dims) {
+    int n = dims.length;
+    int[][] dp = new int[n][n];
+    for (int[] row : dp) Arrays.fill(row, -1);
+    return solve(1, n - 1, dims, dp);
+}
+int solve(int i, int j, int[] dims, int[][] dp) {
+    if (i == j) return 0;
+    if (dp[i][j] != -1) return dp[i][j];
+    int best = Integer.MAX_VALUE;
+    for (int k = i; k &lt; j; k++) {
+        int cost = dims[i - 1] * dims[k] * dims[j] + solve(i, k, dims, dp) + solve(k + 1, j, dims, dp);
+        best = Math.min(best, cost);
+    }
+    return dp[i][j] = best;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def mcmMemo(dims):
+    n = len(dims)
+    dp = [[-1] * n for _ in range(n)]
+    def solve(i, j):
+        if i == j:
+            return 0
+        if dp[i][j] != -1:
+            return dp[i][j]
+        best = inf
+        for k in range(i, j):
+            cost = dims[i - 1] * dims[k] * dims[j] + solve(i, k) + solve(k + 1, j)
+            best = min(best, cost)
+        dp[i][j] = best
+        return best
+    return solve(1, n - 1)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>3 matrices to multiply.</strong> A1 = 10×20, A2 = 20×30, A3 = 30×40. We call <code>solve(1, 3)</code> and cache into <code>dp[i][j]</code>.</li>
+<li><strong>Base cases.</strong> Single matrices need 0 multiplications along the diagonal.</li>
+<li><strong>Memo solve(1, 2).</strong> AB = 10 · 20 · 30 = 6000.</li>
+<li><strong>Memo solve(2, 3).</strong> BC = 20 · 30 · 40 = 24000.</li>
+<li><strong>Memo solve(1, 3).</strong> k=1: 0+24000+8000=32000; k=2: 6000+0+12000=18000. Best = 18000!</li></ol>
+<p>Previous: <a href="/dsa-visual/p/longest-bitonic-subsequence-dp46">Longest Bitonic Subsequence |(DP-46)</a>. Next: <a href="/dsa-visual/p/matrix-chain-multiplication-bottom-up-dp49">Matrix Chain Multiplication | Bottom-Up|(DP-49)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

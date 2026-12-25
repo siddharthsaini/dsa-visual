@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>GCD Or HCF Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="GCD Or HCF, animated step by step with C++, Java and Python code. Find the greatest common divisor (highest common factor) of two non-negative integers.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/gcd-or-hcf">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="GCD Or HCF Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="GCD Or HCF, animated step by step with C++, Java and Python code. Find the greatest common divisor (highest common factor) of two non-negative integers.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/gcd-or-hcf">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"GCD Or HCF","description":"GCD Or HCF, animated step by step with C++, Java and Python code. Find the greatest common divisor (highest common factor) of two non-negative integers.","url":"https://www.siddharthsaini.com/dsa-visual/p/gcd-or-hcf","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"GCD Or HCF","item":"https://www.siddharthsaini.com/dsa-visual/p/gcd-or-hcf"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>GCD Or HCF</h1>
+<p>Striver's A2Z · Basic · Step 1 : Learn the basics · Time O(log min(a, b)) · Space O(1)</p>
+<p>Find the greatest common divisor (highest common factor) of two non-negative integers.</p>
+<p>Example: <code>a = 48, b = 18</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep looping while the second number is not 0.</li><li>Take the remainder of a divided by b, then shift (b, remainder) into (a, b).</li><li>When b hits 0, a is the greatest common divisor.</li></ol>
+<p><strong>Remember:</strong> Euclidean algorithm: replacing (a, b) with (b, a % b) preserves their gcd while shrinking the pair rapidly until b reaches 0.</p>
+<h2>C++ solution</h2>
+<pre><code>int findGcd(int a, int b) {
+    while (b &gt; 0) {
+        int rem = a % b;
+        a = b;
+        b = rem;
+    }
+    return a;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int findGcd(int a, int b) {
+    while (b &gt; 0) {
+        int rem = a % b;
+        a = b;
+        b = rem;
+    }
+    return a;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findGcd(a, b):
+    while b &gt; 0:
+        rem = a % b
+        a = b
+        b = rem
+    return a</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with (48, 18).</strong> Any common divisor of <code>a</code> and <code>b</code> also divides <code>a % b</code>. So we replace <code>(a, b)</code> with <code>(b, a % b)</code>.</li>
+<li><strong>48 % 18 = 12.</strong> Remainder is 12. Next pair will be (18, 12).</li>
+<li><strong>Shift to (18, 12).</strong> <code>a</code> takes old <code>b</code>, and <code>b</code> takes the remainder.</li>
+<li><strong>18 % 12 = 6.</strong> Remainder is 6. Next pair will be (12, 6).</li>
+<li><strong>Shift to (12, 6).</strong> <code>a</code> takes old <code>b</code>, and <code>b</code> takes the remainder.</li>
+<li><strong>12 % 6 = 0.</strong> Remainder is 0. Next pair will be (6, 0).</li>
+<li><strong>Shift to (6, 0).</strong> <code>a</code> takes old <code>b</code>, and <code>b</code> takes the remainder.</li>
+<li><strong>GCD found.</strong> <code>b</code> is 0, so the loop ends. The GCD is <code>a = 6</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/count-digits">Count Digits</a>. Next: <a href="/dsa-visual/p/print-all-divisors">Print all Divisors</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Understand recursion by print something N times Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Understand recursion by print something N times, animated step by step with C++, Java and Python code. Use recursion (no loops) to emit &quot;Hi&quot; exactly n…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/understand-recursion-print-n-times">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Understand recursion by print something N times Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Understand recursion by print something N times, animated step by step with C++, Java and Python code. Use recursion (no loops) to emit &quot;Hi&quot; exactly n…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/understand-recursion-print-n-times">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Understand recursion by print something N times","description":"Understand recursion by print something N times, animated step by step with C++, Java and Python code. Use recursion (no loops) to emit \"Hi\" exactly n…","url":"https://www.siddharthsaini.com/dsa-visual/p/understand-recursion-print-n-times","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Understand recursion by print something N times","item":"https://www.siddharthsaini.com/dsa-visual/p/understand-recursion-print-n-times"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>Understand recursion by print something N times</h1>
+<p>Striver's A2Z · Basic · Step 1 : Learn the basics · Time O(n) · Space O(n)</p>
+<p>Use recursion (no loops) to emit &quot;Hi&quot; exactly n times. We collect the outputs into a list so it can be checked.</p>
+<p>Example: <code>n = 4</code></p>
+<h2>The easy way</h2>
+<ol><li>If the counter has reached n, stop recursing.</li><li>Add one &quot;Hi&quot; and call the function again with cnt + 1.</li><li>Start from 0 and return everything collected.</li></ol>
+<p><strong>Remember:</strong> Every recursive function needs a base case that stops the calls and a step that moves a counter closer to that base case.</p>
+<h2>C++ solution</h2>
+<pre><code>void go(int cnt, int n, vector&lt;string&gt;&amp; out) {
+    if (cnt == n) {
+        return;
+    }
+    out.push_back(&quot;Hi&quot;);
+    go(cnt + 1, n, out);
+}
+vector&lt;string&gt; printNTimes(int n) {
+    vector&lt;string&gt; out;
+    go(0, n, out);
+    return out;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>private void go(int cnt, int n, List&lt;String&gt; out) {
+    if (cnt == n) {
+        return;
+    }
+    out.add(&quot;Hi&quot;);
+    go(cnt + 1, n, out);
+}
+public List&lt;String&gt; printNTimes(int n) {
+    List&lt;String&gt; out = new ArrayList&lt;&gt;();
+    go(0, n, out);
+    return out;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def printNTimes(n):
+    out = []
+    def go(cnt):
+        if cnt == n:
+            return
+        out.append(&quot;Hi&quot;)
+        go(cnt + 1)
+    go(0)
+    return out</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at go(0).</strong> We call <code>go(0)</code> with an empty output list and empty call stack.</li>
+<li><strong>Frame go(0).</strong> cnt (0) != 4, so append &quot;Hi&quot; and prepare to call <code>go(1)</code>.</li>
+<li><strong>Frame go(1).</strong> cnt (1) != 4, so append &quot;Hi&quot; and prepare to call <code>go(2)</code>.</li>
+<li><strong>Frame go(2).</strong> cnt (2) != 4, so append &quot;Hi&quot; and prepare to call <code>go(3)</code>.</li>
+<li><strong>Frame go(3).</strong> cnt (3) != 4, so append &quot;Hi&quot; and prepare to call <code>go(4)</code>.</li>
+<li><strong>Base case go(4).</strong> cnt == 4! Stop recursing and start unwinding the call stack.</li>
+<li><strong>Done.</strong> Every frame returns cleanly. We collected &quot;Hi&quot; 4 times.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/check-for-prime">Check for Prime</a>. Next: <a href="/dsa-visual/p/print-name-n-times-recursion">Print name N times using recursion</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

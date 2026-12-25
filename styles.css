@@ -84,6 +84,7 @@ main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
 .card.done .tick { color: var(--ok); font-weight: 700; }
 .diff { font: 700 12px var(--mono); padding: 2px 8px; border-radius: 99px; }
 .diff.easy { background: var(--ok-soft); color: var(--ok); }
+.diff.basic { background: var(--accent-soft); color: var(--accent); }
 .diff.medium { background: var(--on-soft); color: #a86b00; }
 [data-theme="dark"] .diff.medium { color: var(--on); }
 .diff.hard { background: var(--bad-soft); color: var(--bad); }

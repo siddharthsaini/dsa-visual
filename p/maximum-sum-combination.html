@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Maximum Sum Combination Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Maximum Sum Combination, animated step by step with C++, Java and Python code. Given two integer arrays a and b of equal length and an integer k, return the…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/maximum-sum-combination">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Maximum Sum Combination Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Maximum Sum Combination, animated step by step with C++, Java and Python code. Given two integer arrays a and b of equal length and an integer k, return the…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/maximum-sum-combination">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Maximum Sum Combination","description":"Maximum Sum Combination, animated step by step with C++, Java and Python code. Given two integer arrays a and b of equal length and an integer k, return the…","url":"https://www.siddharthsaini.com/dsa-visual/p/maximum-sum-combination","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Maximum Sum Combination","item":"https://www.siddharthsaini.com/dsa-visual/p/maximum-sum-combination"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Maximum Sum Combination</h1>
+<p>Striver's A2Z · Medium · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(n log n + k log k) · Space O(k)</p>
+<p>Given two integer arrays a and b of equal length and an integer k, return the k largest pair sums a[i] + b[j] in descending order.</p>
+<p>Example: <code>a = [1, 4, 2, 3], b = [2, 5, 1, 6], k = 4</code></p>
+<h2>The easy way</h2>
+<ol><li>Sort both arrays descending so the guaranteed largest sum is sa[0] + sb[0].</li><li>After popping (i, j), only its two immediate neighbors (i + 1, j) and (i, j + 1) can be next largest.</li><li>Track visited index pairs in a set so (1, 1) is never pushed twice from both (1, 0) and (0, 1).</li></ol>
+<p><strong>Remember:</strong> Sort both arrays descending. Use a max-heap starting at (0, 0) and a visited set so each popped pair (i, j) expands only to (i + 1, j) and (i, j + 1).</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; maxSumCombos(vector&lt;int&gt;&amp; a, vector&lt;int&gt;&amp; b, int k) {
+    vector&lt;int&gt; sa = a, sb = b;
+    sort(sa.rbegin(), sa.rend());
+    sort(sb.rbegin(), sb.rend());
+    int n = sa.size();
+    priority_queue&lt;tuple&lt;int, int, int&gt;&gt; heap;
+    heap.push({sa[0] + sb[0], 0, 0});
+    set&lt;pair&lt;int, int&gt;&gt; seen;
+    seen.insert({0, 0});
+    vector&lt;int&gt; out;
+    for (int t = 0; t &lt; k; t++) {
+        auto [sum, i, j] = heap.top(); heap.pop();
+        out.push_back(sum);
+        if (i + 1 &lt; n &amp;&amp; !seen.count({i + 1, j})) {
+            seen.insert({i + 1, j});
+            heap.push({sa[i + 1] + sb[j], i + 1, j});
+        }
+        if (j + 1 &lt; n &amp;&amp; !seen.count({i, j + 1})) {
+            seen.insert({i, j + 1});
+            heap.push({sa[i] + sb[j + 1], i, j + 1});
+        }
+    }
+    return out;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>List&lt;Integer&gt; maxSumCombos(int[] a, int[] b, int k) {
+    Integer[] sa = Arrays.stream(a).boxed().sorted(Collections.reverseOrder()).toArray(Integer[]::new);
+    Integer[] sb = Arrays.stream(b).boxed().sorted(Collections.reverseOrder()).toArray(Integer[]::new);
+    int n = sa.length;
+    PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;((x, y) -&gt; y[0] - x[0]);
+    heap.add(new int[]{sa[0] + sb[0], 0, 0});
+    Set&lt;String&gt; seen = new HashSet&lt;&gt;();
+    seen.add(&quot;0,0&quot;);
+    List&lt;Integer&gt; out = new ArrayList&lt;&gt;();
+    for (int t = 0; t &lt; k; t++) {
+        int[] top = heap.poll();
+        int sum = top[0], i = top[1], j = top[2];
+        out.add(sum);
+        if (i + 1 &lt; n &amp;&amp; seen.add((i + 1) + &quot;,&quot; + j)) {
+            heap.add(new int[]{sa[i + 1] + sb[j], i + 1, j});
+        }
+        if (j + 1 &lt; n &amp;&amp; seen.add(i + &quot;,&quot; + (j + 1))) {
+            heap.add(new int[]{sa[i] + sb[j + 1], i, j + 1});
+        }
+    }
+    return out;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxSumCombos(a, b, k):
+    sa = sorted(a, reverse=True)
+    sb = sorted(b, reverse=True)
+    n = len(sa)
+    heap = []
+    heappush(heap, (-(sa[0] + sb[0]), 0, 0))
+    seen = set()
+    seen.add((0, 0))
+    out = []
+    for _ in range(k):
+        neg, i, j = heappop(heap)
+        out.append(-neg)
+        if i + 1 &lt; n and (i + 1, j) not in seen:
+            seen.add((i + 1, j))
+            heappush(heap, (-(sa[i + 1] + sb[j]), i + 1, j))
+        if j + 1 &lt; n and (i, j + 1) not in seen:
+            seen.add((i, j + 1))
+            heappush(heap, (-(sa[i] + sb[j + 1]), i, j + 1))
+    return out</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Seed (0, 0).</strong> Sort both arrays descending. Push the top pair (0, 0) with sum 4 + 6 = 10.</li>
+<li><strong>Pop 10 from (0,0).</strong> Append 4 + 6 = 10. Push (1,0)=9, (0,1)=9.</li>
+<li><strong>Pop 9 from (1,0).</strong> Append 3 + 6 = 9. Push (2,0)=8, (1,1)=8.</li>
+<li><strong>Pop 9 from (0,1).</strong> Append 4 + 5 = 9. Push (0,2)=6.</li>
+<li><strong>Pop 8 from (2,0).</strong> Append 2 + 6 = 8. Push (3,0)=7, (2,1)=7.</li>
+<li><strong>Done.</strong> Collected the top 4 pair sums in descending order: [10, 9, 9, 8].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/connect-n-ropes-min-cost">Connect n ropes with minimal cost</a>. Next: <a href="/dsa-visual/p/fractional-knapsack">Fractional Knapsack Problem</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

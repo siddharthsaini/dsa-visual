@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Disjoint Set (Union by Size) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Disjoint Set (Union by Size), animated step by step with C++, Java and Python code. Maintain n disjoint sets supporting [&quot;U&quot;, u, v] (union by size with path…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/disjoint-set-union-by-size">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Disjoint Set (Union by Size) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Disjoint Set (Union by Size), animated step by step with C++, Java and Python code. Maintain n disjoint sets supporting [&quot;U&quot;, u, v] (union by size with path…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/disjoint-set-union-by-size">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Disjoint Set (Union by Size)","description":"Disjoint Set (Union by Size), animated step by step with C++, Java and Python code. Maintain n disjoint sets supporting [\"U\", u, v] (union by size with path…","url":"https://www.siddharthsaini.com/dsa-visual/p/disjoint-set-union-by-size","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Disjoint Set (Union by Size)","item":"https://www.siddharthsaini.com/dsa-visual/p/disjoint-set-union-by-size"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Disjoint Set (Union by Size)</h1>
+<p>Striver's A2Z · Easy · Step 15 : Graphs [Concepts &amp; Problems] · Time O(α(n)) amortized · Space O(n)</p>
+<p>Maintain n disjoint sets supporting [&quot;U&quot;, u, v] (union by size with path compression) and [&quot;F&quot;, u, v] (same component check). Return [answers, size].</p>
+<p>Example: <code>n = 5, ops = [[&quot;U&quot;,0,1], [&quot;U&quot;,1,2], [&quot;F&quot;,0,2], [&quot;U&quot;,3,4], [&quot;F&quot;,2,4], [&quot;U&quot;,2,3], [&quot;F&quot;,0,4]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Every singleton component starts with size 1.</li><li>Attach the smaller tree underneath the larger root so the depth stays logarithmic.</li><li>Add the entire size of the absorbed tree to the winning root.</li><li>Use find(u) == find(v) so path compression resolves deep chains.</li></ol>
+<p><strong>Remember:</strong> Track the number of nodes in each root’s component. Always attach the smaller component under the larger root and add the smaller size onto the larger root.</p>
+<h2>C++ solution</h2>
+<pre><code>struct DSU {
+    vector&lt;int&gt; parent, size;
+    DSU(int n) : parent(n), size(n, 1) {
+        iota(parent.begin(), parent.end(), 0);
+    }
+    int find(int x) {
+        if (parent[x] != x)
+            parent[x] = find(parent[x]);
+        return parent[x];
+    }
+    void unite(int x, int y) {
+        int rx = find(x), ry = find(y);
+        if (rx == ry) return;
+        if (size[rx] &lt; size[ry]) {
+            parent[rx] = ry;
+            size[ry] += size[rx];
+        } else {
+            parent[ry] = rx;
+            size[rx] += size[ry];
+        }
+    }
+};
+pair&lt;vector&lt;bool&gt;, vector&lt;int&gt;&gt; dsuBySize(int n, vector&lt;tuple&lt;string, int, int&gt;&gt;&amp; ops) {
+    DSU dsu(n);
+    vector&lt;bool&gt; ans;
+    for (auto&amp; [op, u, v] : ops) {
+        if (op == &quot;U&quot;) dsu.unite(u, v);
+        else ans.push_back(dsu.find(u) == dsu.find(v));
+    }
+    return {ans, dsu.size};
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public Object[] dsuBySize(int n, Object[][] ops) {
+    int[] parent = new int[n];
+    int[] size = new int[n];
+    for (int i = 0; i &lt; n; i++) { parent[i] = i; size[i] = 1; }
+    List&lt;Boolean&gt; ans = new ArrayList&lt;&gt;();
+    for (Object[] op : ops) {
+        String kind = (String) op[0];
+        int u = (int) op[1], v = (int) op[2];
+        if (kind.equals(&quot;U&quot;)) union(u, v, parent, size);
+        else ans.add(find(u, parent) == find(v, parent));
+    }
+    return new Object[]{ans, size};
+}
+int find(int x, int[] parent) {
+    if (parent[x] != x)
+        parent[x] = find(parent[x], parent);
+    return parent[x];
+}
+void union(int x, int y, int[] parent, int[] size) {
+    int rx = find(x, parent), ry = find(y, parent);
+    if (rx == ry) return;
+    if (size[rx] &lt; size[ry]) {
+        parent[rx] = ry;
+        size[ry] += size[rx];
+    } else {
+        parent[ry] = rx;
+        size[rx] += size[ry];
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def dsuBySize(n, ops):
+    parent = list(range(n))
+    size = [1] * n
+    def find(x):
+        if parent[x] != x:
+            parent[x] = find(parent[x])
+        return parent[x]
+    def union(x, y):
+        rx, ry = find(x), find(y)
+        if rx == ry:
+            return
+        if size[rx] &lt; size[ry]:
+            parent[rx] = ry
+            size[ry] += size[rx]
+        else:
+            parent[ry] = rx
+            size[rx] += size[ry]
+    ans = []
+    for op, u, v in ops:
+        if op == &quot;U&quot;:
+            union(u, v)
+        else:
+            ans.append(find(u) == find(v))
+    return [ans, size]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Initial sets.</strong> Each node starts as its own component with size 1.</li>
+<li><strong>Union(0, 1).</strong> Merged components of 0 and 1. Updated sizes: [2, 1, 1, 1, 1].</li>
+<li><strong>Union(1, 2).</strong> Merged components of 0 and 2. Updated sizes: [3, 1, 1, 1, 1].</li>
+<li><strong>Find(0, 2) → True.</strong> Path compression links visited nodes to their root: connected.</li>
+<li><strong>Union(3, 4).</strong> Merged components of 3 and 4. Updated sizes: [3, 1, 1, 2, 1].</li>
+<li><strong>Find(2, 4) → False.</strong> Path compression links visited nodes to their root: separate.</li>
+<li><strong>Union(2, 3).</strong> Merged components of 0 and 3. Updated sizes: [5, 1, 1, 2, 1].</li>
+<li><strong>Find(0, 4) → True.</strong> Path compression links visited nodes to their root: connected.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/disjoint-set-union-by-rank">Disjoint Set (Union by Rank)</a>. Next: <a href="/dsa-visual/p/kruskals-algorithm">Kruskal's Algorithm</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

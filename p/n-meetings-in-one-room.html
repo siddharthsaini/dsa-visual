@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>N meetings in one room Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="N meetings in one room, animated step by step with C++, Java and Python code. Given meeting intervals [start, end], return the maximum number of…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/n-meetings-in-one-room">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="N meetings in one room Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="N meetings in one room, animated step by step with C++, Java and Python code. Given meeting intervals [start, end], return the maximum number of…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/n-meetings-in-one-room">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"N meetings in one room","description":"N meetings in one room, animated step by step with C++, Java and Python code. Given meeting intervals [start, end], return the maximum number of…","url":"https://www.siddharthsaini.com/dsa-visual/p/n-meetings-in-one-room","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 12 : Greedy Algorithms [Easy, Medium/Hard]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"N meetings in one room","item":"https://www.siddharthsaini.com/dsa-visual/p/n-meetings-in-one-room"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 12 : Greedy Algorithms [Easy, Medium/Hard]</p>
+<h1>N meetings in one room</h1>
+<p>Striver's A2Z · Easy · Step 12 : Greedy Algorithms [Easy, Medium/Hard] · Time O(n log n) · Space O(n)</p>
+<p>Given meeting intervals [start, end], return the maximum number of non-overlapping meetings that can fit in one room (a meeting may start only strictly after the previous one ends).</p>
+<p>Example: <code>meetings = [[1, 2], [3, 4], [0, 6], [5, 7], [8, 9], [5, 9]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Sort by earliest end time so the room frees up as soon as possible for remaining meetings.</li><li>A meeting can be scheduled only if it starts strictly after the previous meeting finished.</li><li>Update last to the newly scheduled meeting's end time.</li></ol>
+<p><strong>Remember:</strong> Sort meetings by finish time ascending. Greedily pick every meeting whose start time is strictly greater than the last picked finish time.</p>
+<h2>C++ solution</h2>
+<pre><code>int maxMeetings(vector&lt;vector&lt;int&gt;&gt;&amp; meetings) {
+    vector&lt;vector&lt;int&gt;&gt; order = meetings;
+    sort(order.begin(), order.end(), [](auto&amp; a, auto&amp; b) { return a[1] != b[1] ? a[1] &lt; b[1] : a[0] &lt; b[0]; });
+    int count = 0;
+    int last = -1;
+    for (auto&amp; m : order) {
+        int s = m[0], e = m[1];
+        if (s &gt; last) {
+            count++;
+            last = e;
+        }
+    }
+    return count;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int maxMeetings(int[][] meetings) {
+    int[][] order = meetings.clone();
+    Arrays.sort(order, (a, b) -&gt; a[1] != b[1] ? a[1] - b[1] : a[0] - b[0]);
+    int count = 0;
+    int last = -1;
+    for (int[] m : order) {
+        int s = m[0], e = m[1];
+        if (s &gt; last) {
+            count++;
+            last = e;
+        }
+    }
+    return count;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def maxMeetings(meetings):
+    order = sorted(meetings, key=lambda x: (x[1], x[0]))
+    count = 0
+    last = -1
+    for s, e in order:
+        if s &gt; last:
+            count += 1
+            last = e
+    return count</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Sort by end time.</strong> Meetings ordered by end time: [1,2], [3,4], [0,6], [5,7], [8,9], [5,9].</li>
+<li><strong>Schedule [1, 2].</strong> Start 1 &gt; last end. Pick it! Room free after 2 (count = 1).</li>
+<li><strong>Schedule [3, 4].</strong> Start 3 &gt; last end. Pick it! Room free after 4 (count = 2).</li>
+<li><strong>Skip [0, 6].</strong> Start 0 &lt;= last end 4, so it overlaps. Skip.</li>
+<li><strong>Schedule [5, 7].</strong> Start 5 &gt; last end. Pick it! Room free after 7 (count = 3).</li>
+<li><strong>Schedule [8, 9].</strong> Start 8 &gt; last end. Pick it! Room free after 9 (count = 4).</li>
+<li><strong>Skip [5, 9].</strong> Start 5 &lt;= last end 9, so it overlaps. Skip.</li>
+<li><strong>Done.</strong> Maximum meetings scheduled in one room = 4.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/greedy-minimum-coins">Greedy algorithm to find minimum number of coins</a>. Next: <a href="/dsa-visual/p/minimum-railway-platforms">Minimum number of platforms required for a railway</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

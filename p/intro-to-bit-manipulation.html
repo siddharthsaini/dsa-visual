@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Introduction to Bit Manipulation (Theory) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Introduction to Bit Manipulation (Theory), animated step by step with C++, Java and Python code. Given a non-negative integer num and a 0-based bit position…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/intro-to-bit-manipulation">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Introduction to Bit Manipulation (Theory) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Introduction to Bit Manipulation (Theory), animated step by step with C++, Java and Python code. Given a non-negative integer num and a 0-based bit position…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/intro-to-bit-manipulation">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Introduction to Bit Manipulation (Theory)","description":"Introduction to Bit Manipulation (Theory), animated step by step with C++, Java and Python code. Given a non-negative integer num and a 0-based bit position…","url":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-bit-manipulation","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 8 : Bit Manipulation [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Introduction to Bit Manipulation (Theory)","item":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-bit-manipulation"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 8 : Bit Manipulation [Concepts &amp; Problems]</p>
+<h1>Introduction to Bit Manipulation (Theory)</h1>
+<p>Striver's A2Z · Easy · Step 8 : Bit Manipulation [Concepts &amp; Problems] · Time O(1) · Space O(1)</p>
+<p>Given a non-negative integer num and a 0-based bit position i, return [get, set, clear]: the value of bit i (0 or 1), num with bit i set to 1, and num with bit i cleared to 0.</p>
+<p>Example: <code>num = 9, i = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Shift <code>1</code> left by <code>i</code> to build a mask with a <code>1</code> only at bit position <code>i</code>.</li><li>AND <code>num</code> with <code>mask</code> to read bit <code>i</code> without changing any other bit.</li><li>OR <code>num</code> with <code>mask</code> to force bit <code>i</code> to <code>1</code>.</li><li>Because <code>set_bit</code> has bit <code>i</code> turned on, XORing it with <code>mask</code> clears bit <code>i</code> to <code>0</code> (same result as <code>num &amp; ~mask</code>).</li></ol>
+<p><strong>Remember:</strong> Build a single-bit mask with <code>1 &lt;&lt; i</code>. Use AND to read bit i, OR to force bit i to 1, and <code>(num | mask) ^ mask</code> (equivalent to <code>num &amp; ~mask</code>) to force bit i to 0.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; bitOps(int num, int i) {
+    int mask = 1 &lt;&lt; i;
+    int getBit = (num &amp; mask) != 0 ? 1 : 0;
+    int setBit = num | mask;
+    int clearBit = setBit ^ mask;
+    return {getBit, setBit, clearBit};
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int[] bitOps(int num, int i) {
+    int mask = 1 &lt;&lt; i;
+    int getBit = (num &amp; mask) != 0 ? 1 : 0;
+    int setBit = num | mask;
+    int clearBit = setBit ^ mask;
+    return new int[]{getBit, setBit, clearBit};
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def bitOps(num, i):
+    mask = 1 &lt;&lt; i
+    get_bit = 1 if (num &amp; mask) != 0 else 0
+    set_bit = num | mask
+    clear_bit = set_bit ^ mask
+    return [get_bit, set_bit, clear_bit]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with binary.</strong> <code>num = 9</code> in 4-bit binary is <code>1001</code>. Bit positions count from <code>0</code> on the right, so target <code>i = 2</code> is at column <code>1</code>.</li>
+<li><strong>Build mask.</strong> <code>mask = 1 &lt;&lt; 2 = 4</code> puts a single <code>1</code> at bit <code>2</code> and <code>0</code> everywhere else.</li>
+<li><strong>Get bit i.</strong> AND <code>num &amp; mask = 0</code>. Since that is zero, bit <code>2</code> is <code>0</code>.</li>
+<li><strong>Set bit i.</strong> OR <code>num | mask = 13</code> forces bit <code>2</code> to <code>1</code> while keeping all other bits intact.</li>
+<li><strong>Clear bit i.</strong> XOR <code>set_bit ^ mask = 9</code> turns bit <code>2</code> off cleanly — matching <code>num &amp; ~mask</code>.</li>
+<li><strong>Return results.</strong> Return <code>[0, 13, 9]</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/largest-bst-in-binary-tree">Largest BST in Binary Tree</a>. Next: <a href="/dsa-visual/p/check-ith-bit-set">Check if the i-th bit is set or not</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

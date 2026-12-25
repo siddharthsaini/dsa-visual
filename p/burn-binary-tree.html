@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum time taken to BURN the Binary Tree from a Node Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Minimum time taken to BURN the Binary Tree from a Node, animated step by step with C++, Java and Python code. Fire starts at the node with value target and…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/burn-binary-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Minimum time taken to BURN the Binary Tree from a Node Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Minimum time taken to BURN the Binary Tree from a Node, animated step by step with C++, Java and Python code. Fire starts at the node with value target and…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/burn-binary-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum time taken to BURN the Binary Tree from a Node","description":"Minimum time taken to BURN the Binary Tree from a Node, animated step by step with C++, Java and Python code. Fire starts at the node with value target and…","url":"https://www.siddharthsaini.com/dsa-visual/p/burn-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum time taken to BURN the Binary Tree from a Node","item":"https://www.siddharthsaini.com/dsa-visual/p/burn-binary-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Minimum time taken to BURN the Binary Tree from a Node</h1>
+<p>Striver's A2Z · Hard · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n) · Space O(n)</p>
+<p>Fire starts at the node with value <code>target</code> and spreads to left child, right child, and parent every second. Return the minimum time to burn the whole tree.</p>
+<p>Example: <code>root = [1, 2, 3, 4, 5, null, 6, null, null, 7, 8], target = 2</code></p>
+<h2>The easy way</h2>
+<ol><li>Save each node’s parent so fire can travel upward as well as downward.</li><li>Each BFS wave represents 1 second of fire spread; starting <code>time = -1</code> makes the initial node <code>t = 0</code>.</li><li>Mark neighbors as burning immediately when queued so no node burns twice.</li></ol>
+<p><strong>Remember:</strong> Record each node’s parent pointer in one DFS so the tree acts like an undirected graph, then run BFS level by level from <code>target</code> counting elapsed seconds.</p>
+<h2>C++ solution</h2>
+<pre><code>int minBurnTime(TreeNode* root, int target) {
+    unordered_map&lt;TreeNode*, TreeNode*&gt; parent;
+    TreeNode* start = nullptr;
+    dfs(root, nullptr, target, parent, start);
+    queue&lt;TreeNode*&gt; q; q.push(start);
+    unordered_set&lt;TreeNode*&gt; seen = {start};
+    int time = -1;
+    while (!q.empty()) {
+        time++;
+        int sz = q.size();
+        for (int i = 0; i &lt; sz; i++) {
+            TreeNode* node = q.front(); q.pop();
+            for (TreeNode* nxt : {node-&gt;left, node-&gt;right, parent[node]}) {
+                if (nxt &amp;&amp; !seen.count(nxt)) {
+                    seen.insert(nxt);
+                    q.push(nxt);
+                }
+            }
+        }
+    }
+    return time;
+}
+void dfs(TreeNode* node, TreeNode* par, int target, unordered_map&lt;TreeNode*, TreeNode*&gt;&amp; parent, TreeNode*&amp; start) {
+    if (!node) return;
+    parent[node] = par;
+    if (node-&gt;val == target) start = node;
+    dfs(node-&gt;left, node, target, parent, start);
+    dfs(node-&gt;right, node, target, parent, start);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int minBurnTime(TreeNode root, int target) {
+    Map&lt;TreeNode, TreeNode&gt; parent = new HashMap&lt;&gt;();
+    TreeNode start = dfs(root, null, target, parent);
+    Deque&lt;TreeNode&gt; q = new ArrayDeque&lt;&gt;(); q.offer(start);
+    Set&lt;TreeNode&gt; seen = new HashSet&lt;&gt;(); seen.add(start);
+    int time = -1;
+    while (!q.isEmpty()) {
+        time++;
+        for (int sz = q.size(); sz &gt; 0; sz--) {
+            TreeNode node = q.poll();
+            for (TreeNode nxt : Arrays.asList(node.left, node.right, parent.get(node))) {
+                if (nxt != null &amp;&amp; seen.add(nxt)) {
+                    q.offer(nxt);
+                }
+            }
+        }
+    }
+    return time;
+}
+private TreeNode dfs(TreeNode node, TreeNode par, int target, Map&lt;TreeNode, TreeNode&gt; parent) {
+    if (node == null) return null;
+    parent.put(node, par);
+    TreeNode found = (node.val == target) ? node : null;
+    TreeNode left = dfs(node.left, node, target, parent);
+    TreeNode right = dfs(node.right, node, target, parent);
+    return found != null ? found : (left != null ? left : right);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minBurnTime(root, target):
+    parent = {}
+    start = None
+    def dfs(node, par):
+        nonlocal start
+        if not node: return
+        parent[node] = par
+        if node.val == target: start = node
+        dfs(node.left, node)
+        dfs(node.right, node)
+    dfs(root, None)
+    q = deque([start])
+    seen = {start}
+    time = -1
+    while q:
+        time += 1
+        for _ in range(len(q)):
+            node = q.popleft()
+            for nxt in (node.left, node.right, parent[node]):
+                if nxt and nxt not in seen:
+                    seen.add(nxt)
+                    q.append(nxt)
+    return time</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Map parent links.</strong> Now every node can reach <code>left</code>, <code>right</code>, and <code>parent</code>. Fire starts at 2.</li>
+<li><strong>Second 0.</strong> Burning wave at t = 0: [2].</li>
+<li><strong>Second 1.</strong> Burning wave at t = 1: [4, 5, 1].</li>
+<li><strong>Second 2.</strong> Burning wave at t = 2: [7, 8, 3].</li>
+<li><strong>Second 3.</strong> Burning wave at t = 3: [6].</li>
+<li><strong>Tree burned.</strong> Minimum time to burn the whole tree from node 2 is 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/children-sum-property-bt">Check for Children Sum Property</a>. Next: <a href="/dsa-visual/p/unique-binary-tree-requirements">Requirements needed to construct a Unique Binary Tree | Theory</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

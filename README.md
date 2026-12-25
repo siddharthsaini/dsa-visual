@@ -1,8 +1,8 @@
-# Leet 75, Step by Step
+# DSA Visual, Step by Step
 
-See each algorithm run, one step at a time. This site turns all 75 problems of the LeetCode 75 study plan into short, animated walkthroughs.
+See each algorithm run, one step at a time. Interactive animated walkthroughs in C++, Java, and Python for **LeetCode 75** and **Striver's A2Z DSA Sheet** (including all LeetCode and non-LeetCode entries).
 
-**Live site: [www.leet-visual.app](https://www.leet-visual.app/)**
+**Live site: [www.siddharthsaini.com/dsa-visual](https://www.siddharthsaini.com/dsa-visual/)**
 
 [![Container With Most Water, played step by step: water fills between two walls, and the lesson asks which wall to move](docs/water.gif)](https://www.leet-visual.app/p/container-with-most-water)
 

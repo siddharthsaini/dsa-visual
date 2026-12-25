@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Check if there exists a subsequence with sum K Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Check if there exists a subsequence with sum K, animated step by step with C++, Java and Python code. Given an array of non-negative integers nums and a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/exists-subsequence-with-sum-k">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Check if there exists a subsequence with sum K Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Check if there exists a subsequence with sum K, animated step by step with C++, Java and Python code. Given an array of non-negative integers nums and a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/exists-subsequence-with-sum-k">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Check if there exists a subsequence with sum K","description":"Check if there exists a subsequence with sum K, animated step by step with C++, Java and Python code. Given an array of non-negative integers nums and a…","url":"https://www.siddharthsaini.com/dsa-visual/p/exists-subsequence-with-sum-k","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Check if there exists a subsequence with sum K","item":"https://www.siddharthsaini.com/dsa-visual/p/exists-subsequence-with-sum-k"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Check if there exists a subsequence with sum K</h1>
+<p>Striver's A2Z · Medium · Step 7 : Recursion [PatternWise] · Time O(2^n) · Space O(n)</p>
+<p>Given an array of non-negative integers nums and a target k, return True if any subsequence sums to k.</p>
+<p>Example: <code>nums = [1, 2, 3], k = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>Check total == k first — if we hit k right after the last element, we still win.</li><li>Stop early if we ran out of items or overshot k (all values are non-negative).</li><li>If taking nums[i] succeeds, short-circuit and return True immediately.</li></ol>
+<p><strong>Remember:</strong> Use take/skip recursion, but return True the instant total hits k so we stop exploring immediately. Prune any branch where total exceeds k or we run out of elements.</p>
+<h2>C++ solution</h2>
+<pre><code>bool dfs(vector&lt;int&gt;&amp; nums, int k, int i, int total) {
+    if (total == k)
+        return true;
+    if (i == (int)nums.size() || total &gt; k)
+        return false;
+    if (dfs(nums, k, i + 1, total + nums[i]))
+        return true;
+    return dfs(nums, k, i + 1, total);
+}
+bool existsSubseq(vector&lt;int&gt;&amp; nums, int k) {
+    return dfs(nums, k, 0, 0);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>boolean dfs(int[] nums, int k, int i, int total) {
+    if (total == k)
+        return true;
+    if (i == nums.length || total &gt; k)
+        return false;
+    if (dfs(nums, k, i + 1, total + nums[i]))
+        return true;
+    return dfs(nums, k, i + 1, total);
+}
+boolean existsSubseq(int[] nums, int k) {
+    return dfs(nums, k, 0, 0);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def existsSubseq(nums, k):
+    def dfs(i, total):
+        if total == k:
+            return True
+        if i == len(nums) or total &gt; k:
+            return False
+        if dfs(i + 1, total + nums[i]):
+            return True
+        return dfs(i + 1, total)
+    return dfs(0, 0)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start dfs(0, 0).</strong> Search for any subsequence of [1, 2, 3] summing to k = 5.</li>
+<li><strong>Take 1 → take 2 → take 3.</strong> Sum reaches 6 &gt; 5, pruned immediately as False.</li>
+<li><strong>Backtrack: skip 3.</strong> At end with total = 3 != 5, return False.</li>
+<li><strong>Take 1 → skip 2 → take 3.</strong> Total is 4 &lt; 5 at end of array, return False.</li>
+<li><strong>Skip 1 → take 2 → take 3.</strong> Total hits 5 == k! Return True immediately without checking any more branches.</li>
+<li><strong>Short-circuit upward.</strong> Every caller sees True and returns True right away.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/count-all-subsequences-with-sum-k">Count all subsequences with sum K</a>. Next: <a href="/dsa-visual/p/subset-sum-i">Subset Sum-I</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

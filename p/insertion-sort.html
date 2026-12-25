@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Insertion Sort Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Insertion Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order by taking each element and inserting it into its…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/insertion-sort">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Insertion Sort Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Insertion Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order by taking each element and inserting it into its…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/insertion-sort">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Insertion Sort","description":"Insertion Sort, animated step by step with C++, Java and Python code. Sort an array in ascending order by taking each element and inserting it into its…","url":"https://www.siddharthsaini.com/dsa-visual/p/insertion-sort","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Sorting","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Insertion Sort","item":"https://www.siddharthsaini.com/dsa-visual/p/insertion-sort"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Sorting</p>
+<h1>Insertion Sort</h1>
+<p>Striver's A2Z · Easy · Sorting · Time O(n²) · Space O(1)</p>
+<p>Sort an array in ascending order by taking each element and inserting it into its proper position in the already-sorted prefix.</p>
+<p>Example: <code>nums = [12, 11, 13, 5, 6]</code></p>
+<h2>The easy way</h2>
+<ol><li>Treat index 0 as a sorted hand of one card, then pick each next card i.</li><li>Save that card as key and look just to its left.</li><li>While the left card is bigger than key, slide it one space right to make room.</li><li>Drop key into the empty spot left behind.</li></ol>
+<p><strong>Remember:</strong> Like sorting playing cards in your hand: pick the next card as key, shift larger cards in the sorted left hand one step right, then drop key into the open gap.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; insertionSort(vector&lt;int&gt;&amp; nums) {
+    for (int i = 1; i &lt; (int)nums.size(); i++) {
+        int key = nums[i];
+        int j = i - 1;
+        while (j &gt;= 0 &amp;&amp; nums[j] &gt; key) {
+            nums[j + 1] = nums[j];
+            j--;
+        }
+        nums[j + 1] = key;
+    }
+    return nums;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int[] insertionSort(int[] nums) {
+        for (int i = 1; i &lt; nums.length; i++) {
+            int key = nums[i];
+            int j = i - 1;
+            while (j &gt;= 0 &amp;&amp; nums[j] &gt; key) {
+                nums[j + 1] = nums[j];
+                j--;
+            }
+            nums[j + 1] = key;
+        }
+        return nums;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def insertionSort(nums):
+    for i in range(1, len(nums)):
+        key = nums[i]
+        j = i - 1
+        while j &gt;= 0 and nums[j] &gt; key:
+            nums[j + 1] = nums[j]
+            j -= 1
+        nums[j + 1] = key
+    return nums</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>First card is sorted.</strong> Index 0 alone ([12]) is already sorted. Each next bar slides left into its proper spot.</li>
+<li><strong>Pick key = 11.</strong> Pull bar 11 at index 1 and compare backward through the sorted prefix.</li>
+<li><strong>Insert 11 at index 0.</strong> Shifted larger bars right and dropped 11 into index 0.</li>
+<li><strong>Pick key = 13.</strong> Pull bar 13 at index 2 and compare backward through the sorted prefix.</li>
+<li><strong>Insert 13 at index 2.</strong> Shifted larger bars right and dropped 13 into index 2.</li>
+<li><strong>Pick key = 5.</strong> Pull bar 5 at index 3 and compare backward through the sorted prefix.</li>
+<li><strong>Insert 5 at index 0.</strong> Shifted larger bars right and dropped 5 into index 0.</li>
+<li><strong>Pick key = 6.</strong> Pull bar 6 at index 4 and compare backward through the sorted prefix.</li>
+<li><strong>Insert 6 at index 1.</strong> Shifted larger bars right and dropped 6 into index 1.</li>
+<li><strong>Sorted.</strong> Every bar has been inserted into order.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/bubble-sort">Bubble Sort</a>. Next: <a href="/dsa-visual/p/merge-sort">Merge Sort</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

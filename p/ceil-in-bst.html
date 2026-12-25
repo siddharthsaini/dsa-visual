@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Ceil in a Binary Search Tree Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Ceil in a Binary Search Tree, animated step by step with C++, Java and Python code. Given a BST and a target key, return the smallest value in the tree that…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/ceil-in-bst">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Ceil in a Binary Search Tree Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Ceil in a Binary Search Tree, animated step by step with C++, Java and Python code. Given a BST and a target key, return the smallest value in the tree that…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/ceil-in-bst">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Ceil in a Binary Search Tree","description":"Ceil in a Binary Search Tree, animated step by step with C++, Java and Python code. Given a BST and a target key, return the smallest value in the tree that…","url":"https://www.siddharthsaini.com/dsa-visual/p/ceil-in-bst","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 14 : Binary Search Trees [Concept and Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Ceil in a Binary Search Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/ceil-in-bst"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 14 : Binary Search Trees [Concept and Problems]</p>
+<h1>Ceil in a Binary Search Tree</h1>
+<p>Striver's A2Z · Medium · Step 14 : Binary Search Trees [Concept and Problems] · Time O(height) · Space O(1)</p>
+<p>Given a BST and a target key, return the smallest value in the tree that is &gt;= key (or -1 if no such value exists).</p>
+<p>Example: <code>root = [8, 4, 12, 2, 6, 10, 14], key = 7</code></p>
+<h2>The easy way</h2>
+<ol><li>An exact match is always its own ceil, so return immediately.</li><li>If cur.val &gt; key, save it as our best ceil so far and try going left for a smaller one.</li><li>If cur.val &lt; key, it is too small to be a ceil, so move right.</li></ol>
+<p><strong>Remember:</strong> Walk down the BST keeping the best candidate seen so far. Whenever cur.val &gt; key, record it as a possible ceil and go left to look for a tighter (smaller) one; otherwise go right.</p>
+<h2>C++ solution</h2>
+<pre><code>int findCeil(TreeNode* root, int key) {
+    int ceil = -1;
+    TreeNode* cur = root;
+    while (cur) {
+        if (cur-&gt;val == key)
+            return cur-&gt;val;
+        if (cur-&gt;val &gt; key) {
+            ceil = cur-&gt;val;
+            cur = cur-&gt;left;
+        } else {
+            cur = cur-&gt;right;
+        }
+    }
+    return ceil;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int findCeil(TreeNode root, int key) {
+    int ceil = -1;
+    TreeNode cur = root;
+    while (cur != null) {
+        if (cur.val == key)
+            return cur.val;
+        if (cur.val &gt; key) {
+            ceil = cur.val;
+            cur = cur.left;
+        } else {
+            cur = cur.right;
+        }
+    }
+    return ceil;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def findCeil(root, key):
+    ceil = -1
+    cur = root
+    while cur:
+        if cur.val == key:
+            return cur.val
+        if cur.val &gt; key:
+            ceil = cur.val
+            cur = cur.left
+        else:
+            cur = cur.right
+    return ceil</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at root 8.</strong> Find the smallest value &gt;= 7. ceil starts at -1.</li>
+<li><strong>8 &gt; 7: save ceil = 8, go left.</strong> 8 is &gt;= 7, so remember it and search left for a tighter answer.</li>
+<li><strong>4 &lt; 7: go right.</strong> 4 is too small. Discard the left side and move to 4.right (node 6).</li>
+<li><strong>6 &lt; 7: go right (None).</strong> 6 is still too small. 6.right is empty, so the loop ends.</li>
+<li><strong>Return ceil = 8.</strong> No smaller node &gt;= 7 existed, so our saved candidate 8 is the exact ceil.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/find-min-max-in-bst">Find Min/Max in BST</a>. Next: <a href="/dsa-visual/p/floor-in-bst">Floor in a Binary Search Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

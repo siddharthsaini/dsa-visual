@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Min Heap and Max Heap Implementation Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Min Heap and Max Heap Implementation, animated step by step with C++, Java and Python code. Implement a binary MinHeap supporting push (sift-up) and pop…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/min-max-heap-implementation">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Min Heap and Max Heap Implementation Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Min Heap and Max Heap Implementation, animated step by step with C++, Java and Python code. Implement a binary MinHeap supporting push (sift-up) and pop…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/min-max-heap-implementation">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Min Heap and Max Heap Implementation","description":"Min Heap and Max Heap Implementation, animated step by step with C++, Java and Python code. Implement a binary MinHeap supporting push (sift-up) and pop…","url":"https://www.siddharthsaini.com/dsa-visual/p/min-max-heap-implementation","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 11 : Heaps [Learning, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Min Heap and Max Heap Implementation","item":"https://www.siddharthsaini.com/dsa-visual/p/min-max-heap-implementation"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 11 : Heaps [Learning, Medium, Hard Problems]</p>
+<h1>Min Heap and Max Heap Implementation</h1>
+<p>Striver's A2Z · Medium · Step 11 : Heaps [Learning, Medium, Hard Problems] · Time O(log n) · Space O(n)</p>
+<p>Implement a binary MinHeap supporting push (sift-up) and pop (sift-down) using an array with parent (i - 1) // 2 and children 2*i + 1, 2*i + 2.</p>
+<p>Example: <code>push(5), push(3), push(8), push(1), push(4), pop(), pop(), pop()</code></p>
+<h2>The easy way</h2>
+<ol><li>Sift up: swap the newly appended element with its parent while it is smaller.</li><li>Move the last element into the root slot so the tree stays complete after removing the minimum.</li><li>Pick the smaller of the two children before comparing with the current node.</li><li>Sift down: swap with the smaller child until the min-heap invariant holds again.</li></ol>
+<p><strong>Remember:</strong> Append at the end and bubble up while smaller than parent. On pop, move the last leaf to index 0 and sift down toward the smaller child.</p>
+<h2>C++ solution</h2>
+<pre><code>class MinHeap {
+    vector&lt;int&gt; h;
+public:
+    void push(int x) {
+        h.push_back(x);
+        int i = (int)h.size() - 1;
+        while (i &gt; 0 &amp;&amp; h[i] &lt; h[(i - 1) / 2]) {
+            int p = (i - 1) / 2;
+            swap(h[i], h[p]);
+            i = p;
+        }
+    }
+    int pop() {
+        int top = h[0];
+        int last = h.back(); h.pop_back();
+        if (!h.empty()) {
+            h[0] = last;
+            int i = 0, n = h.size();
+            while (2 * i + 1 &lt; n) {
+                int s = 2 * i + 1;
+                if (s + 1 &lt; n &amp;&amp; h[s + 1] &lt; h[s]) {
+                    s++;
+                }
+                if (h[i] &lt;= h[s]) {
+                    break;
+                }
+                swap(h[i], h[s]);
+                i = s;
+            }
+        }
+        return top;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class MinHeap {
+    List&lt;Integer&gt; h = new ArrayList&lt;&gt;();
+    void push(int x) {
+        h.add(x);
+        int i = h.size() - 1;
+        while (i &gt; 0 &amp;&amp; h.get(i) &lt; h.get((i - 1) / 2)) {
+            int p = (i - 1) / 2;
+            Collections.swap(h, i, p);
+            i = p;
+        }
+    }
+    int pop() {
+        int top = h.get(0);
+        int last = h.remove(h.size() - 1);
+        if (!h.isEmpty()) {
+            h.set(0, last);
+            int i = 0, n = h.size();
+            while (2 * i + 1 &lt; n) {
+                int s = 2 * i + 1;
+                if (s + 1 &lt; n &amp;&amp; h.get(s + 1) &lt; h.get(s)) {
+                    s++;
+                }
+                if (h.get(i) &lt;= h.get(s)) {
+                    break;
+                }
+                Collections.swap(h, i, s);
+                i = s;
+            }
+        }
+        return top;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class MinHeap:
+    def __init__(self):
+        self.h = []
+    def push(self, x):
+        h = self.h
+        h.append(x)
+        i = len(h) - 1
+        while i &gt; 0 and h[i] &lt; h[(i - 1) // 2]:
+            p = (i - 1) // 2
+            h[i], h[p] = h[p], h[i]
+            i = p
+    def pop(self):
+        h = self.h
+        top = h[0]
+        last = h.pop()
+        if h:
+            h[0] = last
+            i = 0
+            n = len(h)
+            while 2 * i + 1 &lt; n:
+                s = 2 * i + 1
+                if s + 1 &lt; n and h[s + 1] &lt; h[s]:
+                    s += 1
+                if h[i] &lt;= h[s]:
+                    break
+                h[i], h[s] = h[s], h[i]
+                i = s
+        return top</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty MinHeap.</strong> A MinHeap stores a complete binary tree inside a flat array h.</li>
+<li><strong>Append 5.</strong> Append 5 at index 0. Now sift it up if smaller than its parent.</li>
+<li><strong>Append 3.</strong> Append 3 at index 1. Now sift it up if smaller than its parent.</li>
+<li><strong>Sift up 3.</strong> 3 &lt; 5: swap index 1 with parent index 0.</li>
+<li><strong>Append 8.</strong> Append 8 at index 2. Now sift it up if smaller than its parent.</li>
+<li><strong>Append 1.</strong> Append 1 at index 3. Now sift it up if smaller than its parent.</li>
+<li><strong>Sift up 1.</strong> 1 &lt; 5: swap index 3 with parent index 1.</li>
+<li><strong>Sift up 1.</strong> 1 &lt; 3: swap index 1 with parent index 0.</li>
+<li><strong>Append 4.</strong> Append 4 at index 4. Now sift it up if smaller than its parent.</li>
+<li><strong>Pop 1.</strong> Save min 1, move last leaf 4 to root, and prepare to sift down.</li>
+<li><strong>Sift down.</strong> Swap 4 down with smaller child 3 at index 1.</li>
+<li><strong>Pop 3.</strong> Save min 3, move last leaf 5 to root, and prepare to sift down.</li>
+<li><strong>Sift down.</strong> Swap 5 down with smaller child 4 at index 1.</li>
+<li><strong>Pop 4.</strong> Save min 4, move last leaf 8 to root, and prepare to sift down.</li>
+<li><strong>Sift down.</strong> Swap 8 down with smaller child 5 at index 1.</li>
+<li><strong>Done.</strong> Three pops returned [1, 3, 4] while the remaining elements stay a valid min-heap.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/intro-to-priority-queues-heaps">Introduction to Priority Queues using Binary Heaps</a>. Next: <a href="/dsa-visual/p/check-array-is-min-heap">Check if an array represents a min-heap or not</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

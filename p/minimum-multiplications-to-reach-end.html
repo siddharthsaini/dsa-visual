@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Minimum Multiplications to Reach End Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Minimum Multiplications to Reach End, animated step by step with C++, Java and Python code. Starting from start, each step multiplies the current value by…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/minimum-multiplications-to-reach-end">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Minimum Multiplications to Reach End Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Minimum Multiplications to Reach End, animated step by step with C++, Java and Python code. Starting from start, each step multiplies the current value by…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/minimum-multiplications-to-reach-end">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Minimum Multiplications to Reach End","description":"Minimum Multiplications to Reach End, animated step by step with C++, Java and Python code. Starting from start, each step multiplies the current value by…","url":"https://www.siddharthsaini.com/dsa-visual/p/minimum-multiplications-to-reach-end","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Minimum Multiplications to Reach End","item":"https://www.siddharthsaini.com/dsa-visual/p/minimum-multiplications-to-reach-end"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Minimum Multiplications to Reach End</h1>
+<p>Striver's A2Z · Medium · Step 15 : Graphs [Concepts &amp; Problems] · Time O(mod × |arr|) · Space O(mod)</p>
+<p>Starting from start, each step multiplies the current value by any element of arr modulo mod. Find the minimum steps to reach end, or −1 if impossible. (Standard judge problems fix mod = 100000; mod is a parameter here so the state graph stays small.)</p>
+<p>Example: <code>arr = [2, 5, 7], start = 3, end = 30, mod = 100</code></p>
+<h2>The easy way</h2>
+<ol><li>If start already equals end, zero multiplications are needed.</li><li>Every edge corresponds to multiplying by one factor and taking the remainder mod.</li><li>Because BFS visits states in order of step count, the first hit on end is the shortest path.</li><li>Record dist[nxt] immediately so the same remainder is never queued twice at a higher cost.</li></ol>
+<p><strong>Remember:</strong> Treat each remainder 0..mod−1 as a graph node with unit-cost edges x → (x × factor) % mod. Run BFS from start so the first time you generate end is guaranteed to use the fewest multiplications.</p>
+<h2>C++ solution</h2>
+<pre><code>int minMultiplications(vector&lt;int&gt;&amp; arr, int start, int end, int mod) {
+    if (start == end) return 0;
+    const int INF = 1e9;
+    vector&lt;int&gt; dist(mod, INF);
+    dist[start] = 0;
+    queue&lt;pair&lt;int, int&gt;&gt; q;
+    q.push({start, 0});
+    while (!q.empty()) {
+        auto [num, steps] = q.front(); q.pop();
+        for (int factor : arr) {
+            int nxt = (int)((1LL * num * factor) % mod);
+            if (steps + 1 &lt; dist[nxt]) {
+                if (nxt == end) return steps + 1;
+                dist[nxt] = steps + 1;
+                q.push({nxt, steps + 1});
+            }
+        }
+    }
+    return -1;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int minMultiplications(int[] arr, int start, int end, int mod) {
+    if (start == end) return 0;
+    int[] dist = new int[mod];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[start] = 0;
+    Queue&lt;int[]&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(new int[]{start, 0});
+    while (!q.isEmpty()) {
+        int[] cur = q.poll();
+        int num = cur[0], steps = cur[1];
+        for (int factor : arr) {
+            int nxt = (int)((1L * num * factor) % mod);
+            if (steps + 1 &lt; dist[nxt]) {
+                if (nxt == end) return steps + 1;
+                dist[nxt] = steps + 1;
+                q.offer(new int[]{nxt, steps + 1});
+            }
+        }
+    }
+    return -1;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def minMultiplications(arr, start, end, mod):
+    if start == end:
+        return 0
+    dist = [inf] * mod
+    dist[start] = 0
+    q = deque([(start, 0)])
+    while q:
+        num, steps = q.popleft()
+        for factor in arr:
+            nxt = (num * factor) % mod
+            if steps + 1 &lt; dist[nxt]:
+                if nxt == end:
+                    return steps + 1
+                dist[nxt] = steps + 1
+                q.append((nxt, steps + 1))
+    return -1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start BFS at 3.</strong> Every remainder is a graph vertex; each edge multiplies by a factor mod 100.</li>
+<li><strong>Expand 3 (step 0).</strong> Multiply 3 by [2, 5, 7] mod 100 to reach 6, 15, and 21 in 1 step.</li>
+<li><strong>Expand 6 (step 1) → hit 30.</strong> 6 × 2 = 12 (queued), then 6 × 5 = 30 matches end! Return 2.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/why-pq-in-dijkstra">Why Priority Queue is used in Dijkstra's Algorithm</a>. Next: <a href="/dsa-visual/p/bellman-ford-algorithm">Bellman Ford Algorithm</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

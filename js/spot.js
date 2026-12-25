@@ -375,6 +375,7 @@ export const PATTERNS = Object.keys(art);
 art['Array / String'] = row(14, [0]); // a topic on the home page, not a pattern to pick
 // Step icons for Striver's A2Z DSA sheet (added after PATTERNS so Spot the Pattern stays at 21 patterns).
 art['Step 1 : Learn the basics'] = row(14, [0, 2, 4]);
+art['Step 2 : Learn Important Sorting Techniques'] = [10, 16, 22, 28, 14].map((h, i) => r(6 + i * 10, 33 - h, 8, h, i === 3)).join('');
 art['Step 3 : Solve Problems on Arrays [Easy -> Medium -> Hard]'] = row(14, [0, 1, 2, 3, 4, 5]);
 art['Step 4 : Binary Search [1D, 2D Arrays, Search Space]'] = art[BS];
 art['Step 5 : Strings [Basic and Medium]'] = row(14, [1, 3], 5);

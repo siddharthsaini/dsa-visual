@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Introduction to DLL, learn about struct, and how is node represented Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Introduction to DLL, learn about struct, and how is node represented, animated step by step with C++, Java and Python code. Convert an array into a doubly…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/intro-to-doubly-linked-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Introduction to DLL, learn about struct, and how is node represented Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Introduction to DLL, learn about struct, and how is node represented, animated step by step with C++, Java and Python code. Convert an array into a doubly…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/intro-to-doubly-linked-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Introduction to DLL, learn about struct, and how is node represented","description":"Introduction to DLL, learn about struct, and how is node represented, animated step by step with C++, Java and Python code. Convert an array into a doubly…","url":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-doubly-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Introduction to DLL, learn about struct, and how is node represented","item":"https://www.siddharthsaini.com/dsa-visual/p/intro-to-doubly-linked-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems]</p>
+<h1>Introduction to DLL, learn about struct, and how is node represented</h1>
+<p>Striver's A2Z · Easy · Step 6 : Learn LinkedList [Single LL, Double LL, Medium, Hard Problems] · Time O(n) · Space O(n)</p>
+<p>Convert an array into a doubly linked list where every node stores val, prev (back pointer), and next (forward pointer), and return head.</p>
+<p>Example: <code>arr = [1, 2, 3, 4]</code></p>
+<h2>The easy way</h2>
+<ol><li>Create head for the first value with empty prev and next.</li><li>Each new node remembers cur as its prev pointer right when created.</li><li>Then point cur.next forward to the new node and move cur ahead.</li></ol>
+<p><strong>Remember:</strong> Create head for arr[0]. For each remaining element, build a node whose prev points to cur, wire cur.next to that node, and advance cur.</p>
+<h2>C++ solution</h2>
+<pre><code>Node* constructDLL(vector&lt;int&gt;&amp; arr) {
+    if (arr.empty())
+        return nullptr;
+    Node* head = new Node(arr[0]);
+    Node* cur = head;
+    for (size_t i = 1; i &lt; arr.size(); i++) {
+        Node* node = new Node(arr[i], cur, nullptr);
+        cur-&gt;next = node;
+        cur = node;
+    }
+    return head;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public Node constructDLL(int[] arr) {
+    if (arr.length == 0)
+        return null;
+    Node head = new Node(arr[0]);
+    Node cur = head;
+    for (int i = 1; i &lt; arr.length; i++) {
+        Node node = new Node(arr[i], cur, null);
+        cur.next = node;
+        cur = node;
+    }
+    return head;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def constructDLL(arr):
+    if not arr:
+        return None
+    head = Node(arr[0])
+    cur = head
+    for x in arr[1:]:
+        node = Node(x, cur, None)
+        cur.next = node
+        cur = node
+    return head</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Create head node.</strong> Build node <code>1</code> with <code>prev = None</code> and <code>next = None</code>.</li>
+<li><strong>Create node with prev.</strong> Create <code>2</code> with <code>prev = 1</code>.</li>
+<li><strong>Link cur.next &amp; advance.</strong> Set <code>1.next = 2</code> (two-way link) and move <code>cur</code> to <code>2</code>.</li>
+<li><strong>Create node with prev.</strong> Create <code>3</code> with <code>prev = 2</code>.</li>
+<li><strong>Link cur.next &amp; advance.</strong> Set <code>2.next = 3</code> (two-way link) and move <code>cur</code> to <code>3</code>.</li>
+<li><strong>Create node with prev.</strong> Create <code>4</code> with <code>prev = 3</code>.</li>
+<li><strong>Link cur.next &amp; advance.</strong> Set <code>3.next = 4</code> (two-way link) and move <code>cur</code> to <code>4</code>.</li>
+<li><strong>Complete DLL.</strong> Forward reads <code>1 → 2 → 3 → 4</code>, backward via <code>prev</code> reads <code>4 → 3 → 2 → 1</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/search-element-in-ll">Search an element in the LL</a>. Next: <a href="/dsa-visual/p/insert-node-in-dll">Insert a node in DLL</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

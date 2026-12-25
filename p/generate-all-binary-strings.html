@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Generate all binary strings Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Generate all binary strings, animated step by step with C++, Java and Python code. Generate all binary strings of length n that do not contain consecutive…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/generate-all-binary-strings">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Generate all binary strings Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Generate all binary strings, animated step by step with C++, Java and Python code. Generate all binary strings of length n that do not contain consecutive…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/generate-all-binary-strings">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Generate all binary strings","description":"Generate all binary strings, animated step by step with C++, Java and Python code. Generate all binary strings of length n that do not contain consecutive…","url":"https://www.siddharthsaini.com/dsa-visual/p/generate-all-binary-strings","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 7 : Recursion [PatternWise]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Generate all binary strings","item":"https://www.siddharthsaini.com/dsa-visual/p/generate-all-binary-strings"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 7 : Recursion [PatternWise]</p>
+<h1>Generate all binary strings</h1>
+<p>Striver's A2Z · Easy · Step 7 : Recursion [PatternWise] · Time O(2^n) · Space O(n)</p>
+<p>Generate all binary strings of length n that do not contain consecutive 1s, in lexicographical order.</p>
+<p>Example: <code>n = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>When path reaches length n, save it and stop recursing.</li><li>Always try adding &quot;0&quot; first so the output stays in sorted order.</li><li>Only try adding &quot;1&quot; if the previous character is not already &quot;1&quot;.</li></ol>
+<p><strong>Remember:</strong> Build the string one character at a time. You can always append &quot;0&quot;, and you can append &quot;1&quot; only when the string is empty or its last character is &quot;0&quot;.</p>
+<h2>C++ solution</h2>
+<pre><code>void dfs(int n, string path, vector&lt;string&gt;&amp; res) {
+    if ((int)path.size() == n) {
+        res.push_back(path);
+        return;
+    }
+    dfs(n, path + &quot;0&quot;, res);
+    if (path.empty() || path.back() == '0')
+        dfs(n, path + &quot;1&quot;, res);
+}
+vector&lt;string&gt; generateBinaryStrings(int n) {
+    vector&lt;string&gt; res;
+    dfs(n, &quot;&quot;, res);
+    return res;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>void dfs(int n, String path, List&lt;String&gt; res) {
+    if (path.length() == n) {
+        res.add(path);
+        return;
+    }
+    dfs(n, path + &quot;0&quot;, res);
+    if (path.isEmpty() || path.charAt(path.length() - 1) == '0')
+        dfs(n, path + &quot;1&quot;, res);
+}
+List&lt;String&gt; generateBinaryStrings(int n) {
+    List&lt;String&gt; res = new ArrayList&lt;&gt;();
+    dfs(n, &quot;&quot;, res);
+    return res;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def generateBinaryStrings(n):
+    res = []
+    def dfs(path):
+        if len(path) == n:
+            res.append(path)
+            return
+        dfs(path + &quot;0&quot;)
+        if not path or path[-1] == &quot;0&quot;:
+            dfs(path + &quot;1&quot;)
+    dfs(&quot;&quot;)
+    return res</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start dfs(&quot;&quot;).</strong> Build strings of length 3. Try &quot;0&quot; before &quot;1&quot; to stay sorted.</li>
+<li><strong>Branch &quot;0&quot; → &quot;00&quot; → &quot;000&quot;.</strong> All three steps pick &quot;0&quot;. Length hits 3, so save &quot;000&quot;.</li>
+<li><strong>Backtrack to &quot;00&quot;, add &quot;1&quot;.</strong> Last char is &quot;0&quot;, so &quot;1&quot; is allowed. Save &quot;001&quot;.</li>
+<li><strong>Backtrack to &quot;0&quot;, add &quot;1&quot;.</strong> From &quot;01&quot;, adding &quot;1&quot; is blocked. Only &quot;0&quot; works → save &quot;010&quot;.</li>
+<li><strong>Start with &quot;1&quot; → &quot;10&quot;.</strong> From &quot;1&quot;, adding &quot;1&quot; is blocked. Next char must be &quot;0&quot;.</li>
+<li><strong>From &quot;10&quot;: add &quot;0&quot; and &quot;1&quot;.</strong> Both &quot;100&quot; and &quot;101&quot; are valid and saved in order.</li>
+<li><strong>Done.</strong> Generated all 5 valid binary strings of length 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/reverse-a-stack-recursion">Reverse a stack using recursion</a>. Next: <a href="/dsa-visual/p/count-all-subsequences-with-sum-k">Count all subsequences with sum K</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Sum of first N numbers Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Sum of first N numbers, animated step by step with C++, Java and Python code. Compute 1 + 2 + … + n using recursion.">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/sum-of-first-n-numbers">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Sum of first N numbers Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Sum of first N numbers, animated step by step with C++, Java and Python code. Compute 1 + 2 + … + n using recursion.">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/sum-of-first-n-numbers">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Sum of first N numbers","description":"Sum of first N numbers, animated step by step with C++, Java and Python code. Compute 1 + 2 + … + n using recursion.","url":"https://www.siddharthsaini.com/dsa-visual/p/sum-of-first-n-numbers","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 1 : Learn the basics","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Sum of first N numbers","item":"https://www.siddharthsaini.com/dsa-visual/p/sum-of-first-n-numbers"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 1 : Learn the basics</p>
+<h1>Sum of first N numbers</h1>
+<p>Striver's A2Z · Basic · Step 1 : Learn the basics · Time O(n) · Space O(n)</p>
+<p>Compute 1 + 2 + … + n using recursion.</p>
+<p>Example: <code>n = 5</code></p>
+<h2>The easy way</h2>
+<ol><li>The sum of 0 (or fewer) numbers is 0.</li><li>Otherwise add n to the sum of the first n - 1 numbers.</li></ol>
+<p><strong>Remember:</strong> Break the problem down: sum(n) = n + sum(n - 1), stopping at sum(0) = 0.</p>
+<h2>C++ solution</h2>
+<pre><code>int sumFirstN(int n) {
+    if (n &lt;= 0) {
+        return 0;
+    }
+    return n + sumFirstN(n - 1);
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public int sumFirstN(int n) {
+    if (n &lt;= 0) {
+        return 0;
+    }
+    return n + sumFirstN(n - 1);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def sumFirstN(n):
+    if n &lt;= 0:
+        return 0
+    return n + sumFirstN(n - 1)</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Ask for sum(5).</strong> <code>sum(n) = n + sum(n - 1)</code>. First unwind down to <code>sum(0)</code>.</li>
+<li><strong>Call sum(5).</strong> Hold 5 and wait for <code>sum(4)</code>.</li>
+<li><strong>Call sum(4).</strong> Hold 4 and wait for <code>sum(3)</code>.</li>
+<li><strong>Call sum(3).</strong> Hold 3 and wait for <code>sum(2)</code>.</li>
+<li><strong>Call sum(2).</strong> Hold 2 and wait for <code>sum(1)</code>.</li>
+<li><strong>Call sum(1).</strong> Hold 1 and wait for <code>sum(0)</code>.</li>
+<li><strong>Base case sum(0).</strong> <code>n &lt;= 0</code>, so return 0.</li>
+<li><strong>Return sum(1).</strong> 1 + 0 = 1.</li>
+<li><strong>Return sum(2).</strong> 2 + 1 = 3.</li>
+<li><strong>Return sum(3).</strong> 3 + 3 = 6.</li>
+<li><strong>Return sum(4).</strong> 4 + 6 = 10.</li>
+<li><strong>Return sum(5).</strong> 5 + 10 = 15.</li>
+<li><strong>Final sum.</strong> <code>sumFirstN(5) = 15</code>.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/print-n-to-1-recursion">Print N to 1 using recursion</a>. Next: <a href="/dsa-visual/p/factorial-of-n-numbers">Factorial of N numbers</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

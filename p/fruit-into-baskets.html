@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Fruit Into Baskets Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Fruit Into Baskets, animated step by step with C++, Java and Python code. You have two baskets, each holding only one type of fruit. Pick a contiguous row…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/fruit-into-baskets">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Fruit Into Baskets Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Fruit Into Baskets, animated step by step with C++, Java and Python code. You have two baskets, each holding only one type of fruit. Pick a contiguous row…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/fruit-into-baskets">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Fruit Into Baskets","description":"Fruit Into Baskets, animated step by step with C++, Java and Python code. You have two baskets, each holding only one type of fruit. Pick a contiguous row…","url":"https://www.siddharthsaini.com/dsa-visual/p/fruit-into-baskets","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Sliding Window","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Fruit Into Baskets","item":"https://www.siddharthsaini.com/dsa-visual/p/fruit-into-baskets"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Sliding Window</p>
+<h1>Fruit Into Baskets</h1>
+<p>Striver's A2Z · Medium · Sliding Window · Time O(n) · Space O(1)</p>
+<p>You have two baskets, each holding only one type of fruit. Pick a contiguous row of trees to maximize the total fruits collected.</p>
+<p>Example: <code>fruits = [1, 2, 3, 2, 2]</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep a count map for your two baskets and a window from l to r.</li><li>Move r forward and drop the new fruit into the count map.</li><li>If you now hold 3 types, remove fruits from the left until only 2 types remain.</li><li>Record the largest valid window length seen so far.</li></ol>
+<p><strong>Remember:</strong> Find the longest contiguous window with at most 2 distinct values. Expand r and count each fruit; whenever more than 2 types sit inside, shrink l until only 2 remain.</p>
+<h2>C++ solution</h2>
+<pre><code>int totalFruit(vector&lt;int&gt;&amp; fruits) {
+    unordered_map&lt;int, int&gt; cnt;
+    int l = 0, best = 0;
+    for (int r = 0; r &lt; (int)fruits.size(); r++) {
+        int f = fruits[r];
+        cnt[f]++;
+        while (cnt.size() &gt; 2) {
+            int left = fruits[l];
+            cnt[left]--;
+            if (cnt[left] == 0) {
+                cnt.erase(left);
+            }
+            l++;
+        }
+        best = max(best, r - l + 1);
+    }
+    return best;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int totalFruit(int[] fruits) {
+        Map&lt;Integer, Integer&gt; cnt = new HashMap&lt;&gt;();
+        int l = 0, best = 0;
+        for (int r = 0; r &lt; fruits.length; r++) {
+            int f = fruits[r];
+            cnt.put(f, cnt.getOrDefault(f, 0) + 1);
+            while (cnt.size() &gt; 2) {
+                int left = fruits[l];
+                cnt.put(left, cnt.get(left) - 1);
+                if (cnt.get(left) == 0) {
+                    cnt.remove(left);
+                }
+                l++;
+            }
+            best = Math.max(best, r - l + 1);
+        }
+        return best;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def totalFruit(fruits):
+    cnt = {}
+    l = 0
+    best = 0
+    for r, f in enumerate(fruits):
+        cnt[f] = cnt.get(f, 0) + 1
+        while len(cnt) &gt; 2:
+            left = fruits[l]
+            cnt[left] -= 1
+            if cnt[left] == 0:
+                cnt.pop(left)
+            l += 1
+        best = max(best, r - l + 1)
+    return best</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty baskets.</strong> Stretch a window [l..r] with at most 2 distinct fruit types.</li>
+<li><strong>Window [0..0] (len 1).</strong> Valid baskets with 1 type. Best length so far is 1.</li>
+<li><strong>Window [0..1] (len 2).</strong> Valid baskets with 2 types. Best length so far is 2.</li>
+<li><strong>Too many types at r = 2.</strong> Fruit 3 brings us to 3 types (1, 2, 3). Must shrink from l.</li>
+<li><strong>Window [1..2] (len 2).</strong> Valid baskets with 2 types. Best length so far is 2.</li>
+<li><strong>Window [1..3] (len 3).</strong> Valid baskets with 2 types. Best length so far is 3.</li>
+<li><strong>Window [1..4] (len 4).</strong> Valid baskets with 2 types. Best length so far is 4.</li>
+<li><strong>Most fruits collected.</strong> The longest valid stretch is [1..4] = [2, 3, 2, 2] with 4 fruits.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/quick-sort">Quick Sort</a>. Next: <a href="/dsa-visual/p/implement-trie-2">Implement Trie - 2 (Prefix Tree)</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

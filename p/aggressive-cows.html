@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Aggressive Cows Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Aggressive Cows, animated step by step with C++, Java and Python code. Given stall positions along a line and k cows, assign all k cows to stalls to…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/aggressive-cows">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Aggressive Cows Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Aggressive Cows, animated step by step with C++, Java and Python code. Given stall positions along a line and k cows, assign all k cows to stalls to…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/aggressive-cows">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Aggressive Cows","description":"Aggressive Cows, animated step by step with C++, Java and Python code. Given stall positions along a line and k cows, assign all k cows to stalls to…","url":"https://www.siddharthsaini.com/dsa-visual/p/aggressive-cows","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Hard","teaches":"Step 4 : Binary Search [1D, 2D Arrays, Search Space]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Aggressive Cows","item":"https://www.siddharthsaini.com/dsa-visual/p/aggressive-cows"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 4 : Binary Search [1D, 2D Arrays, Search Space]</p>
+<h1>Aggressive Cows</h1>
+<p>Striver's A2Z · Hard · Step 4 : Binary Search [1D, 2D Arrays, Search Space] · Time O(n log(max - min)) · Space O(1)</p>
+<p>Given stall positions along a line and k cows, assign all k cows to stalls to maximize the minimum distance between any two cows.</p>
+<p>Example: <code>stalls = [1, 2, 4, 8, 9], k = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Sort the stall coordinates first so greedy left-to-right placement works.</li><li>Minimum possible gap is <code>1</code>; maximum possible gap is <code>stalls[-1] - stalls[0]</code>.</li><li>Place a cow greedily as soon as the gap from <code>last</code> is at least <code>mid</code>.</li><li>If all <code>k</code> cows fit, save <code>ans = mid</code> and push <code>lo</code> higher to maximize the gap.</li></ol>
+<p><strong>Remember:</strong> Sort the stalls, then binary search the minimum gap <code>mid</code> from 1 to <code>max - min</code>. Greedily place the first cow at stall 0 and each next cow at the first stall at least <code>mid</code> away.</p>
+<h2>C++ solution</h2>
+<pre><code>int aggressiveCows(vector&lt;int&gt;&amp; stalls, int k) {
+    sort(stalls.begin(), stalls.end());
+    int lo = 1, hi = stalls.back() - stalls.front(), ans = 0;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int cows = 1, last = stalls[0];
+        for (int i = 1; i &lt; (int)stalls.size(); i++) {
+            if (stalls[i] - last &gt;= mid) {
+                cows++;
+                last = stalls[i];
+            }
+        }
+        if (cows &gt;= k) {
+            ans = mid;
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>int aggressiveCows(int[] stalls, int k) {
+    Arrays.sort(stalls);
+    int lo = 1, hi = stalls[stalls.length - 1] - stalls[0], ans = 0;
+    while (lo &lt;= hi) {
+        int mid = lo + (hi - lo) / 2;
+        int cows = 1, last = stalls[0];
+        for (int i = 1; i &lt; stalls.length; i++) {
+            if (stalls[i] - last &gt;= mid) {
+                cows++;
+                last = stalls[i];
+            }
+        }
+        if (cows &gt;= k) {
+            ans = mid;
+            lo = mid + 1;
+        } else {
+            hi = mid - 1;
+        }
+    }
+    return ans;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def aggressiveCows(stalls, k):
+    stalls.sort()
+    lo, hi, ans = 1, stalls[-1] - stalls[0], 0
+    while lo &lt;= hi:
+        mid = (lo + hi) // 2
+        cows, last = 1, stalls[0]
+        for s in stalls[1:]:
+            if s - last &gt;= mid:
+                cows += 1
+                last = s
+        if cows &gt;= k:
+            ans = mid
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return ans</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Sorted stalls.</strong> Place 3 cows to maximize the minimum gap. Search gap in [1, 8].</li>
+<li><strong>Gap 4: only 2 cows.</strong> Too far apart (&lt; 3). Shrink hi = 3.</li>
+<li><strong>Gap 2: fits 3 cows.</strong> Feasible! Save ans = 2 and search larger gaps.</li>
+<li><strong>Gap 3: fits 3 cows.</strong> Feasible! Save ans = 3 and search larger gaps.</li>
+<li><strong>Best min gap = 3.</strong> Place cows at stalls 1, 4, 8 with min distance 3.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/nth-root-of-a-number">Find the Nth root of a number using binary search</a>. Next: <a href="/dsa-visual/p/book-allocation-problem">Book Allocation Problem</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

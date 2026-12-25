@@ -18,8 +18,8 @@ const SHEETS = {
   },
   a2z: {
     key: 'a2z', name: "Striver's A2Z DSA", short: "Striver's A2Z", storage: 'a2z.done',
-    eyebrow: '251 problems · 17 steps',
-    lede: "Every unique LeetCode problem from Striver's A2Z DSA Sheet as an animated, step-by-step walkthrough with C++, Java and Python solutions, plain-English steps, quizzes, and build-the-code puzzles.",
+    eyebrow: '420 entries · 18 steps',
+    lede: "All 251 unique LeetCode problems and 169 non-LeetCode entries from Striver's A2Z DSA Sheet as animated walkthroughs in C++, Java and Python, with plain-English steps, quizzes, and build-the-code puzzles.",
     total: A2Z_ALL.length,
     groups: A2Z_STEPS,
     list: A2Z_ALL,
@@ -105,7 +105,7 @@ function home() {
       <button type="button" role="tab" data-sheet="leet75" aria-selected="${activeSheet === 'leet75'}" class="sheettab${activeSheet === 'leet75' ? ' on' : ''}">LeetCode 75 <span class="cnt">${done75 ? `${done75}/` : ''}${ALL.length}</span></button>
       <button type="button" role="tab" data-sheet="a2z" aria-selected="${activeSheet === 'a2z'}" class="sheettab${activeSheet === 'a2z' ? ' on' : ''}">Striver's A2Z DSA <span class="cnt">${doneA2z ? `${doneA2z}/` : ''}${A2Z_ALL.length}</span></button>
     </div>
-    ${activeSheet === 'a2z' ? `<p class="sheetnote">251 unique LeetCode problems from the Codolio sheet (saved 24 December 2026). Repeats appear once, at their first appearance. Titles and difficulty labels follow Codolio.</p>` : ''}
+    ${activeSheet === 'a2z' ? `<p class="sheetnote">251 LeetCode problems + 169 non-LeetCode entries (420 total across Steps 1–18) from the Codolio sheet (saved 24 December 2026). Titles and difficulty labels follow Codolio.</p>` : ''}
     <div class="filter"><input id="q" type="search" aria-label="Search problems" placeholder="Search ${esc(S.name)} by title, topic, number or difficulty" value="${esc(query)}" autocomplete="off"></div>
     <div id="list">${cards()}</div>`;
   const reel = activeSheet === 'a2z' ? A2Z_REEL : HOME_REEL;
@@ -135,7 +135,7 @@ function cards() {
       ps.map((x) => `<a class="card${done.has(x.slug) ? ' done' : ''}" target="_blank" href="${href('/p/' + x.slug)}">
         <span class="num">${String(x.pos).padStart(activeSheet === 'a2z' ? 3 : 2, '0')}</span>
         <span class="ct">${esc(x.title)}</span>
-        <span class="meta"><span class="diff ${x.diff.toLowerCase()}">${x.diff}</span><span class="tick">${done.has(x.slug) ? '✓ done' : '#' + x.n}</span></span>
+        <span class="meta"><span class="diff ${x.diff.toLowerCase()}">${x.diff}</span><span class="tick">${done.has(x.slug) ? '✓ done' : x.nonLc ? 'A2Z' : '#' + x.n}</span></span>
       </a>`).join('') + '</div></section>';
   }
   return sections || '<p class="none">No problems match that search.</p>';
@@ -174,7 +174,7 @@ const onBuild = (c) => c && location.hash === '#build';
 let builder = null; // build-page.js, loaded the first time somebody builds
 function build(p) {
   stop(); closeStage(); delete app.dataset.slug;
-  setHead(`Build the code: ${p.title} | ${sheetOf(p) === 'a2z' ? "Striver's A2Z" : 'Leet 75'}`, `/p/${p.slug}`);
+  setHead(`Build the code: ${p.title} | DSA Visual`, `/p/${p.slug}`);
   const draw = () => builder.buildPage(app, p, lang, langSwitch(), (steps, pause, each) => { closeStage(); startDemo([steps], pause, each); });
   if (builder) draw();
   else { app.innerHTML = '<p class="bload" role="status">Getting your lines ready…</p>'; import('./build-page.js').then((m) => { builder = m; if (onBuild(current()) && current().p === p) draw(); }); }
@@ -255,7 +255,7 @@ function lesson(p, stepNo) {
             <span class="diff ${diff.toLowerCase()}">${diff}</span>
             <span class="badge">Time ${esc(p.time)}</span><span class="badge">Space ${esc(p.space)}</span>
             <span class="badge">${n} steps</span>
-            <a class="badge link" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Try it on LeetCode ↗</a>
+            ${p.nonLc && p.url ? `<a class="badge link" href="${esc(p.url)}" target="_blank" rel="noopener">Practice / Read ↗</a>` : `<a class="badge link" href="https://leetcode.com/problems/${p.slug}/" target="_blank" rel="noopener">Try it on LeetCode ↗</a>`}
             <a class="badge link" href="${href('/p/' + p.slug + '#build')}">Build the code</a>
           </div>
           <p class="ask">${fmt(p.ask)}</p>

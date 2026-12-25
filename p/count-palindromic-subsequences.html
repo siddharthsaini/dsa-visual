@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Count palindromic subsequence in given string Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Count palindromic subsequence in given string, animated step by step with C++, Java and Python code. Count the total number of non-empty palindromic…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/count-palindromic-subsequences">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Count palindromic subsequence in given string Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Count palindromic subsequence in given string, animated step by step with C++, Java and Python code. Count the total number of non-empty palindromic…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/count-palindromic-subsequences">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Count palindromic subsequence in given string","description":"Count palindromic subsequence in given string, animated step by step with C++, Java and Python code. Count the total number of non-empty palindromic…","url":"https://www.siddharthsaini.com/dsa-visual/p/count-palindromic-subsequences","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"DP · Multidimensional","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Count palindromic subsequence in given string","item":"https://www.siddharthsaini.com/dsa-visual/p/count-palindromic-subsequences"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / DP · Multidimensional</p>
+<h1>Count palindromic subsequence in given string</h1>
+<p>Striver's A2Z · Medium · DP · Multidimensional · Time O(n²) · Space O(n²)</p>
+<p>Count the total number of non-empty palindromic subsequences in a string s (subsequences at different indices count separately).</p>
+<p>Example: <code>s = &quot;aab&quot;</code></p>
+<h2>The easy way</h2>
+<ol><li>Every single letter is a palindrome of count 1 along the diagonal.</li><li>Fill longer and longer substrings s[i..j] from length 2 up to n.</li><li>Matching ends? Add left, down, and +1 for the new pair (plus every inner palindrome wrapped by them).</li><li>Different ends? Add left and down, then subtract the diagonal overlap counted twice.</li></ol>
+<p><strong>Remember:</strong> Let dp[i][j] be the count in substring s[i..j]. Single letters have 1 palindrome. If s[i] == s[j], add the two shorter subproblems plus 1 for the pair itself; otherwise subtract their overlap dp[i+1][j−1].</p>
+<h2>C++ solution</h2>
+<pre><code>int countPalindromicSubseq(string s) {
+    int n = s.size();
+    vector&lt;vector&lt;int&gt;&gt; dp(n, vector&lt;int&gt;(n, 0));
+    for (int i = 0; i &lt; n; i++) {
+        dp[i][i] = 1;
+    }
+    for (int len = 2; len &lt;= n; len++) {
+        for (int i = 0; i + len &lt;= n; i++) {
+            int j = i + len - 1;
+            if (s[i] == s[j]) {
+                dp[i][j] = dp[i + 1][j] + dp[i][j - 1] + 1;
+            } else {
+                dp[i][j] = dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1];
+            }
+        }
+    }
+    return dp[0][n - 1];
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Solution {
+    public int countPalindromicSubseq(String s) {
+        int n = s.length();
+        int[][] dp = new int[n][n];
+        for (int i = 0; i &lt; n; i++) {
+            dp[i][i] = 1;
+        }
+        for (int len = 2; len &lt;= n; len++) {
+            for (int i = 0; i + len &lt;= n; i++) {
+                int j = i + len - 1;
+                if (s.charAt(i) == s.charAt(j)) {
+                    dp[i][j] = dp[i + 1][j] + dp[i][j - 1] + 1;
+                } else {
+                    dp[i][j] = dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1];
+                }
+            }
+        }
+        return dp[0][n - 1];
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countPalindromicSubseq(s):
+    n = len(s)
+    dp = [[0] * n for _ in range(n)]
+    for i in range(n):
+        dp[i][i] = 1
+    for length in range(2, n + 1):
+        for i in range(n - length + 1):
+            j = i + length - 1
+            if s[i] == s[j]:
+                dp[i][j] = dp[i + 1][j] + dp[i][j - 1] + 1
+            else:
+                dp[i][j] = dp[i + 1][j] + dp[i][j - 1] - dp[i + 1][j - 1]
+    return dp[0][n - 1]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Single-letter base cases.</strong> Every diagonal cell dp[i][i] = 1 because each single character is a palindrome.</li>
+<li><strong>&quot;aa&quot; (match).</strong> s[0] == s[1] == &quot;a&quot;: 1 + 1 + 1 = 3.</li>
+<li><strong>&quot;ab&quot; (differ).</strong> s[1] != s[2]: 1 + 1 − 0 = 2.</li>
+<li><strong>&quot;aab&quot; (differ).</strong> s[0] != s[2]: 2 + 3 − 1 = 4.</li>
+<li><strong>Answer in top-right cell.</strong> dp[0][2] = 4 (&quot;a&quot;, &quot;a&quot;, &quot;b&quot;, &quot;aa&quot;).</li></ol>
+<p>Previous: <a href="/dsa-visual/p/number-of-distinct-substrings">Number of Distinct Substrings in a String</a>. Next: <a href="/dsa-visual/p/largest-element-in-an-array">Largest Element in an Array</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Top View of Binary Tree Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Top View of Binary Tree, animated step by step with C++, Java and Python code. Return the nodes visible when looking at the binary tree straight down from…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/top-view-of-binary-tree">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Top View of Binary Tree Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Top View of Binary Tree, animated step by step with C++, Java and Python code. Return the nodes visible when looking at the binary tree straight down from…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/top-view-of-binary-tree">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Top View of Binary Tree","description":"Top View of Binary Tree, animated step by step with C++, Java and Python code. Return the nodes visible when looking at the binary tree straight down from…","url":"https://www.siddharthsaini.com/dsa-visual/p/top-view-of-binary-tree","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Top View of Binary Tree","item":"https://www.siddharthsaini.com/dsa-visual/p/top-view-of-binary-tree"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Top View of Binary Tree</h1>
+<p>Striver's A2Z · Medium · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(n log n) · Space O(n)</p>
+<p>Return the nodes visible when looking at the binary tree straight down from above, ordered from leftmost column to rightmost column.</p>
+<p>Example: <code>root = [1, 2, 3, 4, 5, 6, 7]</code></p>
+<h2>The easy way</h2>
+<ol><li>Start BFS at the root with horizontal column <code>0</code>.</li><li>Keep only the first (highest) node reached in each column.</li><li>Left children step to <code>col - 1</code>; right children step to <code>col + 1</code>.</li></ol>
+<p><strong>Remember:</strong> Run BFS tracking each node’s horizontal distance (<code>col</code>, root at 0, left <code>col - 1</code>, right <code>col + 1</code>). Because BFS visits top levels first, save only the first node seen for each <code>col</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; topView(TreeNode* root) {
+    if (!root) return {};
+    map&lt;int, int&gt; top;
+    queue&lt;pair&lt;TreeNode*, int&gt;&gt; q;
+    q.push({root, 0});
+    while (!q.empty()) {
+        auto [node, col] = q.front(); q.pop();
+        if (!top.count(col)) {
+            top[col] = node-&gt;val;
+        }
+        if (node-&gt;left) q.push({node-&gt;left, col - 1});
+        if (node-&gt;right) q.push({node-&gt;right, col + 1});
+    }
+    vector&lt;int&gt; ans;
+    for (auto&amp; [c, v] : top) ans.push_back(v);
+    return ans;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; topView(TreeNode root) {
+    if (root == null) return List.of();
+    Map&lt;Integer, Integer&gt; top = new TreeMap&lt;&gt;();
+    Deque&lt;Object[]&gt; q = new ArrayDeque&lt;&gt;();
+    q.offer(new Object[]{root, 0});
+    while (!q.isEmpty()) {
+        Object[] cur = q.poll();
+        TreeNode node = (TreeNode) cur[0]; int col = (int) cur[1];
+        if (!top.containsKey(col)) {
+            top.put(col, node.val);
+        }
+        if (node.left != null) q.offer(new Object[]{node.left, col - 1});
+        if (node.right != null) q.offer(new Object[]{node.right, col + 1});
+    }
+    return new ArrayList&lt;&gt;(top.values());
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def topView(root):
+    if not root: return []
+    top = {}
+    q = deque([[root, 0]])
+    while q:
+        node, col = q.popleft()
+        if col not in top:
+            top[col] = node.val
+        if node.left: q.append([node.left, col - 1])
+        if node.right: q.append([node.right, col + 1])
+    return [top[c] for c in sorted(top)]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>BFS with column.</strong> Root starts at <code>col = 0</code>. Going left subtracts 1; going right adds 1.</li>
+<li><strong>Keep 1 at col 0.</strong> Column 0 is empty, so 1 is visible from above.</li>
+<li><strong>Keep 2 at col -1.</strong> Column -1 is empty, so 2 is visible from above.</li>
+<li><strong>Keep 3 at col 1.</strong> Column 1 is empty, so 3 is visible from above.</li>
+<li><strong>Keep 4 at col -2.</strong> Column -2 is empty, so 4 is visible from above.</li>
+<li><strong>Skip 5 (col 0 taken).</strong> Column 0 already has 1 above 5.</li>
+<li><strong>Skip 6 (col 0 taken).</strong> Column 0 already has 1 above 6.</li>
+<li><strong>Keep 7 at col 2.</strong> Column 2 is empty, so 7 is visible from above.</li>
+<li><strong>Top view ready.</strong> Sorted by column: [4, 2, 1, 3, 7].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/pre-in-post-one-traversal">Preorder, Inorder, and Postorder Traversal in one Traversal</a>. Next: <a href="/dsa-visual/p/bottom-view-of-binary-tree">Bottom View of Binary Tree</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

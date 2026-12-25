@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Graph and Types Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Graph and Types, animated step by step with C++, Java and Python code. Given n labeled vertices, return the number of distinct simple undirected graphs that…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/graph-and-types">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Graph and Types Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Graph and Types, animated step by step with C++, Java and Python code. Given n labeled vertices, return the number of distinct simple undirected graphs that…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/graph-and-types">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Graph and Types","description":"Graph and Types, animated step by step with C++, Java and Python code. Given n labeled vertices, return the number of distinct simple undirected graphs that…","url":"https://www.siddharthsaini.com/dsa-visual/p/graph-and-types","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Graph and Types","item":"https://www.siddharthsaini.com/dsa-visual/p/graph-and-types"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>Graph and Types</h1>
+<p>Striver's A2Z · Easy · Step 15 : Graphs [Concepts &amp; Problems] · Time O(1) · Space O(1)</p>
+<p>Given n labeled vertices, return the number of distinct simple undirected graphs that can be formed (no self-loops or parallel edges).</p>
+<p>Example: <code>n = 3</code></p>
+<h2>The easy way</h2>
+<ol><li>Count all unordered pairs of distinct vertices: each vertex connects to n - 1 others, divided by 2 so (u, v) and (v, u) count once.</li><li>Every candidate edge has 2 choices (include or omit), so multiply 2 by itself pairs times.</li><li>Return the total count of distinct labeled graphs.</li></ol>
+<p><strong>Remember:</strong> There are n * (n - 1) / 2 possible undirected edges between distinct vertices. Each edge is independently either absent or present, giving 2^(n*(n-1)/2) graphs.</p>
+<h2>C++ solution</h2>
+<pre><code>long long countUndirectedGraphs(int n) {
+    long long pairs = 1LL * n * (n - 1) / 2;
+    long long total = 1LL &lt;&lt; pairs;
+    return total;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>long countUndirectedGraphs(int n) {
+    long pairs = (long) n * (n - 1) / 2;
+    long total = 1L &lt;&lt; pairs;
+    return total;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def countUndirectedGraphs(n):
+    pairs = n * (n - 1) // 2
+    total = 2 ** pairs
+    return total</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Three labeled vertices.</strong> With n = 3 vertices, check how many simple undirected edges are possible.</li>
+<li><strong>Count candidate pairs.</strong> pairs = 3 * 2 // 2 = 3 unordered pairs: (0,1), (1,2), and (0,2).</li>
+<li><strong>Subset: 0 edges.</strong> Empty graph — all 3 candidate edges are omitted.</li>
+<li><strong>Subset: 1 edge (0-1).</strong> Include only edge (0, 1); omit the other two.</li>
+<li><strong>Subset: 2 edges (0-1, 1-2).</strong> A path graph — two edges included, one omitted.</li>
+<li><strong>Total graphs = 2^3.</strong> Every edge has 2 independent choices, giving 2^3 = 8 distinct graphs.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/unique-binary-tree-requirements">Requirements needed to construct a Unique Binary Tree | Theory</a>. Next: <a href="/dsa-visual/p/graph-representation-cpp">Graph Representation | C++</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

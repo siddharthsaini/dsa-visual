@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement Trie - 2 (Prefix Tree) Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Implement Trie - 2 (Prefix Tree), animated step by step with C++, Java and Python code. Implement a Trie supporting insert, countWordsEqualTo…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/implement-trie-2">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Implement Trie - 2 (Prefix Tree) Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Implement Trie - 2 (Prefix Tree), animated step by step with C++, Java and Python code. Implement a Trie supporting insert, countWordsEqualTo…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/implement-trie-2">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Trie - 2 (Prefix Tree)","description":"Implement Trie - 2 (Prefix Tree), animated step by step with C++, Java and Python code. Implement a Trie supporting insert, countWordsEqualTo…","url":"https://www.siddharthsaini.com/dsa-visual/p/implement-trie-2","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Medium","teaches":"Trie","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Implement Trie - 2 (Prefix Tree)","item":"https://www.siddharthsaini.com/dsa-visual/p/implement-trie-2"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Trie</p>
+<h1>Implement Trie - 2 (Prefix Tree)</h1>
+<p>Striver's A2Z · Medium · Trie · Time O(word length) per call · Space O(total letters)</p>
+<p>Implement a Trie supporting insert, countWordsEqualTo, countWordsStartingWith, and erase.</p>
+<p>Example: <code>insert apple, apple, app; count apple; prefix app; erase apple; count apple; prefix app</code></p>
+<h2>The easy way</h2>
+<ol><li>Every node tracks two counts: pre (words passing here) and end (words stopping here).</li><li>On insert, walk down creating missing letters, bump pre on every step, and bump end at the last node.</li><li>To count exact words or prefixes, walk to the last letter and read end or pre.</li><li>On erase, verify the word exists, then walk down subtracting 1 from pre and end.</li></ol>
+<p><strong>Remember:</strong> Instead of a boolean end flag, store two counters at every node: pre (how many inserted words pass through this node) and end (how many words finish exactly here).</p>
+<h2>C++ solution</h2>
+<pre><code>class Trie {
+    unordered_map&lt;char, Trie*&gt; kids;
+    int end = 0;
+    int pre = 0;
+public:
+    Trie() {}
+    void insert(string word) {
+        Trie* node = this;
+        for (char ch : word) {
+            if (!node-&gt;kids.count(ch)) node-&gt;kids[ch] = new Trie();
+            node = node-&gt;kids[ch];
+            node-&gt;pre++;
+        }
+        node-&gt;end++;
+    }
+    Trie* walk(string s) {
+        Trie* node = this;
+        for (char ch : s) {
+            if (!node-&gt;kids.count(ch)) return nullptr;
+            node = node-&gt;kids[ch];
+        }
+        return node;
+    }
+    int countWordsEqualTo(string word) {
+        Trie* node = walk(word);
+        return node ? node-&gt;end : 0;
+    }
+    int countWordsStartingWith(string prefix) {
+        Trie* node = walk(prefix);
+        return node ? node-&gt;pre : 0;
+    }
+    void erase(string word) {
+        if (countWordsEqualTo(word) == 0) return;
+        Trie* node = this;
+        for (char ch : word) {
+            node = node-&gt;kids[ch];
+            node-&gt;pre--;
+        }
+        node-&gt;end--;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class Trie {
+    Trie[] kids = new Trie[26];
+    int end = 0;
+    int pre = 0;
+    public Trie() {}
+    public void insert(String word) {
+        Trie node = this;
+        for (char ch : word.toCharArray()) {
+            int k = ch - 'a';
+            if (node.kids[k] == null) node.kids[k] = new Trie();
+            node = node.kids[k];
+            node.pre++;
+        }
+        node.end++;
+    }
+    Trie walk(String s) {
+        Trie node = this;
+        for (char ch : s.toCharArray()) {
+            int k = ch - 'a';
+            if (node.kids[k] == null) return null;
+            node = node.kids[k];
+        }
+        return node;
+    }
+    public int countWordsEqualTo(String word) {
+        Trie node = walk(word);
+        return node != null ? node.end : 0;
+    }
+    public int countWordsStartingWith(String prefix) {
+        Trie node = walk(prefix);
+        return node != null ? node.pre : 0;
+    }
+    public void erase(String word) {
+        if (countWordsEqualTo(word) == 0) return;
+        Trie node = this;
+        for (char ch : word.toCharArray()) {
+            node = node.kids[ch - 'a'];
+            node.pre--;
+        }
+        node.end--;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class Trie:
+    def __init__(self):
+        self.kids = {}
+        self.end = 0
+        self.pre = 0
+    def insert(self, word):
+        node = self
+        for ch in word:
+            node = node.kids.setdefault(ch, Trie())
+            node.pre += 1
+        node.end += 1
+    def walk(self, s):
+        node = self
+        for ch in s:
+            if ch not in node.kids:
+                return None
+            node = node.kids[ch]
+        return node
+    def countWordsEqualTo(self, word):
+        node = self.walk(word)
+        return node.end if node else 0
+    def countWordsStartingWith(self, prefix):
+        node = self.walk(prefix)
+        return node.pre if node else 0
+    def erase(self, word):
+        if self.countWordsEqualTo(word) == 0:
+            return
+        node = self
+        for ch in word:
+            node = node.kids[ch]
+            node.pre -= 1
+        node.end -= 1</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty trie.</strong> Each node displays its letter and its prefix count (pre). A ring marks end &gt; 0.</li>
+<li><strong>insert(&quot;apple&quot;).</strong> Created 5 nodes, each with pre = 1. The final &quot;e&quot; has end = 1.</li>
+<li><strong>insert(&quot;apple&quot;) again.</strong> Reused the exact same nodes: every pre is now 2 and end at &quot;e&quot; is 2.</li>
+<li><strong>insert(&quot;app&quot;).</strong> Shared prefix &quot;app&quot; now has pre = 3, and the second &quot;p&quot; gets end = 1.</li>
+<li><strong>countWordsEqualTo(&quot;apple&quot;).</strong> At &quot;e&quot;, end = 2. Returns 2.</li>
+<li><strong>countWordsStartingWith(&quot;app&quot;).</strong> At second &quot;p&quot;, pre = 3. Returns 3.</li>
+<li><strong>erase(&quot;apple&quot;).</strong> Walked &quot;apple&quot;, subtracting 1 from every pre and from end at &quot;e&quot;. Nodes stay for the remaining words.</li>
+<li><strong>Counts after erase.</strong> countWordsEqualTo(&quot;apple&quot;) = 1, countWordsStartingWith(&quot;app&quot;) = 2.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/fruit-into-baskets">Fruit Into Baskets</a>. Next: <a href="/dsa-visual/p/longest-string-with-all-prefixes">Longest String with All Prefixes</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

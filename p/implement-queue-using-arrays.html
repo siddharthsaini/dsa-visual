@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement Queue using Arrays Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Implement Queue using Arrays, animated step by step with C++, Java and Python code. Design a fixed-capacity FIFO circular queue (push, pop, front, isEmpty)…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-arrays">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Implement Queue using Arrays Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Implement Queue using Arrays, animated step by step with C++, Java and Python code. Design a fixed-capacity FIFO circular queue (push, pop, front, isEmpty)…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-arrays">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement Queue using Arrays","description":"Implement Queue using Arrays, animated step by step with C++, Java and Python code. Design a fixed-capacity FIFO circular queue (push, pop, front, isEmpty)…","url":"https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-arrays","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Basic","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Implement Queue using Arrays","item":"https://www.siddharthsaini.com/dsa-visual/p/implement-queue-using-arrays"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Implement Queue using Arrays</h1>
+<p>Striver's A2Z · Basic · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(1) per operation · Space O(cap)</p>
+<p>Design a fixed-capacity FIFO circular queue (<code>push</code>, <code>pop</code>, <code>front</code>, <code>isEmpty</code>) backed by an array.</p>
+<p>Example: <code>cap = 3: push(10), push(20), pop(), push(30), push(40), front(), pop(), pop()</code></p>
+<h2>The easy way</h2>
+<ol><li>Track <code>start</code> (front), <code>end</code> (next write slot), and <code>count</code> (how many live items are in the queue).</li><li>Write at <code>end</code>, then wrap <code>end</code> around with <code>% len(arr)</code> so freed slots at the front get reused.</li><li>Pop reads <code>arr[start]</code>, wraps <code>start</code> forward with <code>% len(arr)</code>, and decrements <code>count</code>.</li><li>Keeping <code>count</code> avoids any confusion when <code>start == end</code>, which happens for both empty and full.</li></ol>
+<p><strong>Remember:</strong> Use <code>start</code> and <code>end</code> pointers that wrap around with <code>% cap</code>, plus <code>count</code> to tell full (<code>count == cap</code>) from empty (<code>count == 0</code>).</p>
+<h2>C++ solution</h2>
+<pre><code>class ArrayQueue {
+    vector&lt;int&gt; arr;
+    int start, end, count;
+public:
+    ArrayQueue() : start(0), end(0), count(0) {}
+    void setup(int cap) {
+        arr.assign(cap, 0);
+        start = 0;
+        end = 0;
+        count = 0;
+    }
+    void push(int x) {
+        if (count == (int)arr.size())
+            return;
+        arr[end] = x;
+        end = (end + 1) % arr.size();
+        count++;
+    }
+    int pop() {
+        if (count == 0)
+            return -1;
+        int val = arr[start];
+        start = (start + 1) % arr.size();
+        count--;
+        return val;
+    }
+    int front() {
+        if (count == 0)
+            return -1;
+        return arr[start];
+    }
+    bool isEmpty() {
+        return count == 0;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class ArrayQueue {
+    int[] arr = new int[0];
+    int start = 0;
+    int end = 0;
+    int count = 0;
+    void setup(int cap) {
+        arr = new int[cap];
+        start = 0;
+        end = 0;
+        count = 0;
+    }
+    void push(int x) {
+        if (count == arr.length)
+            return;
+        arr[end] = x;
+        end = (end + 1) % arr.length;
+        count++;
+    }
+    int pop() {
+        if (count == 0)
+            return -1;
+        int val = arr[start];
+        start = (start + 1) % arr.length;
+        count--;
+        return val;
+    }
+    int front() {
+        if (count == 0)
+            return -1;
+        return arr[start];
+    }
+    boolean isEmpty() {
+        return count == 0;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class ArrayQueue:
+    def __init__(self):
+        self.arr = []
+        self.start = 0
+        self.end = 0
+        self.count = 0
+    def setup(self, cap):
+        self.arr = [0] * cap
+        self.start = 0
+        self.end = 0
+        self.count = 0
+    def push(self, x):
+        if self.count == len(self.arr):
+            return
+        self.arr[self.end] = x
+        self.end = (self.end + 1) % len(self.arr)
+        self.count += 1
+    def pop(self):
+        if self.count == 0:
+            return -1
+        val = self.arr[self.start]
+        self.start = (self.start + 1) % len(self.arr)
+        self.count -= 1
+        return val
+    def front(self):
+        if self.count == 0:
+            return -1
+        return self.arr[self.start]
+    def isEmpty(self):
+        return self.count == 0</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Empty circular queue (cap = 3).</strong> start and end both sit at 0; count = 0 tells us it is empty.</li>
+<li><strong>push(10).</strong> Write 10 at end = 0, advance end to 1, count becomes 1.</li>
+<li><strong>push(20).</strong> Write 20 at end = 1, advance end to 2, count becomes 2.</li>
+<li><strong>pop() -&gt; 10.</strong> Read arr[0] = 10, move start to 1, count becomes 1. Slot 0 is now free to reuse.</li>
+<li><strong>push(30) — wrap end.</strong> Write 30 at index 2. (2 + 1) % 3 wraps end back to 0!</li>
+<li><strong>push(40) — reuse slot 0.</strong> Write 40 at wrapped index 0. Now start == end == 1, and count == 3 means FULL.</li>
+<li><strong>front() -&gt; 20.</strong> arr[start] = arr[1] = 20 is the oldest item in the queue.</li>
+<li><strong>pop() -&gt; 20.</strong> Remove 20 and advance start to 2. Next up is 30, then wrapped 40.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/implement-stack-using-arrays">Implement Stack using Arrays</a>. Next: <a href="/dsa-visual/p/implement-stack-using-linked-list">Implement stack using Linkedlist</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

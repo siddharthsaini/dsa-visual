@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Binary Tree Representation in C++ Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Binary Tree Representation in C++, animated step by step with C++, Java and Python code. Represent a binary tree node with val, left, and right pointers…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/binary-tree-representation-cpp">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Binary Tree Representation in C++ Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Binary Tree Representation in C++, animated step by step with C++, Java and Python code. Represent a binary tree node with val, left, and right pointers…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/binary-tree-representation-cpp">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Binary Tree Representation in C++","description":"Binary Tree Representation in C++, animated step by step with C++, Java and Python code. Represent a binary tree node with val, left, and right pointers…","url":"https://www.siddharthsaini.com/dsa-visual/p/binary-tree-representation-cpp","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 13 : Binary Trees [Traversals, Medium and Hard Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Binary Tree Representation in C++","item":"https://www.siddharthsaini.com/dsa-visual/p/binary-tree-representation-cpp"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 13 : Binary Trees [Traversals, Medium and Hard Problems]</p>
+<h1>Binary Tree Representation in C++</h1>
+<p>Striver's A2Z · Easy · Step 13 : Binary Trees [Traversals, Medium and Hard Problems] · Time O(1) · Space O(1)</p>
+<p>Represent a binary tree node with <code>val</code>, <code>left</code>, and <code>right</code> pointers. Build a 4-node tree from <code>vals</code> and return <code>[root, left, right, left.left]</code>.</p>
+<p>Example: <code>vals = [1, 2, 3, 4]</code></p>
+<h2>The easy way</h2>
+<ol><li>Create the root node from <code>vals[0]</code> with both child pointers empty.</li><li>Allocate <code>vals[1]</code> and attach it to <code>root-&gt;left</code>.</li><li>Follow <code>root-&gt;left</code> and attach <code>vals[3]</code> as its left child.</li></ol>
+<p><strong>Remember:</strong> Allocate each node with <code>left</code> and <code>right</code> set to null, then wire <code>root-&gt;left</code>, <code>root-&gt;right</code>, and <code>root-&gt;left-&gt;left</code> using pointer links.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; buildTree(const vector&lt;int&gt;&amp; vals) {
+    TreeNode* root = new TreeNode(vals[0]);
+    root-&gt;left = new TreeNode(vals[1]);
+    root-&gt;right = new TreeNode(vals[2]);
+    root-&gt;left-&gt;left = new TreeNode(vals[3]);
+    return {root-&gt;val, root-&gt;left-&gt;val, root-&gt;right-&gt;val, root-&gt;left-&gt;left-&gt;val};
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>public List&lt;Integer&gt; buildTree(int[] vals) {
+    TreeNode root = new TreeNode(vals[0]);
+    root.left = new TreeNode(vals[1]);
+    root.right = new TreeNode(vals[2]);
+    root.left.left = new TreeNode(vals[3]);
+    return List.of(root.val, root.left.val, root.right.val, root.left.left.val);
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def buildTree(vals):
+    root = TreeNode(vals[0])
+    root.left = TreeNode(vals[1])
+    root.right = TreeNode(vals[2])
+    root.left.left = TreeNode(vals[3])
+    return [root.val, root.left.val, root.right.val, root.left.left.val]</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Input array.</strong> We will wire these 4 values into a linked node structure.</li>
+<li><strong>Create root (1).</strong> Allocate <code>root = new TreeNode(1)</code> with <code>left = right = nullptr</code>.</li>
+<li><strong>Attach root-&gt;left (2).</strong> Allocate <code>2</code> and store its pointer in <code>root-&gt;left</code>.</li>
+<li><strong>Attach root-&gt;right (3).</strong> Allocate <code>3</code> and store its pointer in <code>root-&gt;right</code>.</li>
+<li><strong>Attach root-&gt;left-&gt;left (4).</strong> Follow <code>root-&gt;left</code> and link <code>4</code> as its <code>left</code> child.</li>
+<li><strong>Tree represented.</strong> Return <code>[1, 2, 3, 4]</code> by reading through the node pointers.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/intro-to-trees">Introduction to Trees</a>. Next: <a href="/dsa-visual/p/binary-tree-representation-java">Binary Tree Representation in Java</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

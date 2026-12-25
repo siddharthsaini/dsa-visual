@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>Implement stack using Linkedlist Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="Implement stack using Linkedlist, animated step by step with C++, Java and Python code. Build an unbounded LIFO stack (push, pop, top, isEmpty) using a…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/implement-stack-using-linked-list">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="Implement stack using Linkedlist Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="Implement stack using Linkedlist, animated step by step with C++, Java and Python code. Build an unbounded LIFO stack (push, pop, top, isEmpty) using a…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/implement-stack-using-linked-list">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Implement stack using Linkedlist","description":"Implement stack using Linkedlist, animated step by step with C++, Java and Python code. Build an unbounded LIFO stack (push, pop, top, isEmpty) using a…","url":"https://www.siddharthsaini.com/dsa-visual/p/implement-stack-using-linked-list","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"Implement stack using Linkedlist","item":"https://www.siddharthsaini.com/dsa-visual/p/implement-stack-using-linked-list"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation]</p>
+<h1>Implement stack using Linkedlist</h1>
+<p>Striver's A2Z · Easy · Step 9 : Stack and Queues [Learning, Pre-In-Post-fix, Monotonic Stack, Implementation] · Time O(1) per operation · Space O(n)</p>
+<p>Build an unbounded LIFO stack (<code>push</code>, <code>pop</code>, <code>top</code>, <code>isEmpty</code>) using a singly linked list.</p>
+<p>Example: <code>push(10), push(20), push(30), top(), pop(), pop(), isEmpty()</code></p>
+<h2>The easy way</h2>
+<ol><li>Keep <code>head</code> pointing to the top element of the stack, starting at <code>None</code>.</li><li>To push, point the new node at the old <code>head</code>, then move <code>head</code> to the new node.</li><li>To pop, save <code>head.val</code>, advance <code>head</code> to <code>head.next</code>, and return the saved value.</li><li>No fixed capacity is needed — the stack grows and shrinks node by node in O(1).</li></ol>
+<p><strong>Remember:</strong> Treat the linked list head as the stack top. Pushing inserts a new node before <code>head</code>; popping removes <code>head</code> and shifts to <code>head.next</code>.</p>
+<h2>C++ solution</h2>
+<pre><code>class LinkedStack {
+    struct Node {
+        int val;
+        Node* next;
+        Node(int v, Node* n) : val(v), next(n) {}
+    };
+    Node* head = nullptr;
+    int size = 0;
+public:
+    void push(int x) {
+        Node* node = new Node(x, head);
+        head = node;
+        size++;
+    }
+    int pop() {
+        if (!head)
+            return -1;
+        int val = head-&gt;val;
+        Node* tmp = head;
+        head = head-&gt;next;
+        delete tmp;
+        size--;
+        return val;
+    }
+    int top() {
+        if (!head)
+            return -1;
+        return head-&gt;val;
+    }
+    bool isEmpty() {
+        return size == 0;
+    }
+};</code></pre>
+<h2>Java solution</h2>
+<pre><code>class LinkedStack {
+    class Node {
+        int val;
+        Node next;
+        Node(int v, Node n) { val = v; next = n; }
+    }
+    Node head = null;
+    int size = 0;
+    void push(int x) {
+        Node node = new Node(x, head);
+        head = node;
+        size++;
+    }
+    int pop() {
+        if (head == null)
+            return -1;
+        int val = head.val;
+        head = head.next;
+        size--;
+        return val;
+    }
+    int top() {
+        if (head == null)
+            return -1;
+        return head.val;
+    }
+    boolean isEmpty() {
+        return size == 0;
+    }
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>class LinkedStack:
+    def __init__(self):
+        self.head = None
+        self.size = 0
+    def push(self, x):
+        node = Node()
+        node.val = x
+        node.next = self.head
+        self.head = node
+        self.size += 1
+    def pop(self):
+        if self.head is None:
+            return -1
+        val = self.head.val
+        self.head = self.head.next
+        self.size -= 1
+        return val
+    def top(self):
+        if self.head is None:
+            return -1
+        return self.head.val
+    def isEmpty(self):
+        return self.size == 0
+
+class Node:
+    def __init__(self):
+        self.val = 0
+        self.next = None</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start with empty stack.</strong> head is None and size is 0.</li>
+<li><strong>push(10).</strong> Create node(10), link node.next to None, set head = node(10).</li>
+<li><strong>push(20).</strong> Link node(20).next to 10, then move head to 20.</li>
+<li><strong>push(30).</strong> Link node(30).next to 20, then move head to 30.</li>
+<li><strong>top() -&gt; 30.</strong> Read head.val without changing links.</li>
+<li><strong>pop() -&gt; 30.</strong> Save 30, advance head to head.next (20), decrement size.</li>
+<li><strong>pop() -&gt; 20.</strong> Save 20, advance head to head.next (10), decrement size.</li>
+<li><strong>isEmpty() -&gt; False.</strong> size is 1 (node 10 remains), so isEmpty returns False.</li></ol>
+<p>Previous: <a href="/dsa-visual/p/implement-queue-using-arrays">Implement Queue using Arrays</a>. Next: <a href="/dsa-visual/p/implement-queue-using-linked-list">Implement queue using Linkedlist</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

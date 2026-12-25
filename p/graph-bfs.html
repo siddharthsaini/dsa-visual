@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--head-->
+  <title>BFS Explained Step by Step | DSA Visual</title>
+  <meta name="description" content="BFS, animated step by step with C++, Java and Python code. Given n nodes (0 to n - 1) and an undirected edge list, return the Breadth-First Search traversal…">
+  <link rel="canonical" href="https://www.siddharthsaini.com/dsa-visual/p/graph-bfs">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="DSA Visual">
+  <meta property="og:title" content="BFS Explained Step by Step | DSA Visual">
+  <meta property="og:description" content="BFS, animated step by step with C++, Java and Python code. Given n nodes (0 to n - 1) and an undirected edge list, return the Breadth-First Search traversal…">
+  <meta property="og:url" content="https://www.siddharthsaini.com/dsa-visual/p/graph-bfs">
+  <meta property="og:image" content="https://www.siddharthsaini.com/dsa-visual/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"BFS","description":"BFS, animated step by step with C++, Java and Python code. Given n nodes (0 to n - 1) and an undirected edge list, return the Breadth-First Search traversal…","url":"https://www.siddharthsaini.com/dsa-visual/p/graph-bfs","inLanguage":"en","isAccessibleForFree":true,"learningResourceType":"Interactive walkthrough","educationalLevel":"Easy","teaches":"Step 15 : Graphs [Concepts & Problems]","image":"https://www.siddharthsaini.com/dsa-visual/og.png","isPartOf":{"@type":"WebSite","name":"DSA Visual","url":"https://www.siddharthsaini.com/dsa-visual/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"All problems","item":"https://www.siddharthsaini.com/dsa-visual/"},{"@type":"ListItem","position":2,"name":"BFS","item":"https://www.siddharthsaini.com/dsa-visual/p/graph-bfs"}]}]}</script>
+  <!--/head-->
+  <link rel="icon" href="/dsa-visual/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/dsa-visual/styles.css">
+  <script>document.documentElement.classList.add('js'); document.documentElement.dataset.theme = localStorage.getItem('leet75.theme') || 'light';</script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/dsa-visual/"><span class="logo">DV</span><span>DSA Visual <em>step by step</em></span></a>
+    <button class="search" id="searchBtn" type="button" aria-label="Search problems"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21"/></svg><span>Search problems</span> <kbd>Ctrl K</kbd></button>
+    <span id="topLang"></span>
+    <span class="pill" id="progressPill"></span>
+    <a class="ghlink" href="https://github.com/pptyasar/leet-visual" target="_blank" rel="noopener" aria-label="Contribute on GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-6 3.4-11 6"/></svg><span>Contribute</span></a>
+    <button class="icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  </header>
+  <main id="app"><!--app-->
+<article class="doc">
+<p><a href="/dsa-visual/">All problems</a> / Step 15 : Graphs [Concepts &amp; Problems]</p>
+<h1>BFS</h1>
+<p>Striver's A2Z · Easy · Step 15 : Graphs [Concepts &amp; Problems] · Time O(V + E) · Space O(V)</p>
+<p>Given n nodes (0 to n - 1) and an undirected edge list, return the Breadth-First Search traversal order starting from node 0.</p>
+<p>Example: <code>n = 5, edges = [[0,1],[0,2],[1,3],[1,4],[2,4]]</code></p>
+<h2>The easy way</h2>
+<ol><li>Mark start node 0 as visited immediately when seeding the queue.</li><li>Pop from the front of the FIFO queue so closer levels always finish first.</li><li>Mark each unvisited neighbor as seen right when enqueuing to avoid duplicates.</li><li>Return the level-by-level traversal order.</li></ol>
+<p><strong>Remember:</strong> Use a FIFO queue and mark nodes visited when enqueuing (not when popping) so each node is visited once in level-by-level order.</p>
+<h2>C++ solution</h2>
+<pre><code>vector&lt;int&gt; bfsTraversal(int n, vector&lt;vector&lt;int&gt;&gt;&amp; edges) {
+    vector&lt;vector&lt;int&gt;&gt; adj(n);
+    for (auto&amp; e : edges) {
+        adj[e[0]].push_back(e[1]);
+        adj[e[1]].push_back(e[0]);
+    }
+    unordered_set&lt;int&gt; seen = {0};
+    queue&lt;int&gt; q; q.push(0);
+    vector&lt;int&gt; order;
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        order.push_back(u);
+        for (int v : adj[u]) {
+            if (!seen.count(v)) {
+                seen.insert(v);
+                q.push(v);
+            }
+        }
+    }
+    return order;
+}</code></pre>
+<h2>Java solution</h2>
+<pre><code>List&lt;Integer&gt; bfsTraversal(int n, int[][] edges) {
+    List&lt;List&lt;Integer&gt;&gt; adj = new ArrayList&lt;&gt;();
+    for (int i = 0; i &lt; n; i++) adj.add(new ArrayList&lt;&gt;());
+    for (int[] e : edges) {
+        adj.get(e[0]).add(e[1]);
+        adj.get(e[1]).add(e[0]);
+    }
+    Set&lt;Integer&gt; seen = new HashSet&lt;&gt;(List.of(0));
+    Queue&lt;Integer&gt; q = new ArrayDeque&lt;&gt;(); q.add(0);
+    List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        order.add(u);
+        for (int v : adj.get(u)) {
+            if (!seen.contains(v)) {
+                seen.add(v);
+                q.add(v);
+            }
+        }
+    }
+    return order;
+}</code></pre>
+<h2>Python solution</h2>
+<pre><code>def bfsTraversal(n, edges):
+    adj = [[] for _ in range(n)]
+    for u, v in edges:
+        adj[u].append(v)
+        adj[v].append(u)
+    seen = set([0])
+    q = deque([0])
+    order = []
+    while q:
+        u = q.popleft()
+        order.append(u)
+        for v in adj[u]:
+            if v not in seen:
+                seen.add(v)
+                q.append(v)
+    return order</code></pre>
+<h2>Walkthrough of the example</h2>
+<ol><li><strong>Start at node 0.</strong> Push 0 into the queue and mark it seen.</li>
+<li><strong>Pop 0.</strong> Record 0, enqueue unseen neighbors [1, 2].</li>
+<li><strong>Pop 1.</strong> Record 1, enqueue unseen neighbors [3, 4].</li>
+<li><strong>Pop 2.</strong> Record 2; all neighbors were already seen.</li>
+<li><strong>Pop 3.</strong> Record 3; all neighbors were already seen.</li>
+<li><strong>Pop 4.</strong> Record 4; all neighbors were already seen.</li>
+<li><strong>BFS complete.</strong> Level order from node 0 is [0, 1, 2, 3, 4].</li></ol>
+<p>Previous: <a href="/dsa-visual/p/graph-representation-java">Graph Representation | Java</a>. Next: <a href="/dsa-visual/p/graph-dfs">DFS</a>.</p>
+</article><!--/app--></main>
+  <footer class="foot">An independent study aid. Problem names refer to the LeetCode 75 study plan and Striver's A2Z DSA Sheet; all explanations here are original. Not affiliated with LeetCode. <a href="https://github.com/siddharthsaini/dsa-visual" target="_blank" rel="noopener">Found a mistake or have an idea? Contribute on GitHub.</a></footer>
+  <script type="module" src="/dsa-visual/js/app.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
