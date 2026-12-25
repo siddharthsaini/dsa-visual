@@ -15,6 +15,7 @@ import {
   A2Z_STEPS, A2Z_META, A2Z_META_BY_SLUG,
   A2Z_PROBLEMS, A2Z_JAVA, A2Z_EASY, A2Z_QUIZ, A2Z_BUILD, A2Z_WANT as LC_WANT, A2Z_MORE as LC_MORE,
 } from './a2z/index.js';
+import { A2Z_ORDER } from './a2z/order.js';
 import {
   A2Z_EXT_META,
   EXT_PROBLEMS, EXT_JAVA, EXT_CPP, EXT_CPP_TRAPS, EXT_EASY, EXT_QUIZ, EXT_BUILD, EXT_WANT, EXT_MORE,
@@ -34,10 +35,11 @@ ALL.forEach((p, i) => { p.pos = i + 1; });
 export const EVERY = [...ALL, ...A2Z_PROBLEMS, ...EXT_PROBLEMS];
 const everyBySlug = new Map(EVERY.map((p) => [p.slug, p]));
 
-// Ordered 420-item view of Striver's A2Z sheet (251 LeetCode + 169 non-LeetCode across Steps 1–18),
+// Ordered 420-item view of Striver's A2Z sheet in the exact combined Codolio order (Steps 1–18),
 // reusing the 28 overlapping LeetCode 75 lessons while preserving exact Codolio titles/difficulties.
+const orderIndex = new Map(A2Z_ORDER.map((s, i) => [s, i]));
 export const A2Z_ALL = [...A2Z_META, ...A2Z_EXT_META]
-  .sort((a, b) => A2Z_STEPS.indexOf(a.step) - A2Z_STEPS.indexOf(b.step))
+  .sort((a, b) => (orderIndex.get(a.slug) ?? 9999) - (orderIndex.get(b.slug) ?? 9999))
   .map((m, i) => ({
     ...m,
     pos: i + 1,
